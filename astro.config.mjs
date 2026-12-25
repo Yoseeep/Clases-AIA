@@ -17,6 +17,6 @@ export default defineConfig({
       remarkPlugins: [remarkMath],
       rehypePlugins: [[rehypeApuntes, { base }], [rehypeKatex, { strict: false, throwOnError: true }]],
     }),
-    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
+    shikiConfig: { themes: { light: 'github-light', dark: 'gruvbox-dark-medium' }, defaultColor: false },
   },
 });

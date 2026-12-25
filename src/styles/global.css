@@ -12,6 +12,7 @@
   --linea: #b9cbe0;
   --fondo-2: #f1f6fb;
   --boli: #1d46c0;
+  --casilla: #1d46c0;
   --rojo: #b9291f;
   --amarillo: #ffe46b;
   --sobre-boli: #ffffff;
@@ -20,17 +21,19 @@
   --texto: 'STIX Two Text Variable', 'STIX Two Math', 'Cambria Math', Georgia, serif;
   color-scheme: light;
 }
+/* Pizarra: grises sin tono y tiza amarilla para lo que se puede pulsar. */
 :root[data-tema='oscuro'] {
-  --papel: #142038;
-  --tinta: #e9eff8;
-  --tinta-2: #a9b8d0;
-  --cuadro: #22314f;
-  --linea: #3c4f73;
-  --fondo-2: #1b2945;
-  --boli: #9dbbff;
-  --rojo: #ff9c8f;
-  --amarillo: #6b5a10;
-  --sobre-boli: #142038;
+  --papel: #1f1f1f;
+  --tinta: #ededed;
+  --tinta-2: #b4b4b4;
+  --cuadro: #2d2d2d;
+  --linea: #4a4a4a;
+  --fondo-2: #2a2a2a;
+  --boli: #f4d35e;
+  --casilla: #7d7d7d;
+  --rojo: #ff9d8a;
+  --amarillo: #64561f;
+  --sobre-boli: #1f1f1f;
   color-scheme: dark;
 }
 
