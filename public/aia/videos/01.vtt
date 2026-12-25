@@ -1,0 +1,490 @@
+WEBVTT
+
+00:00.120 --> 00:05.467
+Hola a todos, y bienvenidos a la asignatura. Vamos a empezar por los cimientos:
+
+00:05.467 --> 00:10.950
+NumPy. Iremos despacio, porque casi todos los errores que se cometen después, con
+
+00:10.950 --> 00:16.636
+modelos mucho más complicados, vienen en realidad de no tener claras tres cosas: qué
+
+00:16.636 --> 00:22.321
+forma tiene un array, qué es un eje, y qué diferencia hay entre multiplicar elemento
+
+00:22.321 --> 00:24.623
+a elemento y multiplicar matrices.
+
+00:25.953 --> 00:31.480
+Antes de nada, situemos la clase. En aprendizaje automático todo acaba siendo una
+
+00:31.480 --> 00:37.211
+tabla de números. Una colección de pacientes, un conjunto de imágenes, los textos de
+
+00:37.211 --> 00:42.328
+un periódico: todo se convierte en números organizados en filas y columnas.
+
+00:42.928 --> 00:48.738
+Por eso necesitamos una herramienta que maneje esas tablas de forma cómoda y rápida.
+
+00:48.738 --> 00:53.925
+En Python, esa herramienta es NumPy, y sobre ella están construidas pandas,
+
+00:53.925 --> 00:59.319
+scikit-learn y, en buena parte, la forma de trabajar de las librerías de redes
+
+00:59.319 --> 01:00.080
+neuronales.
+
+01:00.680 --> 01:05.975
+Al terminar esta clase deberíais ser capaces de mirar una operación y decir, sin
+
+01:05.975 --> 01:09.020
+ejecutarla, qué forma va a tener el resultado.
+
+01:09.020 --> 01:11.403
+Esa es la habilidad que perseguimos.
+
+01:12.720 --> 01:17.095
+Supongamos que tenemos cuatro precios y queremos sumarles un impuesto.
+
+01:17.095 --> 01:21.783
+Con listas de Python hay que recorrerlas con un bucle, elemento a elemento.
+
+01:23.583 --> 01:29.245
+Con NumPy, la operación se escribe una sola vez y se aplica a todos los elementos de
+
+01:29.245 --> 01:31.738
+golpe. A esto se le llama vectorizar.
+
+01:32.338 --> 01:38.076
+Es más corto de escribir, y además muchísimo más rápido, porque el bucle se ejecuta
+
+01:38.076 --> 01:43.538
+por dentro, en código compilado, sobre datos del mismo tipo guardados juntos en
+
+01:43.538 --> 01:44.091
+memoria.
+
+01:44.691 --> 01:49.933
+¿Por qué es tan importante lo de la memoria? En una lista, cada posición guarda en
+
+01:49.933 --> 01:54.983
+realidad una dirección que apunta a un objeto que está en cualquier otro sitio.
+
+01:54.983 --> 02:00.289
+Para sumar, Python tiene que ir a buscarlos uno por uno, comprobar de qué tipo son,
+
+02:00.289 --> 02:02.974
+y crear un objeto nuevo para el resultado.
+
+02:03.574 --> 02:09.054
+En un array, en cambio, los números están pegados unos a otros, y todos ocupan lo
+
+02:09.054 --> 02:14.129
+mismo. El procesador los puede leer del tirón y operar con varios a la vez.
+
+02:14.129 --> 02:19.474
+Con un millón de elementos, la diferencia suele ser de varias decenas de veces.
+
+02:20.074 --> 02:25.772
+Fijaos en ese detalle: a diferencia de una lista, en un array todos los elementos
+
+02:25.772 --> 02:31.399
+tienen el mismo tipo. Si mezclamos enteros y decimales, todo pasa a ser decimal.
+
+02:32.720 --> 02:38.136
+Todo array tiene una forma, un shape. Es la propiedad más importante, y casi todos
+
+02:38.136 --> 02:41.306
+los errores que vais a ver vienen de no mirarla.
+
+02:41.906 --> 02:47.025
+Un vector tiene una sola dimensión. Este tiene tres elementos, así que su forma es
+
+02:47.025 --> 02:48.086
+tres, coma, nada.
+
+02:48.686 --> 02:52.779
+Esa coma del final puede parecer una errata, pero no lo es.
+
+02:52.779 --> 02:57.079
+En Python, una tupla con un solo elemento se escribe con coma.
+
+02:57.079 --> 03:00.548
+Nos está diciendo: hay una dimensión, y mide tres.
+
+03:00.548 --> 03:04.918
+No es ni una fila ni una columna, es simplemente una secuencia.
+
+03:05.518 --> 03:09.002
+Una matriz tiene dos: primero filas, después columnas.
+
+03:09.002 --> 03:11.067
+Aquí, dos filas y tres columnas.
+
+03:11.667 --> 03:16.170
+El orden importa, y conviene decirlo siempre igual: filas, columnas.
+
+03:16.170 --> 03:21.534
+Dos por tres no es lo mismo que tres por dos, aunque los dos tengan seis números.
+
+03:22.134 --> 03:27.353
+Y con tres dimensiones tenemos una pila de matrices, como los canales de color de
+
+03:27.353 --> 03:28.062
+una imagen.
+
+03:28.662 --> 03:34.075
+En aprendizaje automático usaremos siempre el mismo convenio: cada fila es un
+
+03:34.075 --> 03:37.168
+ejemplo, y cada columna, una característica.
+
+03:37.768 --> 03:41.048
+Con reshape cambiamos la forma sin tocar los datos.
+
+03:41.048 --> 03:46.065
+Seis números en fila pueden ser una matriz de dos por tres, o de tres por dos.
+
+03:46.665 --> 03:52.483
+Un truco muy útil: si en una dimensión ponemos menos uno, NumPy calcula cuánto tiene
+
+03:52.483 --> 03:56.916
+que valer. Con seis elementos y dos filas, deduce tres columnas.
+
+03:58.220 --> 04:02.316
+Cuando os llegue un array desconocido, hacedle cuatro preguntas.
+
+04:02.316 --> 04:06.028
+Imaginad que A es una matriz de dos filas y tres columnas.
+
+04:06.628 --> 04:10.559
+Primera: ¿cuántas dimensiones tienes? Eso es ndim.
+
+04:10.559 --> 04:11.345
+Aquí, dos.
+
+04:11.945 --> 04:14.896
+Segunda: ¿qué forma tienes? Shape. Dos, tres.
+
+04:15.496 --> 04:19.025
+Tercera: ¿cuántos elementos tienes en total? Size.
+
+04:19.025 --> 04:24.954
+Seis. Fijaos en que siempre es el producto de los números de la forma: dos por tres.
+
+04:25.554 --> 04:30.322
+Y cuarta: ¿de qué tipo son? Dtype. Aquí, enteros de 64 bits.
+
+04:30.922 --> 04:36.662
+El tipo tiene consecuencias. Si el array es de enteros y le asignamos 2,7 a una
+
+04:36.662 --> 04:41.384
+posición, NumPy no protesta: corta los decimales y guarda un dos.
+
+04:41.384 --> 04:47.487
+Es un error silencioso, de los peores. La solución es convertir antes a decimal, con
+
+04:47.487 --> 04:47.996
+astype.
+
+04:49.320 --> 04:53.138
+¿Cómo se crean? A partir de una lista, con np punto array.
+
+04:53.138 --> 04:55.245
+O con funciones que los generan.
+
+04:55.845 --> 05:00.946
+Con zeros y ones pasamos la forma que queremos, y obtenemos todo ceros o todo unos.
+
+05:01.546 --> 05:06.927
+Con arange damos inicio, fin y paso. Y atención: el final no se incluye, igual que
+
+05:06.927 --> 05:08.371
+en el range de Python.
+
+05:08.971 --> 05:14.219
+Con linspace, en cambio, damos inicio, fin y cuántos puntos queremos, y aquí el
+
+05:14.219 --> 05:15.548
+final sí se incluye.
+
+05:16.148 --> 05:21.104
+Es la función ideal para dibujar curvas: muchos puntos equiespaciados entre dos
+
+05:21.104 --> 05:21.668
+extremos.
+
+05:22.268 --> 05:25.727
+Y para números aleatorios, un generador con semilla.
+
+05:25.727 --> 05:31.114
+La semilla hace que los resultados sean reproducibles, algo imprescindible en las
+
+05:31.114 --> 05:31.780
+prácticas.
+
+05:33.087 --> 05:36.080
+Una pregunta para comprobar que se ha entendido.
+
+05:36.080 --> 05:41.006
+Tenemos un array con doce elementos, y le aplicamos reshape de tres, menos uno.
+
+05:41.006 --> 05:44.373
+¿Qué forma tiene el resultado? Pensadlo unos segundos.
+
+05:48.973 --> 05:54.051
+La respuesta es tres, cuatro. El total de elementos no puede cambiar: si hay tres
+
+05:54.051 --> 05:57.938
+filas, y tres por algo tiene que dar doce, ese algo es cuatro.
+
+05:58.538 --> 06:04.107
+Y si hubiéramos pedido cinco filas, NumPy daría un error, porque doce no se puede
+
+06:04.107 --> 06:06.307
+repartir en cinco filas iguales.
+
+06:07.620 --> 06:13.261
+Las operaciones normales, suma, resta, producto o potencia, van elemento a elemento,
+
+06:13.261 --> 06:15.343
+en posiciones correspondientes.
+
+06:16.743 --> 06:22.365
+Y lo mismo ocurre con las funciones: la raíz, la exponencial o el logaritmo de una
+
+06:22.365 --> 06:25.587
+matriz se aplican a cada elemento por separado.
+
+06:25.587 --> 06:31.072
+También podemos operar con un número suelto, y se aplica a todas las posiciones.
+
+06:31.672 --> 06:36.686
+El producto de matrices es otra cosa distinta, y se escribe con la arroba.
+
+06:36.686 --> 06:41.023
+Cada resultado es una fila por una columna: multiplicar y sumar.
+
+06:41.623 --> 06:45.566
+El primero: uno por cinco, más dos por siete, diecinueve.
+
+06:46.166 --> 06:50.195
+Y así con los demás: 22, 43 y 50.
+
+06:50.795 --> 06:54.289
+Hagamos uno más despacio, para que no quede duda.
+
+06:54.289 --> 07:00.278
+El 43 está en la fila dos, columna uno. Así que cogemos la segunda fila de A, tres y
+
+07:00.278 --> 07:03.772
+cuatro, y la primera columna de B, cinco y siete.
+
+07:04.372 --> 07:07.809
+Tres por cinco, quince. Cuatro por siete, veintiocho.
+
+07:07.809 --> 07:12.868
+Quince más veintiocho, cuarenta y tres. Fila por columna, multiplicar y sumar.
+
+07:12.868 --> 07:13.386
+Siempre.
+
+07:14.586 --> 07:19.348
+Para que se pueda hacer, las dimensiones de dentro tienen que coincidir.
+
+07:19.348 --> 07:24.771
+Una matriz de cien por tres por un vector de pesos de tres da cien resultados: una
+
+07:24.771 --> 07:29.202
+predicción por ejemplo. Así predice un modelo lineal, en una línea.
+
+07:30.520 --> 07:35.504
+Merece la pena detenerse aquí, porque este producto va a aparecer en todos los
+
+07:35.504 --> 07:40.169
+temas. ¿Qué significa, en realidad, multiplicar una matriz por un vector?
+
+07:40.769 --> 07:46.477
+Pensad en cada fila de la matriz como un ejemplo con dos características, y en el
+
+07:46.477 --> 07:50.000
+vector como la importancia de cada característica.
+
+07:50.000 --> 07:54.157
+El producto calcula, para cada ejemplo, una suma ponderada.
+
+07:54.757 --> 07:58.742
+Para la primera fila: uno por diez, más dos por uno, doce.
+
+07:58.742 --> 08:03.482
+Para la segunda: tres por diez, más cuatro por uno, treinta y cuatro.
+
+08:03.482 --> 08:05.818
+Para la tercera, cincuenta y seis.
+
+08:06.418 --> 08:11.568
+Tres ejemplos entran, y tres números salen. Esa es exactamente la cuenta que hace
+
+08:11.568 --> 08:15.764
+una regresión lineal, y la que hace cada capa de una red neuronal.
+
+08:16.364 --> 08:21.814
+Y un aviso: el orden importa. A por B no es lo mismo que B por A, y muchas veces una
+
+08:21.814 --> 08:26.744
+de las dos ni siquiera se puede calcular, porque las dimensiones no encajan.
+
+08:28.053 --> 08:32.586
+Vamos con el concepto que más se atraganta: los ejes, el famoso axis.
+
+08:33.186 --> 08:36.692
+Si sumamos sin decir nada, se suma todo: veintiuno.
+
+08:37.292 --> 08:42.830
+Con axis igual a cero, recorremos el eje de las filas: bajamos por cada columna.
+
+08:42.830 --> 08:47.399
+Uno más cuatro, cinco. Dos más cinco, siete. Tres más seis, nueve.
+
+08:47.999 --> 08:53.431
+Con axis igual a uno, recorremos el eje de las columnas: avanzamos por cada fila.
+
+08:53.431 --> 08:54.370
+Seis y quince.
+
+08:54.970 --> 09:00.377
+¿Por qué cuesta tanto este concepto? Porque al oír eje cero, que es el de las filas,
+
+09:00.377 --> 09:05.334
+uno espera que se sume cada fila. Y es al revés: se recorren las filas, se va
+
+09:05.334 --> 09:09.453
+bajando de una a otra, y por eso lo que se suma es cada columna.
+
+09:10.053 --> 09:15.187
+El truco para no equivocarse nunca: el eje que indicamos es el que desaparece.
+
+09:15.187 --> 09:20.583
+La forma era dos, tres. Con axis cero desaparece el dos, y quedan tres resultados.
+
+09:20.583 --> 09:23.611
+Con axis uno desaparece el tres, y quedan dos.
+
+09:24.211 --> 09:29.513
+Por eso la media de cada característica se calcula con axis cero: desaparecen los
+
+09:29.513 --> 09:32.067
+ejemplos y queda un número por columna.
+
+09:33.387 --> 09:37.992
+Pongámoslo en un caso con sentido. Tenemos las notas de tres alumnos en dos
+
+09:37.992 --> 09:41.431
+exámenes: una fila por alumno, y una columna por examen.
+
+09:42.031 --> 09:44.970
+Primera pregunta: ¿qué media tiene cada alumno?
+
+09:44.970 --> 09:49.535
+Queremos un número por fila, así que tienen que desaparecer las columnas.
+
+09:49.535 --> 09:53.099
+Las columnas son el eje uno. Por tanto, axis igual a uno.
+
+09:53.699 --> 09:56.510
+Segunda pregunta: ¿qué media tuvo cada examen?
+
+09:56.510 --> 10:01.459
+Ahora queremos un número por columna, así que tienen que desaparecer los alumnos,
+
+10:01.459 --> 10:02.681
+que son el eje cero.
+
+10:03.281 --> 10:06.759
+Fijaos en el método: primero me pregunto qué quiero que quede.
+
+10:06.759 --> 10:09.451
+Lo que no quiero que quede es el eje que indico.
+
+10:09.451 --> 10:12.088
+Con ese razonamiento no hay que memorizar nada.
+
+10:12.688 --> 10:17.947
+Y a veces nos interesa que la dimensión no desaparezca del todo, sino que quede con
+
+10:17.947 --> 10:23.016
+tamaño uno. Para eso está keepdims. En la próxima clase veremos por qué es útil.
+
+10:24.320 --> 10:29.800
+Vamos con el primer ejercicio del boletín. Nos piden normalizar una matriz para que
+
+10:29.800 --> 10:35.083
+el menor elemento sea cero, y el mayor, uno. Hagámoslo pensando, no buscando una
+
+10:35.083 --> 10:36.073
+función mágica.
+
+10:36.673 --> 10:40.600
+Primer paso: si resto el mínimo, el menor pasa a ser cero.
+
+10:40.600 --> 10:44.797
+El mínimo es menos cinco, y restar menos cinco es sumar cinco.
+
+10:45.397 --> 10:49.046
+Segundo paso: ahora el mayor vale cuatro más cinco, nueve.
+
+10:49.046 --> 10:52.003
+Si divido entre nueve, el mayor pasa a ser uno.
+
+10:52.003 --> 10:55.023
+Y nueve es justamente el máximo menos el mínimo.
+
+10:55.623 --> 11:01.756
+Comprobamos con la primera fila. Uno más cinco, seis, entre nueve: 0,667.
+
+11:01.756 --> 11:08.813
+Cuatro más cinco, nueve, entre nueve: uno. Menos cuatro más cinco, uno, entre nueve:
+
+11:08.813 --> 11:09.317
+0,111.
+
+11:09.917 --> 11:14.898
+Y en NumPy, una línea. No hay ejes que indicar, porque queremos el mínimo y el
+
+11:14.898 --> 11:16.495
+máximo de toda la matriz.
+
+11:17.095 --> 11:22.961
+Si el enunciado dijera por columnas, solo cambiaría una cosa: pondríamos axis igual
+
+11:22.961 --> 11:25.081
+a cero dentro de min y de max.
+
+11:26.387 --> 11:31.567
+Hagamos balance. Un array se define por su forma: el tamaño de cada dimensión.
+
+11:32.167 --> 11:37.548
+Todos sus elementos son del mismo tipo, y eso lo hace rápido, pero también puede
+
+11:37.548 --> 11:39.431
+cortar decimales sin avisar.
+
+11:40.031 --> 11:45.788
+El asterisco opera elemento a elemento, y la arroba es el producto matricial, filas
+
+11:45.788 --> 11:46.690
+por columnas.
+
+11:47.290 --> 11:50.549
+Y el eje que indicáis es el que desaparece del resultado.
+
+11:51.149 --> 11:56.573
+En la segunda clase aprenderemos a seleccionar partes de un array, a filtrar con
+
+11:56.573 --> 12:00.167
+condiciones, y a combinar arrays de formas distintas.
+
+12:00.167 --> 12:02.066
+Un saludo, y hasta entonces.

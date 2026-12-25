@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00.120 --> 00:06.279
+Bienvenidos. Hoy trabajamos con pandas, la herramienta para manejar tablas de datos
+
+00:06.279 --> 00:12.142
+reales. Veremos cómo se organiza una tabla, cómo se eligen filas y columnas sin
+
+00:12.142 --> 00:18.153
+equivocarse, cómo se tratan los huecos, y dedicaremos un buen rato a la operación
+
+00:18.153 --> 00:20.157
+más útil de todas: agrupar.
+
+00:21.487 --> 00:26.675
+En la clase anterior las columnas no tenían nombre: eran la cero, la uno, la dos.
+
+00:26.675 --> 00:30.967
+Con pandas, la tabla lleva etiquetas. Esa tabla se llama DataFrame.
+
+00:31.567 --> 00:36.030
+Tiene tres partes. Las columnas, cada una con su nombre y su tipo.
+
+00:36.030 --> 00:39.478
+El índice, que identifica las filas. Y los valores.
+
+00:40.078 --> 00:45.856
+El índice es la gran diferencia con NumPy. Es un nombre para cada fila, y pandas lo
+
+00:45.856 --> 00:51.633
+conserva cuando filtramos u ordenamos. Si nos quedamos con las filas de Eva e Iván,
+
+00:51.633 --> 00:54.835
+seguirán llamándose dos y tres, no cero y uno.
+
+00:55.435 --> 00:59.832
+Eso tiene ventajas, porque siempre sabemos de dónde viene cada dato.
+
+00:59.832 --> 01:04.747
+Y tiene un peligro: después de filtrar, la fila llamada dos ya no está en la
+
+01:04.747 --> 01:09.791
+posición dos. De ahí viene la confusión que resolveremos dentro de un momento.
+
+01:10.391 --> 01:14.181
+Una columna suelta es una Series: un vector de NumPy con índice.
+
+01:14.181 --> 01:16.610
+Se obtiene con el nombre entre corchetes.
+
+01:17.210 --> 01:22.570
+Y si ponemos una lista de nombres, con dobles corchetes, obtenemos otra tabla.
+
+01:22.570 --> 01:28.273
+Esta diferencia importa: scikit-learn exige que las características sean una tabla,
+
+01:28.273 --> 01:29.717
+aunque solo haya una.
+
+01:31.020 --> 01:35.224
+Al cargar un fichero, cuatro órdenes que deberíais ejecutar siempre.
+
+01:35.824 --> 01:40.028
+Head enseña las primeras filas. Sirve para comprobar que se ha leído bien.
+
+01:40.628 --> 01:44.674
+Info da el tipo de cada columna y cuántos valores no nulos hay.
+
+01:44.674 --> 01:49.233
+Si una columna de números aparece como object, es que hay texto colado.
+
+01:49.833 --> 01:55.333
+Describe resume las columnas numéricas: media, desviación, mínimo, cuartiles y
+
+01:55.333 --> 02:00.056
+máximo. Ahí se ven los valores absurdos, como una edad de 200 años.
+
+02:00.656 --> 02:04.275
+Y value counts cuenta cuántas veces aparece cada valor.
+
+02:04.275 --> 02:08.487
+Aplicado a la clase, nos dice si el problema está desbalanceado.
+
+02:09.820 --> 02:15.193
+Para elegir filas y columnas hay dos herramientas que se confunden constantemente.
+
+02:15.193 --> 02:18.797
+Loc trabaja con etiquetas. Iloc trabaja con posiciones.
+
+02:19.397 --> 02:22.960
+Con loc pido por nombre: la fila eva, columna nota.
+
+02:22.960 --> 02:23.519
+Un seis.
+
+02:24.119 --> 02:27.536
+Con iloc pido por posición: fila dos, columna uno.
+
+02:27.536 --> 02:28.766
+Es la misma celda.
+
+02:29.366 --> 02:33.920
+Y la trampa. En iloc el final de un corte no se incluye, como en NumPy.
+
+02:33.920 --> 02:35.716
+De cero a dos son dos filas.
+
+02:36.316 --> 02:40.042
+Pero en loc el final sí se incluye. De ana a eva son tres filas.
+
+02:40.042 --> 02:41.963
+Es la pregunta trampa de siempre.
+
+02:42.563 --> 02:47.414
+¿Por qué esa diferencia? Porque con etiquetas no hay un siguiente evidente.
+
+02:47.414 --> 02:52.653
+Si pidiera de ana hasta justo antes de eva, tendría que saber cuál viene después.
+
+02:52.653 --> 02:56.081
+Es más natural decir de ana a eva, las dos incluidas.
+
+02:57.387 --> 03:02.669
+Un caso para pensar. El índice de mi tabla es dos, cinco y nueve, porque he filtrado
+
+03:02.669 --> 03:06.567
+filas. ¿Qué devuelve iloc de cero, y qué devuelve loc de cero?
+
+03:11.167 --> 03:16.224
+Iloc de cero devuelve la primera fila, la que se llama dos, porque mira posiciones.
+
+03:16.824 --> 03:21.314
+Loc de cero da un error, porque no hay ninguna fila que se llame cero.
+
+03:21.314 --> 03:24.970
+Si queremos renumerar tras un filtro, usamos reset index.
+
+03:26.287 --> 03:29.554
+Filtrar funciona igual que en NumPy: con una máscara.
+
+03:29.554 --> 03:32.636
+Queremos los alumnos del grupo A que han aprobado.
+
+03:33.236 --> 03:38.284
+Son dos condiciones, cada una entre paréntesis, unidas con el ampersand.
+
+03:38.884 --> 03:43.116
+La primera deja a Ana, Eva y Sara. La segunda descarta a Sara.
+
+03:43.116 --> 03:44.276
+Quedan dos filas.
+
+03:45.476 --> 03:50.745
+Y crear una columna nueva es asignarla. Por ejemplo, la nota por hora de estudio,
+
+03:50.745 --> 03:53.347
+calculada de golpe para todas las filas.
+
+03:55.153 --> 04:01.772
+Resolvamos un ejercicio del boletín. Cada alumno tiene cuatro notas: práctica y
+
+04:01.772 --> 04:08.139
+teoría, de dos evaluaciones. La nota final es un 65 % de teoría y un 35 % de
+
+04:08.139 --> 04:08.893
+práctica.
+
+04:09.493 --> 04:14.295
+Primero, la media de práctica de Luis: ocho y tres, entre dos, 5,5.
+
+04:14.295 --> 04:17.879
+Después la de teoría: dos y diez, entre dos, seis.
+
+04:18.479 --> 04:27.521
+Y ponderamos: 0,35 por 5,5, más 0,65 por seis.
+
+04:27.521 --> 04:31.648
+1,925 más 3,9: 5,825.
+
+04:32.248 --> 04:37.612
+En pandas no se hace alumno por alumno. Seleccionamos las dos columnas de práctica,
+
+04:37.612 --> 04:42.523
+y pedimos la media con axis igual a uno, porque queremos un número por fila.
+
+04:42.523 --> 04:44.979
+Exactamente lo que vimos con los ejes.
+
+04:45.579 --> 04:52.606
+Las otras dos salen a la vez. Marta, 4,85. Y Sofía, 7,825.
+
+04:53.206 --> 04:58.095
+Y si ahora queremos una columna que diga aprobado o suspenso, usamos el where de
+
+04:58.095 --> 04:59.500
+NumPy que ya conocemos.
+
+05:00.820 --> 05:05.746
+Los datos reales tienen huecos. Pandas los marca como NaN, que significa no es un
+
+05:05.746 --> 05:06.172
+número.
+
+05:06.772 --> 05:11.123
+Un detalle curioso: NaN no es igual a nada, ni siquiera a sí mismo.
+
+05:11.123 --> 05:15.149
+Así que preguntar si un valor es igual a NaN siempre da falso.
+
+05:15.149 --> 05:18.137
+Para detectarlos hay que usar la función isna.
+
+05:18.737 --> 05:24.460
+Primero, contarlos. Isna da una máscara, y al sumarla tenemos cuántos faltan por
+
+05:24.460 --> 05:25.032
+columna.
+
+05:25.632 --> 05:30.432
+Después, decidir. Si son pocas filas, se pueden eliminar con dropna.
+
+05:31.032 --> 05:34.711
+O se pueden rellenar con fillna, por ejemplo con la media.
+
+05:34.711 --> 05:39.913
+Aquí la media de ocho, seis y cuatro es seis, así que los dos huecos pasan a valer
+
+05:39.913 --> 05:40.230
+seis.
+
+05:40.830 --> 05:46.007
+Ojo con una idea que repetiremos mucho: esa media se calcula solo con los datos de
+
+05:46.007 --> 05:51.058
+entrenamiento. Si usamos los de test, estamos haciendo trampa sin darnos cuenta.
+
+05:52.387 --> 05:57.597
+La operación estrella de pandas es groupby. Pregunta típica: ¿cuál es la nota media
+
+05:57.597 --> 05:58.476
+de cada grupo?
+
+05:59.076 --> 06:02.728
+Pensemos cómo lo haríamos a mano, con papel y lápiz.
+
+06:02.728 --> 06:08.487
+Recortaríamos las filas, haríamos un montón por cada grupo, calcularíamos la media
+
+06:08.487 --> 06:12.982
+de cada montón, y apuntaríamos los resultados en una hoja nueva.
+
+06:12.982 --> 06:14.948
+Pandas hace exactamente eso.
+
+06:15.548 --> 06:19.251
+Se entiende en tres pasos: dividir, aplicar y combinar.
+
+06:19.851 --> 06:23.070
+Dividir: pandas separa las filas según su grupo.
+
+06:23.070 --> 06:25.752
+Las de A por un lado, las de B por otro.
+
+06:26.352 --> 06:30.292
+Aplicar: a cada montón le calculamos la media.
+
+06:30.292 --> 06:36.717
+Ocho más seis más tres, entre tres, 5,67. Cuatro más siete, entre dos, 5,5.
+
+06:37.317 --> 06:42.546
+Combinar: junta los resultados en una tabla nueva, con el grupo como índice.
+
+06:43.146 --> 06:48.351
+Con agg podemos pedir varias medidas a la vez: media, máximo, número de filas, lo
+
+06:48.351 --> 06:49.379
+que necesitemos.
+
+06:50.687 --> 06:56.005
+Con groupby se responde a una cantidad enorme de preguntas, solo cambiando qué
+
+06:56.005 --> 06:59.823
+agrupamos, qué columna miramos, y qué cálculo aplicamos.
+
+07:00.423 --> 07:03.676
+¿Cuántos alumnos hay por grupo? El mismo esquema, con size.
+
+07:04.276 --> 07:07.790
+¿Cuál es la nota más alta de cada grupo, y de quién es?
+
+07:07.790 --> 07:12.710
+Aquí usamos idxmax, que devuelve la etiqueta de la fila donde está el máximo.
+
+07:12.710 --> 07:15.330
+Y con loc recuperamos esas filas enteras.
+
+07:15.930 --> 07:21.382
+Y un caso especialmente útil: rellenar los huecos con la media de su propio grupo,
+
+07:21.382 --> 07:26.900
+en lugar de con la media general. Transform calcula la media de cada grupo, pero la
+
+07:26.900 --> 07:31.022
+repite en todas sus filas, y así encaja con la tabla original.
+
+07:31.622 --> 07:36.038
+Resumiendo la diferencia: agg y mean devuelven una fila por grupo.
+
+07:36.038 --> 07:39.115
+Transform devuelve una fila por fila original.
+
+07:40.420 --> 07:45.428
+La información suele venir repartida. Una tabla con los alumnos, y otra con los
+
+07:45.428 --> 07:49.739
+grupos y su profesor. Queremos saber qué profesor tiene cada alumno.
+
+07:50.339 --> 07:53.735
+Las dos tablas tienen una columna en común, el grupo.
+
+07:53.735 --> 07:58.797
+Merge busca, para cada fila de la izquierda, la fila de la derecha que tiene el
+
+07:58.797 --> 08:00.335
+mismo valor, y las pega.
+
+08:00.935 --> 08:04.731
+¿Y Eva, cuyo grupo no está en la otra tabla? Depende de how.
+
+08:04.731 --> 08:08.337
+Con inner, solo quedan las que encajan, y Eva desaparece.
+
+08:08.337 --> 08:13.461
+Con left, se conservan todas las de la izquierda, y el profesor de Eva es un NaN.
+
+08:14.061 --> 08:18.535
+Un consejo práctico: comprobad el número de filas antes y después.
+
+08:18.535 --> 08:23.687
+Si crece sin que lo esperéis, es que hay valores repetidos en la clave de la
+
+08:23.687 --> 08:26.669
+derecha, y las filas se están multiplicando.
+
+08:27.987 --> 08:32.671
+En resumen. Pandas son tablas con nombre en las columnas y en las filas.
+
+08:33.271 --> 08:37.775
+Loc usa etiquetas e incluye el final. Iloc usa posiciones y no lo incluye.
+
+08:38.375 --> 08:40.914
+Isna detecta huecos, y fillna los rellena.
+
+08:41.514 --> 08:43.605
+Groupby divide, aplica y combina.
+
+08:44.205 --> 08:46.345
+Y merge une tablas por una columna común.
+
+08:46.945 --> 08:52.217
+En la próxima clase dibujaremos los datos, y entrenaremos el primer modelo con
+
+08:52.217 --> 08:54.988
+scikit-learn, usando las flores del iris.

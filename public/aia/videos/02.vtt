@@ -1,0 +1,493 @@
+WEBVTT
+
+00:00.120 --> 00:05.710
+Bienvenidos a la segunda clase de NumPy. En la anterior vimos qué es un array y cómo
+
+00:05.710 --> 00:10.900
+se opera con él. Hoy aprenderemos a quedarnos con la parte que nos interesa, a
+
+00:10.900 --> 00:15.824
+filtrar con condiciones, y a combinar arrays que no tienen la misma forma.
+
+00:15.824 --> 00:21.347
+Y dedicaremos la segunda mitad a resolver ejercicios del boletín, razonándolos paso
+
+00:21.347 --> 00:21.813
+a paso.
+
+00:23.120 --> 00:28.276
+Para acceder a los datos usamos corchetes, con las filas primero y las columnas
+
+00:28.276 --> 00:30.364
+después. Y se cuenta desde cero.
+
+00:30.964 --> 00:34.860
+Un elemento suelto: fila uno, columna tres. Es el trece.
+
+00:35.460 --> 00:37.514
+Una fila entera: solo la fila dos.
+
+00:38.114 --> 00:43.746
+Una columna entera: los dos puntos significan todas las filas, y nos quedamos con la
+
+00:43.746 --> 00:44.551
+columna uno.
+
+00:45.151 --> 00:48.819
+Y un trozo: filas de cero a dos y columnas de uno a cuatro.
+
+00:48.819 --> 00:51.182
+El final, como siempre, no se incluye.
+
+00:51.782 --> 00:57.118
+El corte admite un tercer número, el paso. Con paso dos, cogemos uno de cada dos.
+
+00:57.118 --> 01:02.652
+Y con paso menos uno, recorremos al revés, así que dos puntos, dos puntos, menos uno
+
+01:02.652 --> 01:03.838
+invierte un array.
+
+01:04.438 --> 01:08.944
+Los negativos cuentan desde el final. Menos uno es la última columna.
+
+01:08.944 --> 01:14.299
+Lo usaréis muchísimo para separar las características de la clase, que suele ir la
+
+01:14.299 --> 01:14.756
+última.
+
+01:15.356 --> 01:20.699
+Y una trampa clásica. Un corte no es una copia: es una vista, una ventana a los
+
+01:20.699 --> 01:24.825
+mismos datos. Si modificáis el trozo, modificáis el original.
+
+01:24.825 --> 01:26.787
+Si no queréis eso, usad copy.
+
+01:28.087 --> 01:33.550
+Lo de las vistas merece un ejemplo propio, porque provoca errores muy difíciles de
+
+01:33.550 --> 01:38.946
+encontrar. Tenemos un array de cuatro números, y guardamos en b los dos primeros.
+
+01:39.546 --> 01:44.603
+Uno piensa que b es un array nuevo. Pero no: b es una ventana que mira a las dos
+
+01:44.603 --> 01:48.016
+primeras casillas de a. No hay más números en memoria.
+
+01:48.616 --> 01:54.156
+Así que si escribo un 99 en la primera posición de b, a también cambia.
+
+01:54.756 --> 02:00.036
+¿Por qué hace esto NumPy? Por eficiencia. Si tenemos un array de un gigabyte y
+
+02:00.036 --> 02:03.285
+pedimos un trozo, copiarlo sería un desperdicio.
+
+02:03.285 --> 02:08.429
+Prefiere compartir, y que seamos nosotros quienes pidamos la copia cuando la
+
+02:08.429 --> 02:09.242
+necesitemos.
+
+02:09.842 --> 02:15.257
+En cambio, cuando seleccionamos con una lista de posiciones o con una máscara, que
+
+02:15.257 --> 02:20.409
+veremos ahora mismo, sí se hace copia, porque los elementos no están seguidos.
+
+02:21.720 --> 02:26.611
+También podemos seleccionar con condiciones. Tenemos cinco notas y queremos las
+
+02:26.611 --> 02:27.230
+aprobadas.
+
+02:27.830 --> 02:33.615
+Al escribir notas mayor o igual que cinco, NumPy compara cada elemento y devuelve
+
+02:33.615 --> 02:37.257
+otro array, de verdaderos y falsos. Es una máscara.
+
+02:37.857 --> 02:43.384
+Si usamos esa máscara como índice, nos quedamos solo con los elementos donde hay un
+
+02:43.384 --> 02:45.515
+verdadero: siete, cinco y nueve.
+
+02:46.115 --> 02:50.351
+Pensad en la máscara como en una plantilla de cartón con agujeros.
+
+02:50.351 --> 02:55.229
+La colocamos sobre los datos, y solo vemos los que coinciden con un agujero.
+
+02:55.829 --> 03:01.937
+Y como verdadero vale uno y falso vale cero, la media de la máscara es directamente
+
+03:01.937 --> 03:05.691
+la proporción de aprobados: tres de cinco, un 60 %.
+
+03:06.291 --> 03:11.696
+Este truco lo usaremos continuamente. La tasa de aciertos de un clasificador es,
+
+03:11.696 --> 03:16.290
+exactamente, la media de la comparación entre lo predicho y lo real.
+
+03:16.890 --> 03:22.583
+Para combinar condiciones se usa el ampersand, y cada condición va entre paréntesis.
+
+03:22.583 --> 03:25.566
+Olvidar los paréntesis es un error habitual.
+
+03:26.887 --> 03:29.826
+Una máscara también sirve para cambiar valores.
+
+03:29.826 --> 03:33.704
+Todo lo que cumpla la condición recibe el valor que asignemos.
+
+03:33.704 --> 03:36.831
+Por ejemplo, poner un cero en todos los negativos.
+
+03:37.431 --> 03:42.578
+Si lo que queremos es elegir entre dos valores según la condición, tenemos where.
+
+03:42.578 --> 03:47.342
+Recibe tres cosas: la condición, qué poner si se cumple, y qué poner si no.
+
+03:47.942 --> 03:51.979
+Es como un si, si no, aplicado a todos los elementos a la vez.
+
+03:51.979 --> 03:57.057
+Lo usamos para resolver el ejercicio diez del boletín: cambiar el signo de los
+
+03:57.057 --> 03:59.531
+elementos que están entre tres y ocho.
+
+04:00.131 --> 04:05.322
+Leámoslo en voz alta. Donde m sea mayor o igual que tres, y a la vez menor o igual
+
+04:05.322 --> 04:08.804
+que ocho, pon menos m. En el resto, deja m como estaba.
+
+04:09.404 --> 04:14.899
+Un detalle sobre los paréntesis. En Python, el ampersand se evalúa antes que las
+
+04:14.899 --> 04:20.532
+comparaciones. Si no los ponemos, intentará calcular tres ampersand m, y saldrá un
+
+04:20.532 --> 04:21.975
+error muy poco claro.
+
+04:23.287 --> 04:28.230
+Llegamos a la idea más potente de NumPy, el broadcasting: operar con arrays de
+
+04:28.230 --> 04:33.364
+formas distintas. ¿Qué pasa si a esta matriz de dos por tres le sumo un vector de
+
+04:33.364 --> 04:33.681
+tres?
+
+04:34.281 --> 04:39.614
+En matemáticas esa suma no existe: no se pueden sumar matrices de tamaños distintos.
+
+04:39.614 --> 04:43.995
+Pero la intención se entiende, queremos sumar ese vector a cada fila.
+
+04:43.995 --> 04:46.090
+Y eso es lo que NumPy interpreta.
+
+04:46.690 --> 04:51.965
+NumPy estira el vector: lo repite en cada fila hasta que las formas encajan.
+
+04:51.965 --> 04:56.338
+En realidad no copia nada, pero así es como hay que imaginarlo.
+
+04:56.938 --> 04:58.746
+Y después suma elemento a elemento.
+
+04:59.346 --> 05:03.583
+La regla se aplica comparando las formas de derecha a izquierda.
+
+05:03.583 --> 05:08.417
+Dos dimensiones son compatibles si son iguales, o si una de ellas es uno.
+
+05:09.017 --> 05:14.000
+¿Y por qué de derecha a izquierda? Porque la última dimensión es la de las
+
+05:14.000 --> 05:18.782
+características, y lo más habitual es tener un vector con un número por
+
+05:18.782 --> 05:24.439
+característica. Si a una forma le faltan dimensiones por la izquierda, NumPy imagina
+
+05:24.439 --> 05:25.314
+que hay unos.
+
+05:25.914 --> 05:30.015
+Ejemplos. Cien, tres, con tres: el tres coincide, funciona.
+
+05:30.015 --> 05:34.671
+Cien, tres, con cien, uno: tres y uno, bien, y cien con cien, bien.
+
+05:34.671 --> 05:38.911
+Pero cien, tres, con cien: compara tres con cien, y da error.
+
+05:39.511 --> 05:45.000
+Cuando os salga ese error, la solución suele ser convertir el vector en columna con
+
+05:45.000 --> 05:46.522
+reshape menos uno, uno.
+
+05:47.853 --> 05:51.223
+Hay un caso que sorprende: cuando se estiran los dos.
+
+05:51.223 --> 05:54.974
+Sumemos una columna de tres elementos y una fila de cuatro.
+
+05:55.574 --> 05:58.953
+La columna tiene forma tres, uno. La fila, cuatro.
+
+05:58.953 --> 06:04.291
+Comparamos de derecha a izquierda. Uno y cuatro: el uno se estira hasta cuatro.
+
+06:04.291 --> 06:07.129
+Tres y nada: el nada se convierte en tres.
+
+06:07.729 --> 06:13.246
+El resultado es una tabla completa, tres por cuatro, con todas las combinaciones.
+
+06:13.246 --> 06:18.898
+Es una forma muy elegante de construir una tabla de sumar, o de calcular distancias
+
+06:18.898 --> 06:21.078
+entre todos los pares de puntos.
+
+06:21.678 --> 06:26.891
+Y también es una fuente de errores. Si queríais restar dos vectores de cien
+
+06:26.891 --> 06:32.591
+elementos, y uno de ellos es una columna, no obtendréis cien diferencias, sino una
+
+06:32.591 --> 06:38.430
+matriz de cien por cien. Sin ningún aviso. Por eso, ante la duda, imprimid la forma.
+
+06:39.753 --> 06:45.281
+Probemos. Tengo una matriz de cien por tres, y quiero restar a cada fila su propia
+
+06:45.281 --> 06:49.797
+media. Calculo la media con axis igual a uno, y resto directamente.
+
+06:49.797 --> 06:50.471
+¿Funciona?
+
+06:55.071 --> 07:00.764
+No funciona. La media por filas tiene forma cien, y al comparar por la derecha, tres
+
+07:00.764 --> 07:02.255
+contra cien no encaja.
+
+07:02.855 --> 07:06.604
+Se arregla con keepdims, que deja la forma en cien, uno.
+
+07:06.604 --> 07:09.885
+Ahora el uno se estira hasta tres, y todo cuadra.
+
+07:09.885 --> 07:11.023
+Para esto servía.
+
+07:12.353 --> 07:17.181
+Hagamos un ejercicio completo. Tenemos una matriz con tres ejemplos y dos
+
+07:17.181 --> 07:22.471
+características con escalas muy distintas. Queremos que cada columna tenga media
+
+07:22.471 --> 07:24.389
+cero y desviación típica uno.
+
+07:24.989 --> 07:28.145
+Paso uno: la media por columnas, con axis cero.
+
+07:28.145 --> 07:29.018
+Dos y veinte.
+
+07:29.618 --> 07:36.375
+Paso dos: la desviación típica, también por columnas.
+
+07:36.375 --> 07:38.160
+0,816 y 8,165.
+
+07:38.760 --> 07:44.902
+Comprobemos la primera. Las distancias a la media son menos uno, cero y uno.
+
+07:44.902 --> 07:51.530
+Sus cuadrados, uno, cero y uno. La media de los cuadrados, dos tercios, y su raíz,
+
+07:51.530 --> 07:52.014
+0,816.
+
+07:52.614 --> 07:57.793
+Paso tres, restar y dividir. Aquí actúa el broadcasting dos veces: tres, dos, con
+
+07:57.793 --> 07:58.049
+dos.
+
+07:58.649 --> 08:05.578
+Y el resultado: las dos columnas quedan idénticas, menos 1,225, cero y 1,225.
+
+08:05.578 --> 08:11.068
+Lo que importaba no era la escala, sino la posición relativa.
+
+08:11.068 --> 08:13.947
+Y no hemos escrito ningún bucle.
+
+08:15.253 --> 08:20.538
+Ejercicio cinco del boletín: crear una matriz con unos en los bordes y ceros en el
+
+08:20.538 --> 08:25.694
+interior. La clave está en darse cuenta de que el interior es un corte: desde la
+
+08:25.694 --> 08:29.367
+fila uno hasta la penúltima, y lo mismo con las columnas.
+
+08:29.967 --> 08:31.882
+Paso uno: una matriz llena de unos.
+
+08:32.482 --> 08:37.756
+Paso dos: cero en el interior. De uno a menos uno en filas, y de uno a menos uno en
+
+08:37.756 --> 08:42.902
+columnas. Recordad que el final no se incluye, así que el menos uno deja fuera la
+
+08:42.902 --> 08:43.347
+última.
+
+08:43.947 --> 08:48.837
+Dos líneas, y funciona para cualquier tamaño. Esa es la gracia de pensar en
+
+08:48.837 --> 08:51.967
+regiones, en lugar de en bucles con condiciones.
+
+08:53.287 --> 08:56.778
+Ejercicio ocho: un tablero de ajedrez con unos y ceros.
+
+08:56.778 --> 09:01.030
+Antes de escribir nada, busquemos el patrón. ¿Dónde están los unos?
+
+09:01.630 --> 09:05.387
+En las filas pares, los unos están en las columnas pares.
+
+09:05.387 --> 09:09.935
+Es decir, empezando en cero, y de dos en dos, en las dos dimensiones.
+
+09:10.535 --> 09:15.586
+Y en las filas impares, en las columnas impares: empezando en uno, y de dos en dos.
+
+09:16.186 --> 09:21.619
+Hay otra solución, con aritmética: hay un uno cuando la suma de fila y columna es
+
+09:21.619 --> 09:26.986
+par. Se puede hacer con broadcasting, sumando una columna y una fila de índices,
+
+09:26.986 --> 09:28.797
+como en la escena anterior.
+
+09:30.120 --> 09:34.856
+Otro clásico: dados tres puntos y uno nuevo, encontrar el más cercano.
+
+09:34.856 --> 09:39.998
+Es el corazón del algoritmo de los k vecinos, que veremos en la clase cinco.
+
+09:40.598 --> 09:44.278
+Primero restamos el punto nuevo a todos, con broadcasting.
+
+09:44.278 --> 09:48.783
+Cada fila es ahora un vector que va del punto nuevo a uno de los otros.
+
+09:49.383 --> 09:54.567
+Después elevamos al cuadrado, y sumamos por filas, con axis uno: uno, treinta y
+
+09:54.567 --> 09:55.420
+cuatro y dos.
+
+09:56.020 --> 10:01.491
+La raíz nos daría las distancias, pero para saber cuál es menor no hace falta.
+
+10:01.491 --> 10:06.190
+Con argmin obtenemos no el valor mínimo, sino su posición: la cero.
+
+10:06.790 --> 10:12.427
+Recordad la diferencia entre min y argmin, y entre max y argmax: el primero da el
+
+10:12.427 --> 10:18.273
+valor, el segundo dice dónde está. Con argmax elegiremos, más adelante, la clase más
+
+10:18.273 --> 10:18.899
+probable.
+
+10:20.220 --> 10:24.634
+Y el último del boletín: tenemos un array con nombres y otro con edades.
+
+10:24.634 --> 10:27.086
+Queremos los nombres ordenados por edad.
+
+10:27.686 --> 10:32.271
+Si ordenamos las edades con sort, perdemos la relación con los nombres.
+
+10:32.271 --> 10:37.566
+Lo que necesitamos no son las edades ordenadas, sino en qué orden hay que leer las
+
+10:37.566 --> 10:38.276
+posiciones.
+
+10:38.876 --> 10:42.956
+Eso es argsort: devuelve los índices que ordenarían el array.
+
+10:42.956 --> 10:46.167
+La menor edad, tres, está en la posición cuatro.
+
+10:46.167 --> 10:50.314
+Después doce, en la posición tres. Luego veintiuno, en la uno.
+
+10:50.314 --> 10:54.461
+Treinta y cuatro, en la cero. Y cincuenta y cuatro, en la dos.
+
+10:55.061 --> 10:58.929
+Y ahora usamos ese array de índices para leer los nombres.
+
+10:58.929 --> 11:04.198
+NumPy permite indexar con una lista de posiciones, y las devuelve en ese orden.
+
+11:04.798 --> 11:08.317
+En una línea: nombres, corchete, argsort de edades.
+
+11:08.317 --> 11:13.629
+Es un patrón que reaparecerá muchas veces: ordenar documentos por relevancia,
+
+11:13.629 --> 11:17.148
+vecinos por distancia, o variables por importancia.
+
+11:18.453 --> 11:23.546
+Repasemos. Los cortes son vistas: modificar el trozo modifica el original.
+
+11:24.146 --> 11:30.036
+Las máscaras seleccionan y modifican según una condición, y cada condición va entre
+
+11:30.036 --> 11:30.817
+paréntesis.
+
+11:31.417 --> 11:36.417
+El broadcasting compara formas de derecha a izquierda: iguales, o una de ellas uno.
+
+11:37.017 --> 11:40.335
+Y argmin y argsort no devuelven valores, sino posiciones.
+
+11:40.935 --> 11:46.544
+Os recomiendo que intentéis los ejercicios del boletín sin mirar las soluciones, y
+
+11:46.544 --> 11:51.059
+que antes de ejecutar cada línea predigáis la forma del resultado.
+
+11:51.059 --> 11:52.974
+En la próxima clase, pandas.

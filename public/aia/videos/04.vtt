@@ -1,0 +1,376 @@
+WEBVTT
+
+00:00.120 --> 00:05.217
+Hola de nuevo. Hoy cerramos el tema uno entrenando nuestro primer modelo.
+
+00:05.217 --> 00:11.082
+Lo haremos con calma, siguiendo la práctica del iris: conocer los datos, dibujarlos,
+
+00:11.082 --> 00:15.341
+separarlos, escalarlos, entrenar un clasificador y evaluarlo.
+
+00:15.341 --> 00:20.647
+Y en cada paso nos preguntaremos por qué se hace así, y qué pasaría si no lo
+
+00:20.647 --> 00:21.415
+hiciéramos.
+
+00:22.720 --> 00:28.919
+El iris es una flor, y este conjunto de datos, de 1936, es probablemente el más
+
+00:28.919 --> 00:32.685
+usado de la historia para enseñar clasificación.
+
+00:32.685 --> 00:38.806
+Tiene ciento cincuenta flores, cincuenta de cada una de tres especies: setosa,
+
+00:38.806 --> 00:40.610
+versicolor y virginica.
+
+00:41.210 --> 00:46.535
+De cada flor se midieron cuatro cosas, en centímetros: largo y ancho del sépalo, y
+
+00:46.535 --> 00:51.405
+largo y ancho del pétalo. Así que la matriz de características es de ciento
+
+00:51.405 --> 00:52.768
+cincuenta por cuatro.
+
+00:53.368 --> 00:58.800
+Y el vector y tiene ciento cincuenta números, que valen cero, uno o dos, según la
+
+00:58.800 --> 01:04.365
+especie. Ojo, esos números son etiquetas. Que virginica sea el dos no significa que
+
+01:04.365 --> 01:06.243
+sea el doble que versicolor.
+
+01:06.843 --> 01:12.366
+El objetivo: que, dada una flor nueva con sus cuatro medidas, el programa diga de
+
+01:12.366 --> 01:13.389
+qué especie es.
+
+01:14.720 --> 01:19.867
+Antes de modelar, dibujad. Con matplotlib hay tres gráficos que cubren casi todo.
+
+01:20.467 --> 01:25.749
+El de líneas, para ver cómo evoluciona algo, por ejemplo el error durante el
+
+01:25.749 --> 01:26.722
+entrenamiento.
+
+01:27.322 --> 01:32.692
+El de dispersión, para ver la relación entre dos variables, y si las clases se
+
+01:32.692 --> 01:33.243
+separan.
+
+01:33.843 --> 01:39.049
+Y el histograma, para ver cómo se reparte una variable: si es simétrica, si tiene
+
+01:39.049 --> 01:40.785
+cola, si hay valores raros.
+
+01:41.385 --> 01:46.662
+El esqueleto siempre es el mismo: creamos la figura y los ejes, dibujamos, ponemos
+
+01:46.662 --> 01:48.721
+título y etiquetas, y mostramos.
+
+01:50.053 --> 01:55.477
+Dibujemos el largo del pétalo en horizontal, y el ancho en vertical, con un color
+
+01:55.477 --> 01:56.280
+por especie.
+
+01:56.880 --> 02:00.049
+Antes de entrenar nada, ya sabemos muchas cosas.
+
+02:00.049 --> 02:05.527
+Las setosas están completamente separadas: con preguntar si el pétalo mide menos de
+
+02:05.527 --> 02:09.487
+dos centímetros y medio, las clasificamos sin un solo fallo.
+
+02:10.087 --> 02:15.177
+Las otras dos se tocan. Hay una zona en la que conviven, y ahí cualquier
+
+02:15.177 --> 02:20.832
+clasificador va a cometer errores. No es culpa del algoritmo: con estas medidas,
+
+02:20.832 --> 02:22.670
+sencillamente, se parecen.
+
+02:23.270 --> 02:28.801
+Por eso se dibuja primero. La gráfica nos dice qué esperar, y si luego un modelo
+
+02:28.801 --> 02:31.981
+presume de un acierto perfecto, sospecharemos.
+
+02:33.287 --> 02:38.633
+Y ahora, a entrenar. La gran virtud de scikit-learn es que todos los modelos se usan
+
+02:38.633 --> 02:41.497
+igual. Aprended uno y los sabréis usar todos.
+
+02:42.097 --> 02:48.201
+Necesitamos dos cosas. La matriz x mayúscula, con las características, y el vector
+
+02:48.201 --> 02:50.583
+y, con lo que queremos predecir.
+
+02:51.183 --> 02:55.189
+Primer paso: crear el modelo, eligiendo sus hiperparámetros.
+
+02:55.189 --> 02:57.793
+Son los ajustes que decidimos nosotros.
+
+02:58.393 --> 03:04.556
+Segundo: fit, ajustar. Aquí el modelo aprende sus parámetros a partir de los datos.
+
+03:05.156 --> 03:07.827
+Tercero: predict, predecir ejemplos nuevos.
+
+03:08.427 --> 03:13.740
+Y cuarto: score, medir qué tal lo hace. En clasificación, la proporción de aciertos.
+
+03:14.340 --> 03:18.434
+No confundáis las dos palabras, porque es pregunta de examen.
+
+03:18.434 --> 03:23.333
+Hiperparámetro: lo elijo yo antes de entrenar, como el número de vecinos.
+
+03:23.333 --> 03:27.427
+Parámetro: lo aprende el modelo, como los pesos de una recta.
+
+03:28.027 --> 03:30.767
+¿Y dónde guarda el modelo lo que ha aprendido?
+
+03:30.767 --> 03:35.651
+En atributos que terminan en guion bajo. Coef guion bajo, mean guion bajo, classes
+
+03:35.651 --> 03:40.357
+guion bajo. Ese guion final es un convenio: significa que ese valor no lo hemos
+
+03:40.357 --> 03:44.050
+puesto nosotros, sino que ha salido de los datos al hacer fit.
+
+03:45.353 --> 03:50.409
+¿Y por qué hay un train y un test? Porque evaluar con los mismos ejemplos con los
+
+03:50.409 --> 03:55.152
+que se entrena es como poner en el examen los ejercicios resueltos en clase.
+
+03:55.152 --> 03:57.710
+No mide si se ha aprendido, mide memoria.
+
+03:58.310 --> 04:03.869
+Llevémoslo al extremo. Imaginad un modelo que solo guarda los datos en una lista, y
+
+04:03.869 --> 04:08.021
+cuando le preguntáis por uno, lo busca y devuelve su etiqueta.
+
+04:08.021 --> 04:11.771
+Con los datos de entrenamiento acierta el cien por cien.
+
+04:11.771 --> 04:17.329
+Con una flor nueva, no sabe qué decir. Evaluado con entrenamiento, parece perfecto.
+
+04:17.329 --> 04:18.870
+Y no ha aprendido nada.
+
+04:19.470 --> 04:25.148
+Así que apartamos una parte, típicamente un veinte o un veinticinco por ciento, y no
+
+04:25.148 --> 04:26.906
+la tocamos hasta el final.
+
+04:27.506 --> 04:32.220
+Conviene que la proporción de clases sea la misma en las dos partes.
+
+04:32.220 --> 04:37.904
+Eso es estratificar: en el total hay un sesenta por ciento de azules, y en el test
+
+04:37.904 --> 04:39.499
+también, tres de cinco.
+
+04:40.099 --> 04:46.035
+En código, una línea. Test size es la fracción que apartamos, stratify mantiene las
+
+04:46.035 --> 04:51.542
+proporciones, y random state fija la semilla para que salga siempre lo mismo.
+
+04:52.142 --> 04:57.728
+¿Qué porcentaje apartar? Es un equilibrio. Cuanto más test, más fiable es la medida;
+
+04:57.728 --> 05:03.049
+pero menos datos quedan para aprender. Con muchos miles de ejemplos, un diez por
+
+05:03.049 --> 05:08.302
+ciento sobra. Con pocos, es mejor la validación cruzada, que veremos en el tema
+
+05:08.302 --> 05:08.635
+tres.
+
+05:09.953 --> 05:14.590
+Muchos modelos necesitan que las variables estén en la misma escala.
+
+05:14.590 --> 05:20.181
+Para eso usamos un transformador, por ejemplo StandardScaler, que resta la media y
+
+05:20.181 --> 05:21.886
+divide por la desviación.
+
+05:22.486 --> 05:27.033
+Un transformador tiene dos verbos. Fit aprende la media y la desviación.
+
+05:27.033 --> 05:28.360
+Transform las aplica.
+
+05:28.960 --> 05:32.573
+Y aquí está el error más frecuente de las prácticas.
+
+05:32.573 --> 05:36.533
+En entrenamiento, fit transform. En test, solo transform.
+
+05:36.533 --> 05:38.062
+Nunca fit con el test.
+
+05:38.662 --> 05:43.994
+Si ajustamos con todos los datos, el modelo recibe información del test antes de
+
+05:43.994 --> 05:49.592
+tiempo. Se llama fuga de datos, y hace que los resultados parezcan mejores de lo que
+
+05:49.592 --> 05:49.858
+son.
+
+05:50.458 --> 05:55.620
+Pensadlo así. El test representa el futuro. Las flores que todavía no habéis visto.
+
+05:55.620 --> 05:59.475
+¿Cómo ibais a usar la media de unas flores que aún no existen?
+
+05:59.475 --> 06:03.206
+Lo que no tendríais en la vida real, no lo podéis usar aquí.
+
+06:04.520 --> 06:10.310
+Juntémoslo todo con el iris. Separamos: ciento doce flores para entrenar, y treinta
+
+06:10.310 --> 06:11.706
+y ocho para el test.
+
+06:12.306 --> 06:17.280
+Ajustamos el escalador con entrenamiento, y lo aplicamos a los dos conjuntos.
+
+06:17.880 --> 06:23.423
+Creamos el clasificador, en este caso cinco vecinos, y lo entrenamos con los datos
+
+06:23.423 --> 06:24.302
+ya escalados.
+
+06:24.902 --> 06:29.750
+Y evaluamos en los dos sitios. ¿Por qué también en entrenamiento, si no es fiable?
+
+06:29.750 --> 06:32.175
+Porque la comparación es muy informativa.
+
+06:32.775 --> 06:38.486
+Si los dos son altos y parecidos, vamos bien. Si el de entrenamiento es alto y el de
+
+06:38.486 --> 06:41.750
+test bajo, el modelo ha memorizado: sobreajuste.
+
+06:41.750 --> 06:46.510
+Y si los dos son bajos, el modelo es demasiado simple: se queda corto.
+
+06:47.110 --> 06:50.634
+Y para una flor nueva, un detalle que se olvida siempre.
+
+06:50.634 --> 06:55.732
+Hay que pasarla como matriz de una fila, con dobles corchetes, y escalarla con el
+
+06:55.732 --> 06:56.739
+mismo escalador.
+
+06:58.053 --> 07:04.736
+Una pregunta de examen. Un compañero escala todos los datos juntos, luego separa en
+
+07:04.736 --> 07:08.843
+entrenamiento y test, y obtiene un 97 % de acierto.
+
+07:08.843 --> 07:10.131
+¿Qué le diríais?
+
+07:14.731 --> 07:21.506
+Que hay fuga de datos: la media y la desviación se han calculado mirando también el
+
+07:21.506 --> 07:25.015
+test, así que ese 97 % puede ser optimista.
+
+07:25.615 --> 07:31.273
+El orden correcto es separar primero, y ajustar el escalador solo con entrenamiento.
+
+07:31.273 --> 07:34.102
+O, más fácil, meterlo todo en un Pipeline.
+
+07:35.420 --> 07:40.929
+Para no equivocarnos, scikit-learn permite encadenar los pasos en una tubería, un
+
+07:40.929 --> 07:41.541
+Pipeline.
+
+07:43.141 --> 07:47.954
+Se comporta como un único modelo. Al hacer fit, ajusta el escalador y el
+
+07:47.954 --> 07:52.031
+clasificador con entrenamiento. Al predecir, solo transforma.
+
+07:52.031 --> 07:55.039
+La fuga de datos desaparece por construcción.
+
+07:55.639 --> 07:59.016
+¿Y cómo elegimos el número de vecinos? Probando.
+
+07:59.016 --> 08:04.646
+GridSearchCV entrena con cada combinación, la evalúa con validación cruzada y se
+
+08:04.646 --> 08:05.983
+queda con la mejor.
+
+08:06.583 --> 08:11.751
+Fijaos en la notación: nombre del paso, dos guiones bajos, y nombre del
+
+08:11.751 --> 08:12.844
+hiperparámetro.
+
+08:13.444 --> 08:18.229
+¿Cuántos entrenamientos hace? Cuatro valores por cinco particiones, veinte.
+
+08:18.229 --> 08:21.482
+Más uno final con todo el entrenamiento: veintiuno.
+
+08:21.482 --> 08:24.162
+Y al test se va una sola vez, al terminar.
+
+08:25.487 --> 08:28.710
+Recapitulemos. Dibujad los datos antes de modelar.
+
+08:29.310 --> 08:33.337
+Separad el test al principio, estratificando, y no lo toquéis.
+
+08:33.937 --> 08:37.074
+Ajustad las transformaciones solo con entrenamiento.
+
+08:37.674 --> 08:42.410
+Comparad el acierto en entrenamiento y en test, para detectar sobreajuste.
+
+08:43.010 --> 08:46.086
+Y usad Pipelines, que evitan casi todos los errores.
+
+08:46.686 --> 08:49.664
+Hasta ahora, los modelos han sido cajas negras.
+
+08:49.664 --> 08:53.467
+En la próxima clase abrimos la primera: la regresión lineal.
