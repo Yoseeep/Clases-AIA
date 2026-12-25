@@ -1,0 +1,451 @@
+WEBVTT
+
+00:00.120 --> 00:03.732
+Hola a todos. Hoy es una clase de resolver problemas.
+
+00:03.732 --> 00:09.458
+Aprenderemos la iteración de políticas, que es una manera muy humana de encontrar la
+
+00:09.458 --> 00:15.047
+mejor estrategia: hago lo que sé, compruebo si algo se puede mejorar, y lo cambio.
+
+00:15.047 --> 00:20.772
+Resolveremos el problema seis del boletín, el de examen completo, y el de la empresa
+
+00:20.772 --> 00:22.885
+que decide si hacer publicidad.
+
+00:24.187 --> 00:29.431
+En la clase anterior afinábamos valores hasta la última cifra.
+
+00:29.431 --> 00:35.353
+Pero pensadlo: al robot le da igual si una casilla vale 0,745 o 0,744.
+
+00:35.353 --> 00:42.374
+Lo que necesita es saber hacia dónde ir. Y eso suele estar claro mucho antes de que
+
+00:42.374 --> 00:45.250
+los números terminen de asentarse.
+
+00:45.850 --> 00:49.207
+Así que vamos a trabajar con las políticas directamente.
+
+00:49.207 --> 00:51.965
+Empezamos con una cualquiera, aunque sea mala.
+
+00:52.565 --> 00:58.311
+Primer paso, evaluar: calculamos cuánto vale cada estado si seguimos esa política.
+
+00:58.311 --> 01:01.954
+Es el sistema de ecuaciones que ya sabemos resolver.
+
+01:02.554 --> 01:08.358
+Segundo paso, mejorar: con esos valores, en cada estado miramos si alguna otra
+
+01:08.358 --> 01:11.409
+acción sería mejor. Si la hay, cambiamos.
+
+01:12.009 --> 01:15.154
+Y repetimos: evaluar, mejorar, evaluar, mejorar.
+
+01:15.154 --> 01:18.561
+Cuando ya no haya nada que cambiar, hemos terminado.
+
+01:18.561 --> 01:20.265
+Esa política es la óptima.
+
+01:21.587 --> 01:25.577
+El primer paso ya lo dominamos. Detengámonos en el segundo.
+
+01:25.577 --> 01:31.122
+Para cada estado y cada acción calculamos Q con los valores de la política actual.
+
+01:31.722 --> 01:36.980
+Significa: hago a una sola vez, y después sigo con mi política de siempre.
+
+01:36.980 --> 01:38.046
+¿Me iría mejor?
+
+01:38.646 --> 01:42.552
+La nueva política elige en cada estado la acción con mayor Q.
+
+01:42.552 --> 01:46.714
+Se llama política voraz, porque coge lo mejor que ve ahora mismo.
+
+01:47.314 --> 01:52.284
+Y aquí está el teorema que hace que todo funcione: la política voraz nunca es peor
+
+01:52.284 --> 01:57.011
+que la anterior, en ningún estado. Y si no mejora en ninguno, es que ya era la
+
+01:57.011 --> 01:57.435
+óptima.
+
+01:58.035 --> 02:03.657
+Como el número de políticas es finito, y cada vez subimos un escalón, el algoritmo
+
+02:03.657 --> 02:08.456
+termina seguro. Normalmente en muy pocas vueltas: tres, cuatro, cinco.
+
+02:09.056 --> 02:14.790
+Dos detalles para el examen. Uno: para la acción que ya usa la política, no hay que
+
+02:14.790 --> 02:18.866
+calcular nada: su Q es V. Dos: si hay empate, no se cambia.
+
+02:18.866 --> 02:21.698
+Solo cambiamos si es estrictamente mejor.
+
+02:23.020 --> 02:28.968
+Problema seis del boletín. Gamma 0,5, y recompensa por llegar: tres en s uno, cero
+
+02:28.968 --> 02:31.651
+en s dos y s tres, y dos en s cuatro.
+
+02:32.251 --> 02:37.667
+¿Cuántas políticas hay? Dos opciones en s uno, dos en s dos, y una en los demás.
+
+02:37.667 --> 02:38.141
+Cuatro.
+
+02:38.741 --> 02:41.979
+La política inicial usa a uno en s uno y en s dos.
+
+02:41.979 --> 02:43.534
+Marco las filas que usa.
+
+02:44.134 --> 02:49.602
+Paso uno, evaluar. S uno va siempre a s dos: cero más 0,5 V dos.
+
+02:49.602 --> 02:53.446
+S dos va siempre a s uno: tres más 0,5 V uno.
+
+02:54.046 --> 03:00.665
+Sustituimos una en otra. V uno es 0,5 por tres más 0,5 V uno.
+
+03:00.665 --> 03:07.392
+Es decir, 1,5 más 0,25 V uno. Despejando, 1,5 entre 0,75: dos.
+
+03:07.392 --> 03:10.647
+Y V dos, tres más uno: cuatro.
+
+03:11.247 --> 03:15.743
+S tres: la mitad de tres más uno, más la mitad de cero más dos.
+
+03:15.743 --> 03:17.028
+Dos más uno, tres.
+
+03:17.628 --> 03:24.721
+Y s cuatro: un tercio de cuatro, más un tercio de dos, más un tercio de 1,5.
+
+03:24.721 --> 03:26.587
+7,5 entre tres, 2,5.
+
+03:27.187 --> 03:31.819
+Ya tenemos los valores de esta política: dos, cuatro, tres y 2,5.
+
+03:33.120 --> 03:38.056
+Paso dos, mejorar. Solo hay que mirar los estados con más de una acción.
+
+03:38.056 --> 03:41.896
+En s uno: a uno vale dos, que es su V. Calculamos a dos.
+
+03:42.496 --> 03:49.336
+Un tercio de tres más uno, un tercio de cero más dos, y un tercio de cero más 1,5.
+
+03:49.336 --> 03:50.086
+Sale 2,5.
+
+03:50.686 --> 03:54.925
+2,5 es mayor que dos. En s uno, cambiamos a la acción a dos.
+
+03:55.525 --> 04:04.061
+En s dos: a uno vale cuatro. Con a tres, tres cuartos de tres más uno, más un cuarto
+
+04:04.061 --> 04:08.024
+de dos más 1,25. Tres más 0,8125: 3,81.
+
+04:08.624 --> 04:11.824
+Es menor que cuatro, así que en s dos no tocamos nada.
+
+04:12.424 --> 04:15.805
+La nueva política es a dos en s uno, y a uno en s dos.
+
+04:15.805 --> 04:18.999
+Ha cambiado algo, así que hay que volver a evaluar.
+
+04:19.599 --> 04:25.745
+Si seguís, los nuevos valores son 2,73, 4,36, 3,27 y 2,73.
+
+04:25.745 --> 04:33.905
+Y volviendo a comparar, ya no cambia nada. Es la óptima, en solo dos vueltas.
+
+04:35.220 --> 04:41.430
+Y ahora, el de examen. Valía 1,1 puntos. Tres estados, gamma 0,5, y estas
+
+04:41.430 --> 04:42.536
+transiciones.
+
+04:43.136 --> 04:48.201
+Las recompensas son tres en s uno, menos tres en s dos, y 0,5 en s tres.
+
+04:48.201 --> 04:52.141
+Y aquí está la trampa: ¿se cobran al llegar, o al salir?
+
+04:52.741 --> 04:57.769
+El enunciado daba una pista: decía que la solución es dos, menos dos y uno.
+
+04:57.769 --> 05:02.999
+Probamos las dos interpretaciones con la primera ecuación, y solo cuadra si la
+
+05:02.999 --> 05:05.681
+recompensa se cobra al salir del estado.
+
+05:06.281 --> 05:11.867
+Entonces la ecuación queda así: la recompensa de mi estado, fuera del sumatorio, más
+
+05:11.867 --> 05:15.193
+gamma por la media de los valores de los destinos.
+
+05:15.793 --> 05:20.256
+Es lo primero que tenéis que mirar en cualquier ejercicio de este tipo.
+
+05:20.256 --> 05:25.537
+Si os equivocáis aquí, todo lo demás sale mal, aunque el procedimiento sea perfecto.
+
+05:26.853 --> 05:31.845
+La política inicial es a uno en s uno, a uno en s dos, y a dos en s tres.
+
+05:31.845 --> 05:33.350
+Planteamos el sistema.
+
+05:33.950 --> 05:35.937
+S uno: cobro tres, y voy a s dos.
+
+05:36.537 --> 05:39.000
+S dos: cobro menos tres, y voy a s uno.
+
+05:39.600 --> 05:45.715
+S tres: cobro 0,5, y voy a s dos con un cuarto, y a s uno con tres cuartos.
+
+05:46.315 --> 05:55.181
+Sustituimos la segunda en la primera. V uno es tres, más 0,5 por menos tres más 0,5
+
+05:55.181 --> 06:03.086
+V uno. Tres menos 1,5, 1,5, más 0,25 V uno. Dividimos 1,5 entre 0,75: dos.
+
+06:03.686 --> 06:12.024
+V dos: menos tres más uno, menos dos. Y V tres: 0,5 más la mitad de menos 0,5 más
+
+06:12.024 --> 06:16.656
+1,5. 0,5 más 0,5, uno. Coincide con la pista.
+
+06:17.987 --> 06:21.595
+Ahora la mejora. Tres acciones que la política no usa.
+
+06:21.595 --> 06:24.869
+Las calculamos una a una, y las comparamos con V.
+
+06:25.469 --> 06:32.645
+S uno con a dos: cobro tres, más 0,5 por la media de dos y uno, que es 1,5.
+
+06:32.645 --> 06:35.803
+Total, 3,75. Mucho mejor que dos.
+
+06:36.403 --> 06:44.143
+S dos con a tres: cobro menos tres, más 0,5 por un tercio de dos menos dos más uno.
+
+06:44.143 --> 06:48.992
+Menos tres más 0,17: menos 2,83. Peor que menos dos.
+
+06:49.592 --> 06:57.048
+S tres con a tres: cobro 0,5, más 0,5 por un tercio de uno, más dos tercios de menos
+
+06:57.048 --> 07:00.776
+dos. Menos uno. Total, cero. Peor que uno.
+
+07:01.376 --> 07:05.921
+La nueva política: a dos, a uno, a dos. ¿Ha terminado el algoritmo?
+
+07:05.921 --> 07:09.856
+No, porque ha cambiado un estado. Hay que dar otra vuelta.
+
+07:09.856 --> 07:14.198
+Decidlo explícitamente, que es la última pregunta del ejercicio.
+
+07:15.520 --> 07:18.858
+En el examen no lo pedían, pero cerremos el problema.
+
+07:18.858 --> 07:23.267
+Evaluamos la nueva política. En s uno, ahora, me quedo o voy a s tres.
+
+07:23.867 --> 07:31.364
+Resolviendo, 4,73, menos 0,63 y 2,20. Todos han subido respecto a dos, menos dos y
+
+07:31.364 --> 07:34.655
+uno. Tal y como prometía el teorema.
+
+07:35.255 --> 07:40.070
+Fijaos: solo cambiamos la acción de s uno, y mejoraron los tres estados.
+
+07:40.070 --> 07:42.411
+Porque todos acaban pasando por él.
+
+07:43.011 --> 07:48.687
+Volvemos a calcular las Q, y ninguna acción alternativa supera a la actual.
+
+07:48.687 --> 07:52.321
+No cambia nada. Se acabó: la política es óptima.
+
+07:53.653 --> 07:57.666
+Un problema con enunciado de texto, que son los más bonitos.
+
+07:57.666 --> 08:01.745
+Una empresa puede ser rica o pobre, y conocida o desconocida.
+
+08:01.745 --> 08:06.760
+Cada año decide si hace publicidad o no. Lo primero es traducirlo a un MDP.
+
+08:07.360 --> 08:12.082
+Estados: cuatro combinaciones. Acciones: publicidad, o no.
+
+08:12.082 --> 08:17.130
+La recompensa: diez si la empresa es rica, y cero si es pobre.
+
+08:17.130 --> 08:19.898
+Otra vez, de salida. Y gamma, 0,9.
+
+08:20.498 --> 08:25.784
+Evaluamos la política de invertir siempre. Pobre y conocida se queda ahí para
+
+08:25.784 --> 08:28.804
+siempre: V igual a 0,9 V, así que vale cero.
+
+08:29.404 --> 08:36.288
+Pobre y desconocida: 0,45 por su valor, más 0,45 por cero.
+
+08:36.288 --> 08:37.831
+También cero.
+
+08:38.431 --> 08:41.750
+Las dos ricas cobran diez, y pasan a ser pobres.
+
+08:41.750 --> 08:45.898
+Valen diez cada una. Gastárselo todo en anuncios te arruina.
+
+08:46.498 --> 08:52.524
+Mejoramos. Rica y conocida sin publicidad: diez, más 0,9 por la media de diez y
+
+08:52.524 --> 08:54.812
+diez. Diecinueve, contra diez.
+
+08:55.412 --> 09:00.676
+Rica y desconocida: diez, más 0,9 por cinco, 14,5.
+
+09:00.676 --> 09:07.729
+Mejor también. Y pobre y conocida: 0,9 por cinco, 4,5, contra cero.
+
+09:07.729 --> 09:08.361
+Mejor.
+
+09:08.961 --> 09:12.639
+Pobre y desconocida: cero contra cero. Empate.
+
+09:12.639 --> 09:13.678
+No se cambia.
+
+09:14.278 --> 09:19.021
+Nueva política: solo hacer publicidad cuando eres pobre y desconocido.
+
+09:19.021 --> 09:24.644
+Tiene todo el sentido: es el único caso en que darte a conocer te saca del agujero.
+
+09:24.644 --> 09:28.167
+Y si seguís una vuelta más, veréis que es la óptima.
+
+09:28.767 --> 09:33.543
+En la solución del repositorio, en el empate se elige la otra acción.
+
+09:33.543 --> 09:38.802
+No está mal como paso intermedio, porque empatan, pero esa política no es la
+
+09:38.802 --> 09:43.024
+definitiva: en la vuelta siguiente, volvería a la publicidad.
+
+09:44.353 --> 09:49.592
+¿Cuál de los dos algoritmos es mejor? La iteración de valores hace vueltas baratas,
+
+09:49.592 --> 09:53.126
+pero muchas. No calcula ninguna política hasta el final.
+
+09:53.726 --> 09:59.301
+La iteración de políticas hace vueltas caras, porque en cada una hay que resolver un
+
+09:59.301 --> 10:00.894
+sistema, pero muy pocas.
+
+10:01.494 --> 10:07.540
+Hay un término medio: evaluar la política solo de forma aproximada, con unas cuantas
+
+10:07.540 --> 10:13.226
+repeticiones, y mejorar enseguida. También converge, y es la idea que usan casi
+
+10:13.226 --> 10:15.385
+todos los algoritmos modernos.
+
+10:15.985 --> 10:21.577
+Los dos se llaman métodos de programación dinámica, y comparten dos limitaciones.
+
+10:21.577 --> 10:26.963
+Una: hay que recorrer todos los estados, y en un problema real hay demasiados.
+
+10:27.563 --> 10:32.248
+Y dos, la más grave: hay que conocer las probabilidades y las recompensas de
+
+10:32.248 --> 10:35.393
+antemano. Y en la vida real, nadie nos da la tabla.
+
+10:35.993 --> 10:39.893
+Por eso, todavía no hemos hecho aprendizaje por refuerzo.
+
+10:39.893 --> 10:44.683
+Hemos hecho planificación. El aprendizaje empieza en la próxima clase.
+
+10:45.987 --> 10:52.039
+Para y piensa. En una vuelta de la iteración de políticas, un estado tiene V igual a
+
+10:52.039 --> 10:56.650
+cuatro. Sus tres acciones tienen Q igual a cuatro, cuatro y 3,9.
+
+10:56.650 --> 10:59.099
+¿Cambia la política en ese estado?
+
+11:03.699 --> 11:08.601
+No. La mejor Q es cuatro, igual que V. Es un empate, y solo se cambia si es
+
+11:08.601 --> 11:09.908
+estrictamente mayor.
+
+11:10.508 --> 11:15.987
+Si cambiáramos en los empates, el algoritmo podría saltar de una a otra para
+
+11:15.987 --> 11:18.006
+siempre, sin terminar nunca.
+
+11:19.320 --> 11:23.722
+Resumen. Evaluar: resolver el sistema de la política actual.
+
+11:24.322 --> 11:29.214
+Mejorar: calcular la Q de las otras acciones, y cambiar donde sea mayor.
+
+11:29.814 --> 11:33.198
+Si algo ha cambiado, otra vuelta. Si no, es la óptima.
+
+11:33.798 --> 11:38.248
+Y antes de empezar, mirar si la recompensa es de llegada o de salida.
+
+11:38.848 --> 11:41.852
+En la próxima clase, el robot se queda sin mapa.
+
+11:41.852 --> 11:44.480
+Aprenderá solo a partir de la experiencia.

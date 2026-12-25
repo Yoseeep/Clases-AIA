@@ -1,0 +1,463 @@
+WEBVTT
+
+00:00.120 --> 00:05.089
+Hola a todos. Última clase del tema cuatro. Q learning funciona de maravilla,
+
+00:05.089 --> 00:10.446
+siempre que la tabla quepa en memoria. Hoy veremos qué hacer cuando no cabe, que es
+
+00:10.446 --> 00:15.867
+casi siempre. Aprenderemos a sustituir la tabla por una función, primero sencilla, y
+
+00:15.867 --> 00:20.966
+luego una red neuronal. Y veremos otra familia de métodos, que ni siquiera usan
+
+00:20.966 --> 00:23.677
+valores: ajustan la política directamente.
+
+00:24.987 --> 00:30.033
+La cuadrícula tenía once casillas. ¿Cuántos estados tiene un problema de verdad?
+
+00:30.033 --> 00:33.439
+El ajedrez, más de diez elevado a cuarenta posiciones.
+
+00:33.439 --> 00:36.215
+No hay memoria en el planeta para esa tabla.
+
+00:36.815 --> 00:41.454
+Un videojuego, si el estado es la imagen de la pantalla, muchísimos más.
+
+00:41.454 --> 00:46.802
+Y un robot con ángulos y velocidades tiene infinitos, porque son números continuos.
+
+00:47.402 --> 00:52.553
+Y la memoria no es lo peor. Con una tabla, cada casilla se aprende por separado.
+
+00:52.553 --> 00:57.446
+Lo que aprendo en un estado no me dice nada del de al lado, aunque sean casi
+
+00:57.446 --> 01:00.858
+idénticos. Tendría que visitar cada uno muchas veces.
+
+01:01.458 --> 01:07.363
+Nosotros no aprendemos así. Si os quemáis con una sartén, tampoco tocáis la olla.
+
+01:08.687 --> 01:13.648
+La solución la conocéis del tema dos. En vez de guardar todos los valores,
+
+01:13.648 --> 01:18.676
+aprendemos una función que los calcule, con unos cuantos parámetros, theta.
+
+01:19.276 --> 01:23.426
+La más sencilla es una combinación lineal de características.
+
+01:23.426 --> 01:28.802
+Cada característica es un número que describe algo útil del estado y la acción.
+
+01:29.402 --> 01:34.654
+Por ejemplo, para un robot que navega: la distancia a la meta, si hay un obstáculo
+
+01:34.654 --> 01:39.585
+delante, cuánta batería queda. Tres números, en lugar de millones de estados.
+
+01:40.185 --> 01:45.697
+Y así generaliza. Si aprende que tener un obstáculo delante es malo, lo aplica en
+
+01:45.697 --> 01:50.799
+todos los sitios donde haya un obstáculo, aunque no haya estado nunca allí.
+
+01:51.399 --> 01:54.703
+Es una regresión lineal, como la de la clase cinco.
+
+01:54.703 --> 01:58.332
+La diferencia es que nadie nos da la respuesta correcta.
+
+01:58.332 --> 02:02.024
+La construimos nosotros, con la recompensa y la propia Q.
+
+02:03.353 --> 02:08.126
+Calculamos el error temporal, igual que en Q learning: lo que he visto, menos lo que
+
+02:08.126 --> 02:09.092
+decía la función.
+
+02:09.692 --> 02:15.245
+Y en lugar de corregir una casilla, corregimos los parámetros, con el descenso por
+
+02:15.245 --> 02:20.121
+el gradiente. En el caso lineal, la derivada respecto a cada theta es su
+
+02:20.121 --> 02:22.356
+característica. Queda muy limpio.
+
+02:22.956 --> 02:28.574
+Se lee así: cada parámetro se corrige en proporción al error, y a lo que ha
+
+02:28.574 --> 02:34.866
+participado su característica. Si una característica vale cero, no tiene la culpa de
+
+02:34.866 --> 02:37.263
+nada, y su parámetro no se toca.
+
+02:37.863 --> 02:42.875
+Comparadla con la regla del perceptrón, o con la de la regresión logística.
+
+02:42.875 --> 02:45.681
+Es la misma: tasa, por error, por entrada.
+
+02:46.987 --> 02:52.054
+Hagamos una actualización completa. Dos parámetros: uno, y menos 0,5.
+
+02:52.054 --> 02:57.048
+Las características del estado y la acción actuales valen dos y uno.
+
+02:57.648 --> 03:02.901
+Primero, cuánto cree que vale: uno por dos, menos 0,5 por uno.
+
+03:02.901 --> 03:03.240
+1,5.
+
+03:03.840 --> 03:10.422
+Hace la acción. Recibe una recompensa de uno, y en el nuevo estado, la mejor acción
+
+03:10.422 --> 03:16.369
+vale dos, según la propia función. El objetivo es uno más 0,9 por dos, 2,8.
+
+03:16.969 --> 03:22.468
+El error, 2,8 menos 1,5: 1,3. Se había quedado corta.
+
+03:23.068 --> 03:30.360
+Corregimos. El primer parámetro: uno, más 0,1 por 1,3 por dos.
+
+03:30.360 --> 03:36.593
+1,26. El segundo: menos 0,5, más 0,1 por 1,3 por uno.
+
+03:36.593 --> 03:37.887
+Menos 0,37.
+
+03:38.487 --> 03:43.805
+¿Ha servido? Volvemos a calcular: 1,26 por dos, menos 0,37.
+
+03:43.805 --> 03:49.303
+2,15. Antes decía 1,5, y el objetivo era 2,8. Se ha acercado.
+
+03:49.303 --> 03:55.613
+Y de paso, han cambiado los valores de todos los estados que usan esas
+
+03:55.613 --> 03:57.055
+características.
+
+03:58.387 --> 04:03.749
+¿Y si no sabemos qué características elegir? Que las encuentre una red neuronal.
+
+04:03.749 --> 04:09.312
+Es la idea de las redes Q profundas, las DQN. En 2015 aprendieron a jugar a decenas
+
+04:09.312 --> 04:13.266
+de juegos de Atari viendo solo los píxeles y la puntuación.
+
+04:13.866 --> 04:18.641
+La red recibe el estado, la imagen. La procesa con capas convolucionales, que
+
+04:18.641 --> 04:20.191
+veremos en el tema cinco.
+
+04:20.791 --> 04:26.204
+Y por la salida da un número por cada acción: el valor Q de ir a la izquierda, a la
+
+04:26.204 --> 04:30.379
+derecha, saltar, o disparar. Todos de golpe, en una sola pasada.
+
+04:30.979 --> 04:36.473
+Para jugar, se elige la salida más alta, con algo de exploración épsilon voraz.
+
+04:36.473 --> 04:37.447
+Aquí, derecha.
+
+04:38.047 --> 04:43.712
+Se entrena minimizando el error al cuadrado entre lo que dice la red, y el objetivo
+
+04:43.712 --> 04:45.691
+de siempre. Es una regresión.
+
+04:46.291 --> 04:51.613
+Parece fácil. Pero, si se hace tal cual, no funciona: el entrenamiento se vuelve
+
+04:51.613 --> 04:56.935
+inestable, y los valores se disparan. Hicieron falta dos trucos, y son lo que se
+
+04:56.935 --> 04:58.399
+pregunta en el examen.
+
+04:59.720 --> 05:05.125
+El primer problema: los datos llegan en fila. Un fotograma se parece muchísimo al
+
+05:05.125 --> 05:10.462
+siguiente. Si el personaje pasa un minuto en la esquina, la red solo ve esquinas
+
+05:10.462 --> 05:13.665
+durante un minuto, y se olvida de todo lo demás.
+
+05:14.265 --> 05:19.499
+En el tema dos dábamos por hecho que los ejemplos eran variados e independientes.
+
+05:19.499 --> 05:20.468
+Aquí no lo son.
+
+05:21.068 --> 05:26.795
+La solución es un almacén, el replay buffer. Cada experiencia, s, a, r y s prima, se
+
+05:26.795 --> 05:29.726
+guarda en una memoria con cientos de miles.
+
+05:30.326 --> 05:33.248
+Y para entrenar, se sacan unas cuantas al azar.
+
+05:33.248 --> 05:37.040
+Unas de hace un minuto, otras de ayer. El lote ya es variado.
+
+05:37.640 --> 05:42.678
+Además, cada experiencia se aprovecha muchas veces, en lugar de usarla una y
+
+05:42.678 --> 05:48.113
+tirarla. Y esto solo es posible porque Q learning es off policy: puede aprender de
+
+05:48.113 --> 05:50.897
+partidas jugadas con una política antigua.
+
+05:52.220 --> 05:57.051
+El segundo problema es más sutil. El objetivo se calcula con la misma red que
+
+05:57.051 --> 06:01.882
+estamos entrenando. Cada vez que la corregimos, el objetivo también se mueve.
+
+06:02.482 --> 06:07.200
+Es como un perro que se persigue la cola. O como disparar a una diana que se
+
+06:07.200 --> 06:09.125
+desplaza cada vez que apuntáis.
+
+06:09.725 --> 06:14.313
+La solución: tener dos copias de la red. Una se entrena en cada paso.
+
+06:14.313 --> 06:19.899
+La otra, la red objetivo, está congelada, y solo se usa para calcular los objetivos.
+
+06:20.499 --> 06:25.981
+Cada cierto número de pasos, por ejemplo diez mil, copiamos los pesos de una en la
+
+06:25.981 --> 06:31.529
+otra. La diana se mueve, pero a saltos, y entre salto y salto da tiempo a aprender.
+
+06:32.129 --> 06:37.205
+Con esos dos trucos, y mucha paciencia, el mismo programa aprendió a jugar a
+
+06:37.205 --> 06:42.280
+cuarenta y nueve juegos distintos. En muchos de ellos, mejor que un probador
+
+06:42.280 --> 06:43.081
+profesional.
+
+06:44.387 --> 06:49.164
+Cambiamos de idea. Hasta ahora, siempre: aprender valores, y de ellos deducir qué
+
+06:49.164 --> 06:51.995
+hacer. ¿Y si aprendemos qué hacer, directamente?
+
+06:52.595 --> 06:55.822
+La política es ahora una función con parámetros.
+
+06:55.822 --> 06:59.788
+Entra el estado, y salen las probabilidades de cada acción.
+
+06:59.788 --> 07:03.351
+Por ejemplo, una red neuronal con una salida softmax.
+
+07:03.951 --> 07:08.659
+¿Para qué? Primero, para acciones continuas. ¿Cuántos grados giro el volante?
+
+07:08.659 --> 07:12.206
+Con Q habría que buscar el máximo entre infinitos valores.
+
+07:12.206 --> 07:14.591
+Aquí, la red da el ángulo directamente.
+
+07:15.191 --> 07:18.907
+Segundo, porque a veces la mejor estrategia es aleatoria.
+
+07:18.907 --> 07:22.688
+En piedra, papel o tijera, cualquier política fija pierde.
+
+07:22.688 --> 07:25.101
+La óptima es un tercio para cada una.
+
+07:25.701 --> 07:30.548
+El objetivo es maximizar el retorno medio. Y para maximizar, subimos por el
+
+07:30.548 --> 07:32.293
+gradiente, en vez de bajar.
+
+07:33.620 --> 07:39.133
+El algoritmo más sencillo de esta familia se llama REINFORCE, y es puro sentido
+
+07:39.133 --> 07:44.855
+común. Juego una partida completa. Si una acción acabó en un retorno alto, la hago
+
+07:44.855 --> 07:47.227
+más probable. Si acabó mal, menos.
+
+07:47.827 --> 07:53.841
+Con fórmulas: para cada paso, theta más alfa, por el retorno, por el gradiente del
+
+07:53.841 --> 07:57.581
+logaritmo de la probabilidad de la acción que hice.
+
+07:58.181 --> 08:03.358
+El gradiente del logaritmo dice en qué dirección mover los parámetros para que esa
+
+08:03.358 --> 08:07.588
+acción sea más probable. Y el retorno dice cuánto, y con qué signo.
+
+08:08.188 --> 08:12.649
+¿Por qué un logaritmo? Porque la derivada del logaritmo divide entre la
+
+08:12.649 --> 08:17.801
+probabilidad. Así, las acciones que se eligen poco reciben un empujón mayor cuando
+
+08:17.801 --> 08:20.566
+salen, y se compensa que salgan menos veces.
+
+08:21.166 --> 08:27.800
+Un ejemplo pequeñísimo. Dos acciones, softmax, y los dos parámetros a cero: 50 %
+
+08:27.800 --> 08:32.113
+cada una. Hago la primera, y gano un retorno de dos.
+
+08:32.113 --> 08:32.942
+Alfa, 0,1.
+
+08:33.542 --> 08:40.436
+En una softmax, el gradiente es uno menos la probabilidad para la acción hecha, y
+
+08:40.436 --> 08:45.117
+menos la probabilidad para las otras. 0,5, y menos 0,5.
+
+08:45.117 --> 08:49.713
+Multiplicando por 0,2: theta queda en 0,1 y menos 0,1.
+
+08:50.313 --> 08:54.834
+La primera acción ha pasado del 50 al 55 %. Un pasito.
+
+08:54.834 --> 09:01.197
+Repetido miles de veces, la política se va inclinando hacia lo que funciona.
+
+09:02.520 --> 09:08.834
+Lo bueno: sirve para acciones continuas, admite políticas aleatorias, y no necesita
+
+09:08.834 --> 09:11.192
+calcular valores con precisión.
+
+09:11.792 --> 09:17.221
+Lo malo: tiene muchísima varianza. Como en Monte Carlo, el retorno de una partida
+
+09:17.221 --> 09:20.438
+depende de mil casualidades. Y aprende despacio.
+
+09:21.038 --> 09:26.300
+Pensad en un juego en el que todos los retornos son positivos, entre cien y 110.
+
+09:26.300 --> 09:30.444
+REINFORCE haría más probable todo lo que prueba, hasta lo malo.
+
+09:30.444 --> 09:35.508
+Lo que importa no es si el retorno es alto, sino si es más alto de lo normal.
+
+09:36.108 --> 09:39.732
+¿Y cómo sé lo que es normal? Con una función de valor, V.
+
+09:39.732 --> 09:43.801
+Restamos lo que esperábamos. Si el resultado es mejor, refuerzo.
+
+09:43.801 --> 09:45.073
+Si es peor, castigo.
+
+09:45.673 --> 09:50.401
+Y así llegamos a los métodos actor crítico. Dos partes que se ayudan.
+
+09:50.401 --> 09:56.157
+El actor decide qué hacer: es la política. El crítico opina si ha estado bien: es la
+
+09:56.157 --> 09:59.926
+función de valor, aprendida con diferencias temporales.
+
+10:00.526 --> 10:06.195
+Lo mejor de las dos familias. Casi todo lo que se usa hoy, como el algoritmo PPO, es
+
+10:06.195 --> 10:07.140
+actor crítico.
+
+10:08.453 --> 10:13.077
+Para cerrar, el mapa completo. Dos preguntas os sitúan en cualquier problema.
+
+10:13.677 --> 10:18.613
+¿Conozco el modelo? Si es que sí, no hay que aprender nada: programación dinámica.
+
+10:19.213 --> 10:21.758
+Si es que no, ¿caben los estados en una tabla?
+
+10:21.758 --> 10:23.363
+Entonces, Q learning o SARSA.
+
+10:23.963 --> 10:27.744
+¿No caben? Se aproxima la Q con una función, o con una red.
+
+10:28.344 --> 10:32.660
+Y si las acciones son continuas, se ajusta la política directamente.
+
+10:33.260 --> 10:37.843
+Y debajo de todos está siempre la misma idea, la de Bellman: lo que vale este
+
+10:37.843 --> 10:41.354
+momento es lo que gano ahora, más lo que vale el siguiente.
+
+10:42.687 --> 10:48.245
+Última pregunta del tema. Una DQN se entrena sin memoria de experiencias, solo con
+
+10:48.245 --> 10:51.566
+los últimos fotogramas. ¿Qué ocurrirá, y por qué?
+
+10:56.166 --> 11:01.586
+Los datos seguidos están muy correlacionados. La red se especializa en lo que acaba
+
+11:01.586 --> 11:03.479
+de ver, y olvida lo anterior.
+
+11:04.079 --> 11:09.279
+Y cada experiencia se usa una vez y se tira. Aprende de forma inestable, y mucho más
+
+11:09.279 --> 11:09.651
+lenta.
+
+11:10.953 --> 11:15.517
+Resumen. Cuando la tabla no cabe, se aproxima la Q con una función.
+
+11:16.117 --> 11:21.297
+Con características, la regla es alfa, por el error, por la característica.
+
+11:21.897 --> 11:26.540
+DQN usa una red, una memoria de experiencias y una red objetivo.
+
+11:27.140 --> 11:31.050
+REINFORCE ajusta la política: refuerza lo que dio buen retorno.
+
+11:31.650 --> 11:33.904
+Y actor crítico combina las dos ideas.
+
+11:34.504 --> 11:39.495
+Aquí termina el aprendizaje por refuerzo. Hemos hablado varias veces de redes
+
+11:39.495 --> 11:44.421
+neuronales sin explicarlas. Es justo lo que toca: el tema cinco, aprendizaje
+
+11:44.421 --> 11:45.004
+profundo.

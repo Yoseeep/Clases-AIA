@@ -1,0 +1,412 @@
+WEBVTT
+
+00:00.120 --> 00:05.596
+Hola a todos. Hoy llegamos a los dos algoritmos más famosos del aprendizaje por
+
+00:05.596 --> 00:11.419
+refuerzo: SARSA y Q learning. En la clase anterior aprendimos a valorar una política
+
+00:11.419 --> 00:17.033
+sin conocer el mundo. Ahora, el agente tiene que encontrar la mejor por sí mismo.
+
+00:17.033 --> 00:22.440
+Para eso le faltan dos cosas: aprender el valor de las acciones, y atreverse a
+
+00:22.440 --> 00:22.925
+probar.
+
+00:24.253 --> 00:27.626
+Imaginad que conozco el valor de todas las casillas.
+
+00:27.626 --> 00:32.556
+¿Puedo decidir hacia dónde ir? Con el mapa, sí: miraba las probabilidades, y
+
+00:32.556 --> 00:34.242
+calculaba la mejor acción.
+
+00:34.842 --> 00:37.981
+Pero sin mapa no sé a dónde me lleva cada acción.
+
+00:37.981 --> 00:43.297
+Sé que la casilla de arriba es buenísima, pero no sé qué botón me lleva hasta ella.
+
+00:43.897 --> 00:49.563
+Solución: aprender directamente el valor de cada acción en cada estado, la función
+
+00:49.563 --> 00:55.160
+Q. Entonces, decidir es trivial. Miro la fila de mi estado, y elijo el número más
+
+00:55.160 --> 00:55.506
+alto.
+
+00:56.106 --> 01:00.823
+La Q se guarda en una tabla: una fila por estado, y una columna por acción.
+
+01:00.823 --> 01:03.087
+Aprender es ir rellenando esa tabla.
+
+01:04.420 --> 01:09.223
+El segundo problema es más profundo, y lo tenéis todos los fines de semana.
+
+01:09.223 --> 01:14.026
+¿Vais a cenar al restaurante de siempre, que os gusta, o probáis uno nuevo?
+
+01:14.626 --> 01:19.886
+Si vais siempre al mismo, os podéis perder el mejor de la ciudad, que está en la
+
+01:19.886 --> 01:25.211
+calle de al lado. Si probáis uno distinto cada noche, no disfrutaréis nunca de lo
+
+01:25.211 --> 01:26.986
+que ya sabéis que es bueno.
+
+01:27.586 --> 01:32.295
+El agente tiene el mismo dilema. Si solo explota lo que sabe, se queda con lo
+
+01:32.295 --> 01:35.720
+primero que le funcionó. Si solo explora, no gana nunca.
+
+01:36.320 --> 01:41.155
+Para verlo claro: supongamos que la primera vez que va a la derecha gana uno.
+
+01:41.155 --> 01:44.922
+Desde ese momento, su tabla dice que la derecha es lo mejor.
+
+01:44.922 --> 01:48.814
+Y no volverá a probar la izquierda, donde quizá había un cien.
+
+01:49.414 --> 01:53.095
+Hace falta un equilibrio. Y el más usado es muy sencillo.
+
+01:54.420 --> 01:58.436
+Se llama épsilon voraz. Casi siempre hago lo mejor que sé.
+
+01:58.436 --> 02:04.113
+Pero, de vez en cuando, con una probabilidad pequeña, épsilon, elijo una acción al
+
+02:04.113 --> 02:04.460
+azar.
+
+02:05.060 --> 02:08.748
+Cuidado con las probabilidades exactas, que se preguntan.
+
+02:08.748 --> 02:11.855
+Al elegir al azar, también puede salir la mejor.
+
+02:11.855 --> 02:16.320
+Así que la mejor se lleva uno menos épsilon, más su parte del sorteo.
+
+02:16.320 --> 02:18.067
+Y las demás, solo su parte.
+
+02:18.667 --> 02:27.691
+Con cuatro acciones y épsilon 0,2: a cada una le tocan 0,05 del sorteo.
+
+02:27.691 --> 02:34.172
+La mejor, 0,8 más 0,05, 0,85. Las otras tres, 0,05.
+
+02:34.172 --> 02:37.222
+Sumad: 0,85 y 0,15, uno.
+
+02:37.822 --> 02:43.663
+Ninguna acción tiene probabilidad cero, así que, tarde o temprano, se prueba todo.
+
+02:43.663 --> 02:49.646
+Y lo habitual es empezar con épsilon alto, e ir bajándolo: al principio, curiosidad.
+
+02:49.646 --> 02:51.213
+Al final, experiencia.
+
+02:51.813 --> 02:57.427
+Con esto y la media de los retornos ya tendríamos un algoritmo completo, el control
+
+02:57.427 --> 03:03.109
+Monte Carlo: juego una partida, actualizo las Q con los retornos, vuelvo a jugar con
+
+03:03.109 --> 03:08.453
+la tabla nueva, y así miles de veces. Pero, como ya sabemos, hay que esperar al
+
+03:08.453 --> 03:10.212
+final. Mejor, paso a paso.
+
+03:11.520 --> 03:17.309
+El primer algoritmo paso a paso se llama SARSA, y el nombre es la propia receta.
+
+03:17.309 --> 03:22.302
+Estoy en un estado, S. Elijo una acción, A. Recibo una recompensa, R.
+
+03:22.302 --> 03:26.716
+Llego a otro estado, S. Y en él elijo la siguiente acción, A.
+
+03:27.316 --> 03:32.015
+Con esos cinco datos actualizo una casilla de la tabla: la de S y A.
+
+03:32.615 --> 03:35.677
+La fórmula es la de TD, pero con Q en lugar de V.
+
+03:35.677 --> 03:40.801
+Lo que creía, más alfa por el error. Y lo que he visto es la recompensa, más gamma
+
+03:40.801 --> 03:44.113
+por la Q de la acción que voy a hacer a continuación.
+
+03:44.713 --> 03:50.463
+Fijaos bien en esa a prima. No es la mejor acción: es la que de verdad voy a hacer,
+
+03:50.463 --> 03:53.649
+la que ha salido de la política épsilon voraz.
+
+03:53.649 --> 03:57.321
+A veces será la mejor, y a veces, una locura al azar.
+
+03:57.921 --> 04:02.987
+Es decir, SARSA valora la política que está siguiendo, con sus errores incluidos.
+
+04:02.987 --> 04:06.552
+Por eso se dice que es on policy: aprende de lo que hace.
+
+04:07.853 --> 04:13.157
+El segundo, Q learning, cambia una sola cosa. En vez de la Q de la acción que voy a
+
+04:13.157 --> 04:17.119
+hacer, usa la Q de la mejor acción posible en el nuevo estado.
+
+04:17.719 --> 04:21.737
+Es como decir: ya sé que a veces me despisto y hago tonterías.
+
+04:21.737 --> 04:26.728
+Pero, a la hora de aprender, voy a suponer que a partir de ahora lo haré todo
+
+04:26.728 --> 04:27.311
+perfecto.
+
+04:27.911 --> 04:33.292
+Así que el agente se comporta de una manera, explorando, y aprende otra, la óptima.
+
+04:33.292 --> 04:35.108
+Por eso se llama off policy.
+
+04:35.708 --> 04:40.825
+Mirad de dónde sale. Es la ecuación óptima de Bellman, con su máximo, pero
+
+04:40.825 --> 04:45.390
+sustituyendo la suma con probabilidades por lo que acaba de pasar.
+
+04:45.390 --> 04:49.816
+Igual que SARSA viene de la ecuación de Bellman de una política.
+
+04:50.416 --> 04:54.329
+Y no hace falta decidir la siguiente acción antes de actualizar.
+
+04:54.329 --> 04:56.224
+Primero aprendo, y luego elijo.
+
+04:57.553 --> 05:03.009
+Este es el ejercicio más típico: aplicar una actualización de cada uno.
+
+05:03.009 --> 05:08.925
+Los datos: la Q actual vale dos. Recibo uno, y llego a s prima, donde hay dos
+
+05:08.925 --> 05:13.151
+acciones, con Q cinco y tres. Alfa es 0,5, y gamma 0,9.
+
+05:13.751 --> 05:17.866
+Y el dado de la exploración dice que en s prima haré a dos, la mala.
+
+05:18.466 --> 05:25.089
+SARSA usa lo que voy a hacer: tres. Uno más 0,9 por tres, 3,7.
+
+05:25.089 --> 05:31.498
+El error, 3,7 menos dos, 1,7. Dos más la mitad de 1,7: 2,85.
+
+05:32.098 --> 05:38.505
+Q learning usa lo mejor: cinco. Uno más 4,5, 5,5.
+
+05:38.505 --> 05:42.951
+El error, 3,5. Dos más 1,75: 3,75.
+
+05:43.551 --> 05:48.468
+Mismo paso, mismos datos, y dos resultados. Q learning es más optimista, porque
+
+05:48.468 --> 05:50.335
+ignora que va a meter la pata.
+
+05:50.935 --> 05:57.971
+Si la política hubiera elegido a uno, la mejor, los dos habrían dado lo mismo: 3,75.
+
+05:59.287 --> 06:03.696
+Hay un ejemplo clásico que muestra qué significa esta diferencia.
+
+06:03.696 --> 06:07.087
+El agente sale de la S, y quiere llegar a la meta.
+
+06:07.087 --> 06:12.174
+En medio, un acantilado: si cae, pierde cien puntos, y vuelve al principio.
+
+06:12.174 --> 06:13.599
+Cada paso cuesta uno.
+
+06:14.199 --> 06:17.649
+¿Cuál es el camino óptimo? El que va pegado al borde.
+
+06:17.649 --> 06:22.921
+Es el más corto. Q learning aprende exactamente ese, porque supone que nunca va a
+
+06:22.921 --> 06:25.330
+resbalar por culpa de la exploración.
+
+06:25.930 --> 06:29.376
+SARSA aprende otro: sube, y da un rodeo por arriba.
+
+06:29.376 --> 06:34.513
+Es más largo, pero está lejos del borde. Sabe que, de vez en cuando, hará un
+
+06:34.513 --> 06:38.500
+movimiento al azar. Y junto a un acantilado, eso sale caro.
+
+06:39.100 --> 06:44.144
+Lo curioso es que, mientras aprenden, SARSA gana más puntos, porque Q learning se
+
+06:44.144 --> 06:49.064
+cae de vez en cuando. Aunque la política que ha aprendido Q learning sea mejor.
+
+06:49.664 --> 06:54.833
+¿Moraleja? Si entrenáis en un simulador, donde caerse es gratis, Q learning.
+
+06:54.833 --> 07:00.410
+Si entrenáis con un robot de verdad, que cuesta miles de euros, quizá prefiráis la
+
+07:00.410 --> 07:01.702
+prudencia de SARSA.
+
+07:03.020 --> 07:09.451
+Rellenemos una tabla desde cero. Es el ejemplo de las diapositivas: tres estados, A,
+
+07:09.451 --> 07:14.887
+B y C. A la derecha se avanza. Llegar de B a C da uno, y C es el final.
+
+07:14.887 --> 07:18.332
+Todo lo demás da cero. Alfa 0,5, y gamma 0,9.
+
+07:18.932 --> 07:24.871
+Primer episodio. En A, voy a la derecha. Recompensa cero, y lo mejor de B vale cero.
+
+07:24.871 --> 07:26.426
+No aprendo nada. Cero.
+
+07:27.026 --> 07:32.070
+En B, a la derecha. Recompensa uno, y C es terminal, vale cero.
+
+07:32.070 --> 07:33.110
+B sube a 0,5.
+
+07:33.710 --> 07:39.877
+Segundo episodio. Ahora, desde A, veo que B vale 0,5.
+
+07:39.877 --> 07:43.717
+A sube a la mitad de 0,45: 0,225.
+
+07:44.317 --> 07:50.595
+Y B: 0,5, más la mitad de uno menos 0,5. 0,75.
+
+07:51.195 --> 08:03.099
+Tercero. A: 0,225, más la mitad de 0,675 menos 0,225.
+
+08:03.099 --> 08:06.917
+0,45. Y B, 0,875.
+
+08:07.517 --> 08:13.138
+¿A dónde van? B tiende a uno, su recompensa. Y A, a 0,9, que es ese uno descontado
+
+08:13.138 --> 08:18.553
+una vez. Son los valores que daría Bellman, y nadie nos ha dicho las reglas del
+
+08:18.553 --> 08:18.964
+juego.
+
+08:20.287 --> 08:23.901
+Y esto es todo el Q learning, en Python. Cabe en una pantalla.
+
+08:24.501 --> 08:30.054
+La tabla empieza a cero. En cada paso, tiramos el dado: o exploramos, o cogemos la
+
+08:30.054 --> 08:31.206
+mejor de la fila.
+
+08:31.806 --> 08:37.467
+El entorno responde. Construimos el objetivo: recompensa más gamma por el máximo de
+
+08:37.467 --> 08:42.173
+la fila siguiente. Y si la partida ha terminado, el futuro vale cero.
+
+08:42.173 --> 08:43.673
+No os olvidéis de eso.
+
+08:44.273 --> 08:49.692
+Y movemos la Q un poquito hacia el objetivo. Para convertirlo en SARSA bastaría con
+
+08:49.692 --> 08:54.001
+elegir antes la acción siguiente, y usar su Q en lugar del máximo.
+
+08:55.320 --> 08:59.725
+Está demostrado que Q learning converge a la óptima, con dos condiciones.
+
+09:00.325 --> 09:05.926
+La primera: que se prueben todas las acciones en todos los estados, una y otra vez.
+
+09:05.926 --> 09:11.053
+De eso se encarga épsilon. Y la segunda: que alfa vaya disminuyendo de forma
+
+09:11.053 --> 09:14.562
+adecuada, para que al final los valores se asienten.
+
+09:15.162 --> 09:18.622
+SARSA necesita una más: que épsilon tienda a cero.
+
+09:18.622 --> 09:24.434
+Si nunca deja de explorar, aprenderá la mejor política entre las que exploran, no la
+
+09:24.434 --> 09:25.472
+mejor de todas.
+
+09:26.072 --> 09:30.802
+En la práctica, con alfa y épsilon pequeños y constantes suele bastar.
+
+09:30.802 --> 09:35.058
+No serán los valores exactos, pero las decisiones serán buenas.
+
+09:36.387 --> 09:42.021
+Para y piensa. Un estado tiene tres acciones, con Q igual a uno, cuatro y dos.
+
+09:42.021 --> 09:46.067
+Épsilon es 0,3. ¿Con qué probabilidad se elige cada una?
+
+09:50.667 --> 09:55.153
+El sorteo reparte 0,3 entre tres: 0,1 para cada una.
+
+09:55.753 --> 10:00.611
+La segunda, que es la mejor, tiene 0,7 más 0,1.
+
+10:00.611 --> 10:04.023
+0,8. Las otras, 0,1. Y suman uno.
+
+10:05.353 --> 10:07.976
+Resumen. Sin modelo hay que aprender Q, no V.
+
+10:08.576 --> 10:12.249
+Épsilon voraz: casi siempre lo mejor, a veces al azar.
+
+10:12.849 --> 10:14.829
+SARSA usa la acción que va a hacer.
+
+10:15.429 --> 10:17.205
+Q learning usa la mejor posible.
+
+10:17.805 --> 10:20.930
+SARSA es prudente. Q learning aprende la óptima.
+
+10:21.530 --> 10:26.264
+En la última clase del tema: ¿qué pasa cuando la tabla no cabe en ningún ordenador?
+
+10:26.264 --> 10:28.489
+Redes neuronales jugando a videojuegos.

@@ -1,0 +1,499 @@
+WEBVTT
+
+00:00.120 --> 00:05.837
+Hola a todos. Empezamos el tema cuatro, y cambiamos por completo de forma de pensar.
+
+00:05.837 --> 00:10.532
+Hasta ahora teníamos una tabla de ejemplos con la respuesta correcta.
+
+00:10.532 --> 00:16.045
+Hoy no hay tabla ni respuestas. Hay un agente que prueba cosas, y un mundo que le
+
+00:16.045 --> 00:21.557
+premia o le castiga. Veremos cómo se plantea ese problema con matemáticas, con un
+
+00:21.557 --> 00:25.912
+robot y una cuadrícula que nos acompañarán durante todo el tema.
+
+00:27.220 --> 00:32.337
+¿Cómo aprendisteis a montar en bicicleta? Nadie os dio una tabla con diez mil
+
+00:32.337 --> 00:37.852
+posturas y su ángulo correcto de manillar. Os subisteis, os caísteis, y poco a poco
+
+00:37.852 --> 00:39.779
+descubristeis qué funcionaba.
+
+00:40.379 --> 00:44.655
+Eso es el aprendizaje por refuerzo. Tenemos un agente, que es quien decide.
+
+00:44.655 --> 00:46.650
+Y un entorno, que es todo lo demás.
+
+00:47.250 --> 00:50.829
+El agente mira en qué situación está, y elige una acción.
+
+00:51.429 --> 00:56.709
+El entorno responde con dos cosas: la nueva situación, que llamamos estado, y una
+
+00:56.709 --> 01:01.467
+recompensa, un número. Positivo si ha ido bien, y negativo si ha ido mal.
+
+01:02.067 --> 01:07.498
+Y vuelta a empezar. Una y otra vez. El objetivo no es la recompensa de este paso,
+
+01:07.498 --> 01:10.447
+sino la suma de todas a lo largo del tiempo.
+
+01:11.753 --> 01:16.199
+Comparémoslo con el aprendizaje supervisado de los temas anteriores.
+
+01:16.199 --> 01:18.357
+Hay tres diferencias importantes.
+
+01:18.957 --> 01:22.074
+Primera: nadie dice cuál era la acción correcta.
+
+01:22.074 --> 01:25.126
+Solo se sabe si el resultado gustó más o menos.
+
+01:25.126 --> 01:29.931
+Es como un examen del que solo os dan la nota, sin corregir las preguntas.
+
+01:30.531 --> 01:35.670
+Segunda: las consecuencias llegan tarde. En ajedrez, la partida se pierde en la
+
+01:35.670 --> 01:39.118
+jugada cuarenta, pero el error pudo estar en la doce.
+
+01:39.118 --> 01:42.370
+Hay que repartir el mérito y la culpa hacia atrás.
+
+01:42.970 --> 01:45.892
+Tercera: los datos dependen de lo que hacemos.
+
+01:45.892 --> 01:49.831
+Si el robot nunca va a la izquierda, nunca sabrá qué hay allí.
+
+01:50.431 --> 01:56.294
+Se usa en robótica, en juegos, en publicidad, en control del tráfico, en gestión de
+
+01:56.294 --> 02:00.179
+energía, y también para afinar los modelos de lenguaje.
+
+02:00.179 --> 02:05.195
+Todos tienen en común una cadena de decisiones, no una decisión suelta.
+
+02:06.520 --> 02:11.836
+Este es el ejemplo de todo el tema. Viene del libro de Russell y Norvig, y es el de
+
+02:11.836 --> 02:16.768
+las diapositivas. Un robot en una cuadrícula de cuatro columnas y tres filas.
+
+02:16.768 --> 02:18.498
+La casilla gris es un muro.
+
+02:19.098 --> 02:22.123
+Hay dos casillas en las que se acaba la partida.
+
+02:22.123 --> 02:26.471
+La verde da más uno: es la meta. La roja da menos uno: es un agujero.
+
+02:26.471 --> 02:28.299
+Se llaman estados terminales.
+
+02:28.899 --> 02:32.509
+Cada paso normal cuesta un poquito: menos 0,04.
+
+02:32.509 --> 02:37.962
+Es para que tenga prisa. Si no costara nada, podría pasear eternamente.
+
+02:38.562 --> 02:41.475
+Puede moverse arriba, abajo, izquierda o derecha.
+
+02:41.475 --> 02:44.864
+Si choca con el muro o con el borde, se queda donde está.
+
+02:45.464 --> 02:51.953
+Y ahora, la gracia. El suelo resbala. Si quiere ir hacia arriba, solo lo consigue el
+
+02:51.953 --> 02:58.365
+80 % de las veces. El 10 % se va hacia la izquierda, y otro 10 %, hacia la derecha.
+
+02:58.365 --> 03:02.924
+Siempre en ángulo recto a lo que quería. Nunca hacia atrás.
+
+03:03.524 --> 03:08.927
+Mirad un intento. Arriba, arriba, resbala contra el borde y se queda, derecha,
+
+03:08.927 --> 03:10.867
+derecha, y derecha. Más uno.
+
+03:11.467 --> 03:16.786
+Y otro, con el mismo plan pero peor suerte. En la tercera columna resbala hacia
+
+03:16.786 --> 03:19.950
+abajo, intenta corregir, y acaba en el agujero.
+
+03:19.950 --> 03:20.623
+Menos uno.
+
+03:21.953 --> 03:26.953
+Un problema así se describe con un proceso de decisión de Markov, un MDP.
+
+03:26.953 --> 03:31.816
+Tiene cuatro ingredientes, y en el examen hay que saber dar los cuatro.
+
+03:32.416 --> 03:37.095
+Uno, el conjunto de estados. Aquí, las casillas: once, sin contar el muro.
+
+03:37.695 --> 03:42.481
+Dos, las acciones aplicables en cada estado. Pueden cambiar de un estado a otro.
+
+03:43.081 --> 03:48.415
+Tres, el modelo de transición: la probabilidad de llegar a cada estado, según dónde
+
+03:48.415 --> 03:49.508
+estoy y qué hago.
+
+03:50.108 --> 03:56.151
+Por ejemplo, desde la casilla uno, uno, si elijo derecha: con 0,8 llego a la dos,
+
+03:56.151 --> 03:59.808
+uno. Con 0,1 resbalo hacia arriba, a la uno, dos.
+
+03:59.808 --> 04:03.464
+Y con 0,1 resbalo hacia abajo, choco, y me quedo.
+
+04:04.064 --> 04:08.178
+Las probabilidades de cada pareja estado acción tienen que sumar uno.
+
+04:08.178 --> 04:11.339
+Es la primera comprobación que hay que hacer siempre.
+
+04:11.939 --> 04:17.459
+Y cuatro, la recompensa: el número que recibo al pasar de un estado a otro con una
+
+04:17.459 --> 04:17.931
+acción.
+
+04:19.253 --> 04:24.033
+¿Y por qué de Markov? Por una suposición que simplifica muchísimo las cosas.
+
+04:24.033 --> 04:28.625
+Lo que pase a continuación depende solo del estado actual y de la acción.
+
+04:28.625 --> 04:30.889
+No de cómo hemos llegado hasta aquí.
+
+04:31.489 --> 04:36.907
+El robot en la casilla tres, tres tiene las mismas probabilidades de resbalar si ha
+
+04:36.907 --> 04:39.910
+llegado en cinco pasos que si ha tardado cien.
+
+04:39.910 --> 04:41.607
+El suelo no tiene memoria.
+
+04:42.207 --> 04:47.391
+Un tablero de ajedrez cumple la propiedad: mirando la posición, sabéis todo lo que
+
+04:47.391 --> 04:52.637
+hace falta. Una sola foto de un partido de tenis, no: falta saber hacia dónde va la
+
+04:52.637 --> 04:53.079
+pelota.
+
+04:53.679 --> 04:58.637
+¿Qué se hace en ese caso? Ampliar el estado. Por ejemplo, posición más velocidad.
+
+04:58.637 --> 05:01.453
+Elegir bien el estado es la mitad del trabajo.
+
+05:02.753 --> 05:07.803
+¿Cuál es la solución de un problema así? Vuestra primera idea será una lista de
+
+05:07.803 --> 05:11.318
+movimientos: arriba, arriba, derecha, derecha, derecha.
+
+05:11.918 --> 05:17.621
+Pero con el suelo resbaladizo, ese plan sale exactamente como queremos con
+
+05:17.621 --> 05:24.019
+probabilidad 0,8 elevado a cinco. Un 33 %. Dos de cada tres veces, el robot se sale
+
+05:24.019 --> 05:26.562
+del plan, y la lista ya no sirve.
+
+05:27.162 --> 05:32.617
+Lo que hace falta es saber qué hacer en cualquier casilla, por si acabamos en ella.
+
+05:32.617 --> 05:37.284
+Eso se llama política: una función que asigna una acción a cada estado.
+
+05:37.884 --> 05:43.020
+Dibujada, es una flecha en cada casilla. Como las señales de tráfico: da igual por
+
+05:43.020 --> 05:46.903
+dónde aparezcas, siempre hay una que te dice por dónde seguir.
+
+05:47.503 --> 05:53.289
+Política, no plan. Esta es la gran diferencia con la búsqueda y la planificación que
+
+05:53.289 --> 05:55.287
+visteis en otras asignaturas.
+
+05:55.887 --> 06:02.166
+Con once estados, dos de ellos terminales, y cuatro acciones, hay cuatro elevado a
+
+06:02.166 --> 06:06.990
+nueve políticas distintas: más de 260.000. Y queremos la mejor.
+
+06:08.320 --> 06:13.050
+Para saber cuál es la mejor, primero hay que saber puntuar una partida.
+
+06:13.050 --> 06:18.512
+Una partida completa, desde el inicio hasta un estado terminal, se llama episodio.
+
+06:19.112 --> 06:24.309
+Podríamos sumar las recompensas y ya está. Pero preferimos los premios cercanos a
+
+06:24.309 --> 06:28.993
+los lejanos. Cien euros hoy valen más que cien euros dentro de diez años.
+
+06:28.993 --> 06:33.549
+Así que a cada paso le aplicamos un descuento, gamma, entre cero y uno.
+
+06:34.149 --> 06:38.938
+La primera recompensa cuenta entera. La segunda, multiplicada por gamma.
+
+06:38.938 --> 06:43.792
+La tercera, por gamma al cuadrado. Y así. A esa suma la llamamos retorno.
+
+06:44.392 --> 06:50.141
+Hagamos el ejemplo de las diapositivas, con gamma 0,9: arriba, arriba, y tres veces
+
+06:50.141 --> 06:55.196
+derecha hasta la meta. Son cuatro pasos normales, y el quinto da más uno.
+
+06:55.796 --> 07:09.768
+Calculamos. 0,04, 0,036, 0,0324 y 0,0292 suman 0,1376, restando.
+
+07:09.768 --> 07:19.155
+Y 0,9 a la cuarta es 0,6561. Total, 0,5185.
+
+07:19.755 --> 07:25.172
+Ojo con el exponente. El más uno llega en el quinto paso, pero va multiplicado por
+
+07:25.172 --> 07:28.872
+gamma a la cuarta, porque el primero no lleva descuento.
+
+07:28.872 --> 07:30.391
+Es el fallo más típico.
+
+07:31.720 --> 07:36.197
+Veamos cuánto cuenta un premio de uno según lo lejos que esté.
+
+07:36.197 --> 07:40.096
+Con gamma 0,9, a los diez pasos vale la tercera parte.
+
+07:40.096 --> 07:41.902
+A los treinta, casi nada.
+
+07:42.502 --> 07:45.770
+Con gamma 0,5, a los cinco pasos ya no importa.
+
+07:45.770 --> 07:49.804
+Es un agente impaciente, que solo ve lo que tiene delante.
+
+07:50.404 --> 07:56.299
+Con 0,99, un premio a cuarenta pasos conserva dos tercios de su valor.
+
+07:56.299 --> 07:58.152
+Es un agente previsor.
+
+07:58.752 --> 08:04.175
+Hay además un motivo matemático. Si la tarea no termina nunca, la suma podría ser
+
+08:04.175 --> 08:09.597
+infinita, y no podríamos comparar. Con gamma menor que uno, está siempre acotada.
+
+08:10.197 --> 08:16.932
+Es la suma de una progresión geométrica. Si la recompensa máxima es diez, y gamma
+
+08:16.932 --> 08:22.004
+0,9, ningún episodio puede valer más de diez entre 0,1: cien.
+
+08:23.320 --> 08:28.640
+Ya sabemos puntuar una partida. Pero con una misma política salen partidas
+
+08:28.640 --> 08:34.679
+distintas, según los resbalones. Pongamos el robot abajo a la derecha, en la cuatro,
+
+08:34.679 --> 08:37.842
+uno, y sigamos esta política, con gamma 0,9.
+
+08:38.442 --> 08:44.381
+Una partida larga pero buena: da toda la vuelta, y llega a la meta.
+
+08:44.381 --> 08:45.711
+Retorno, 0,344.
+
+08:46.311 --> 08:52.717
+Otra más directa: 0,621. Otra que cae en el agujero: menos 0,886.
+
+08:52.717 --> 08:58.532
+Y otra que resbala al agujero en el primer paso: menos uno.
+
+08:59.132 --> 09:04.117
+¿Cuánto vale entonces estar en esa casilla? La media de todas, pero no la media
+
+09:04.117 --> 09:07.146
+simple, porque unas ocurren mucho más que otras.
+
+09:07.146 --> 09:10.996
+Es la media ponderada por su probabilidad: el valor esperado.
+
+09:11.596 --> 09:17.433
+Se lee así: el valor de s, siguiendo la política pi, es el retorno que esperamos de
+
+09:17.433 --> 09:21.372
+media si partimos de s y hacemos siempre lo que diga pi.
+
+09:21.972 --> 09:27.321
+Es la respuesta a una pregunta literal de examen: qué es la valoración de un estado
+
+09:27.321 --> 09:28.932
+respecto de una política.
+
+09:30.253 --> 09:33.373
+Una segunda función, que usaremos constantemente.
+
+09:33.373 --> 09:38.339
+¿Y si en este estado, solo por esta vez, hago otra cosa, y después sigo con la
+
+09:38.339 --> 09:39.612
+política de siempre?
+
+09:40.212 --> 09:44.953
+El retorno que espero en ese caso se llama valor de la acción, y se escribe Q.
+
+09:45.553 --> 09:51.814
+¿Para qué sirve? Para comparar acciones. Si la política dice izquierda, y vale 0,3,
+
+09:51.814 --> 09:55.887
+pero hacer arriba vale 0,5, ya sabemos cómo mejorarla.
+
+09:55.887 --> 10:00.941
+Así de simple es el motor de casi todos los algoritmos que veremos.
+
+10:01.541 --> 10:05.635
+Y si la acción elegida es la que dice la política, Q y V coinciden.
+
+10:06.953 --> 10:12.447
+Una política es óptima si, en todos los estados, su valor es mayor o igual que el de
+
+10:12.447 --> 10:14.016
+cualquier otra política.
+
+10:14.616 --> 10:19.936
+No es evidente que exista una que gane en todos los sitios a la vez, pero se puede
+
+10:19.936 --> 10:25.256
+demostrar que siempre la hay. A su valor lo llamamos simplemente V, y a su función
+
+10:25.256 --> 10:26.230
+de acciones, Q.
+
+10:26.830 --> 10:32.116
+Y una vez que tenemos Q, la política óptima se lee directamente: en cada estado, la
+
+10:32.116 --> 10:33.326
+acción con mayor Q.
+
+10:33.926 --> 10:37.074
+En las próximas clases aprenderemos a calcularla.
+
+10:37.074 --> 10:42.019
+De momento, quiero que veáis cómo cambia según las recompensas, porque es muy
+
+10:42.019 --> 10:42.662
+divertido.
+
+10:43.987 --> 10:48.043
+Esta es la política óptima cuando cada paso cuesta 0,04.
+
+10:48.043 --> 10:54.055
+Mirad la casilla de abajo a la derecha: prefiere dar toda la vuelta antes que pasar
+
+10:54.055 --> 10:56.229
+junto al agujero. Es prudente.
+
+10:56.829 --> 11:02.450
+Si cada paso cuesta dos, vivir es tan doloroso que el robot se lanza a acabar cuanto
+
+11:02.450 --> 11:07.336
+antes, aunque sea en el agujero. Mirad la casilla junto a él: va directa.
+
+11:07.936 --> 11:13.774
+Si el paso cuesta solo 0,02, tiene tanta paciencia que, junto al agujero, empuja
+
+11:13.774 --> 11:19.321
+contra el muro. Así solo puede resbalar hacia arriba o hacia abajo, nunca al
+
+11:19.321 --> 11:23.627
+agujero. Es una solución que a nadie se le habría ocurrido.
+
+11:24.227 --> 11:29.365
+Y si cada paso diera un premio, por pequeño que fuese, no querría terminar jamás.
+
+11:29.365 --> 11:32.981
+Se quedaría dando golpes contra las paredes para siempre.
+
+11:33.581 --> 11:39.177
+Es una lección importante. El agente no hace lo que queremos: hace lo que premiamos.
+
+11:39.177 --> 11:41.709
+Diseñar la recompensa es muy delicado.
+
+11:43.020 --> 11:49.307
+Para y piensa. Un episodio da recompensas cero, cero, cinco y diez, y gamma es 0,5.
+
+11:49.307 --> 11:50.822
+¿Cuál es el retorno?
+
+11:55.422 --> 12:01.692
+El cinco es la tercera recompensa, así que lleva gamma al cuadrado: 1,25.
+
+12:01.692 --> 12:06.416
+El diez es la cuarta, con gamma al cubo: otra vez 1,25.
+
+12:07.016 --> 12:12.974
+Total, 2,5. Un premio de diez a cuatro pasos vale lo mismo que uno de cinco a tres
+
+12:12.974 --> 12:13.410
+pasos.
+
+12:14.720 --> 12:19.617
+Resumen. Un MDP son estados, acciones, transiciones y recompensas.
+
+12:20.217 --> 12:24.230
+Markov significa que el futuro solo depende del estado actual.
+
+12:24.830 --> 12:28.244
+La solución es una política: una acción para cada estado.
+
+12:28.844 --> 12:34.035
+V es el retorno medio desde un estado. Q, el de hacer una acción concreta y seguir
+
+12:34.035 --> 12:35.555
+después con la política.
+
+12:36.155 --> 12:38.360
+Y la óptima elige la acción de mayor Q.
+
+12:38.960 --> 12:44.425
+En la próxima clase veremos la ecuación más importante del tema, la de Bellman, y
+
+12:44.425 --> 12:46.111
+nuestro primer algoritmo.

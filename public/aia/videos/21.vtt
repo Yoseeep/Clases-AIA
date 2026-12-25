@@ -1,0 +1,475 @@
+WEBVTT
+
+00:00.120 --> 00:05.745
+Hola a todos. En la clase anterior definimos el valor de un estado como la media de
+
+00:05.745 --> 00:11.303
+todos los episodios posibles. Suena bien, pero hay infinitos episodios, así que no
+
+00:11.303 --> 00:16.860
+podemos calcularlo directamente. Hoy veremos el truco que lo resuelve, la ecuación
+
+00:16.860 --> 00:22.215
+de Bellman. Con ella haremos dos problemas del boletín, y construiremos nuestro
+
+00:22.215 --> 00:25.061
+primer algoritmo: la iteración de valores.
+
+00:26.387 --> 00:30.739
+Empecemos por algo facilísimo. Un pasillo de cuatro casillas.
+
+00:30.739 --> 00:34.379
+Siempre avanzamos a la derecha, y nunca resbalamos.
+
+00:34.379 --> 00:39.088
+Al llegar a la última recibimos diez. Los demás pasos no dan nada.
+
+00:39.088 --> 00:40.158
+Gamma vale 0,9.
+
+00:40.758 --> 00:44.148
+¿Cuánto vale estar en C? A un paso está el diez.
+
+00:44.148 --> 00:44.854
+Vale diez.
+
+00:45.454 --> 00:49.520
+¿Y estar en B? Podríamos mirar todo el camino hasta el final.
+
+00:49.520 --> 00:53.786
+Pero hay un atajo: B está a un paso de C, y ya sé cuánto vale C.
+
+00:53.786 --> 00:59.385
+Así que B vale lo que gano en ese paso, cero, más lo que vale C, descontado una vez.
+
+00:59.385 --> 00:59.785
+Nueve.
+
+01:00.385 --> 01:04.605
+Y A vale cero más 0,9 por el valor de B. Ocho con uno.
+
+01:05.205 --> 01:09.300
+Fijaos: el valor va viajando hacia atrás, de vecino en vecino.
+
+01:09.300 --> 01:13.726
+Para saber lo que vale mi casilla no necesito mirar todo el futuro.
+
+01:13.726 --> 01:18.482
+Me basta con el siguiente paso, y con lo que vale el sitio al que llego.
+
+01:19.082 --> 01:22.881
+Esta frase es la ecuación de Bellman. Todo lo demás son detalles.
+
+01:24.187 --> 01:29.210
+El primer detalle: el suelo resbala, y no sabemos dónde vamos a acabar.
+
+01:29.210 --> 01:34.870
+Solución: hacer la media de los posibles destinos, cada uno con su probabilidad.
+
+01:35.470 --> 01:41.101
+Vamos a leerla por partes. Pi de s: la acción que dice la política en este estado.
+
+01:41.701 --> 01:46.830
+El sumatorio: recorro todos los sitios a los que puedo llegar con esa acción.
+
+01:47.430 --> 01:49.612
+La P: qué probabilidad tiene cada uno.
+
+01:50.212 --> 01:55.413
+Y el corchete: lo que gano si acabo ahí. La recompensa inmediata, más el valor de
+
+01:55.413 --> 01:56.955
+ese destino, descontado.
+
+01:57.555 --> 02:03.135
+Hay una ecuación así por cada estado. Y en cada una, las incógnitas son los valores.
+
+02:03.135 --> 02:07.454
+Si hay diez estados, tenemos diez ecuaciones con diez incógnitas.
+
+02:07.454 --> 02:10.244
+Un sistema lineal, de los de toda la vida.
+
+02:10.844 --> 02:15.257
+A calcular el valor de una política dada se le llama predicción.
+
+02:15.257 --> 02:20.704
+A buscar la mejor política, control. Son dos problemas distintos, y conviene no
+
+02:20.704 --> 02:21.463
+mezclarlos.
+
+02:22.787 --> 02:27.395
+Vamos con un problema de verdad. Cuatro estados, y gamma igual a 0,5.
+
+02:27.395 --> 02:32.737
+Aquí la recompensa depende del estado al que se llega: menos tres por llegar a s
+
+02:32.737 --> 02:36.811
+uno, menos dos por s dos, uno por s tres, y uno por s cuatro.
+
+02:37.411 --> 02:43.140
+La política que nos dan es esta. En s uno, la acción a uno, que lleva a s tres con
+
+02:43.140 --> 02:48.101
+0,2, y a s cuatro con 0,8. En s dos, a tres, que lleva siempre a s uno.
+
+02:48.101 --> 02:53.132
+En s tres, a dos: un tercio de quedarse, y dos tercios de ir a s cuatro.
+
+02:53.132 --> 02:57.324
+Y en s cuatro, a uno: mitad y mitad entre s tres y s cuatro.
+
+02:57.924 --> 03:05.495
+Escribimos una ecuación por estado. Para s uno: 0,2 por uno más 0,5 del valor de s
+
+03:05.495 --> 03:10.296
+tres, más 0,8 por uno más 0,5 del valor de s cuatro.
+
+03:10.896 --> 03:16.839
+Operando: V uno es uno, más 0,1 V tres, más 0,4 V cuatro.
+
+03:17.439 --> 03:21.988
+Para s dos: solo hay un destino. Menos tres, más 0,5 V uno.
+
+03:22.588 --> 03:27.314
+Para s tres: uno, más un sexto de V tres, más un tercio de V cuatro.
+
+03:27.914 --> 03:32.959
+Y para s cuatro: uno, más un cuarto de V tres, más un cuarto de V cuatro.
+
+03:33.559 --> 03:38.843
+Antes de resolver, mirad el sistema. La tercera y la cuarta solo dependen de V tres
+
+03:38.843 --> 03:42.727
+y V cuatro. Es un sistema de dos por dos, separado del resto.
+
+03:42.727 --> 03:44.254
+Empezad siempre por ahí.
+
+03:45.587 --> 03:51.511
+Quitamos denominadores. Multiplicando la tercera por seis: cinco V tres, menos dos V
+
+03:51.511 --> 03:52.993
+cuatro, igual a seis.
+
+03:53.593 --> 03:58.777
+Multiplicando la cuarta por cuatro: tres V cuatro, menos V tres, igual a cuatro.
+
+03:58.777 --> 04:01.758
+De aquí, V tres es tres V cuatro menos cuatro.
+
+04:02.358 --> 04:08.426
+Sustituimos en la primera. Cinco por tres V cuatro menos cuatro, menos dos V cuatro,
+
+04:08.426 --> 04:13.265
+igual a seis. Quince menos dos, trece V cuatro, igual a veintiséis.
+
+04:13.265 --> 04:14.565
+V cuatro vale dos.
+
+04:15.165 --> 04:20.340
+Y las demás caen solas. V tres: tres por dos menos cuatro, dos.
+
+04:20.340 --> 04:26.253
+V uno: uno más 0,2 más 0,8, dos. Y V dos: menos tres más uno, menos dos.
+
+04:26.853 --> 04:31.721
+Este último número lo dice todo: s dos es un mal sitio, porque desde él estamos
+
+04:31.721 --> 04:34.309
+obligados a ir a s uno, y eso cuesta tres.
+
+04:34.909 --> 04:38.297
+Comprobad siempre sustituyendo en una ecuación.
+
+04:38.297 --> 04:43.487
+Por ejemplo, la tercera: uno, más un sexto de dos, más un tercio de dos.
+
+04:43.487 --> 04:47.163
+Uno, más un tercio, más dos tercios: dos. Correcto.
+
+04:48.487 --> 04:53.155
+Hasta aquí, la política nos la daban. Ahora queremos la mejor posible.
+
+04:53.155 --> 04:58.690
+El cambio es mínimo: en cada estado, en vez de hacer lo que diga pi, probamos todas
+
+04:58.690 --> 05:02.025
+las acciones, y nos quedamos con la que más valga.
+
+05:02.625 --> 05:07.211
+Lo único nuevo es el máximo. Lo que hay detrás es el valor Q de cada acción.
+
+05:07.811 --> 05:13.212
+Pero ese máximo lo complica todo. El sistema ya no es lineal, y no se puede resolver
+
+05:13.212 --> 05:18.485
+despejando. Cuál es la mejor acción depende de los valores, y los valores dependen
+
+05:18.485 --> 05:20.221
+de cuál es la mejor acción.
+
+05:20.821 --> 05:25.862
+¿Qué hacemos? Lo mismo que con el descenso por el gradiente: empezar con cualquier
+
+05:25.862 --> 05:27.891
+cosa, e ir mejorando poco a poco.
+
+05:29.220 --> 05:33.816
+El algoritmo es muy corto. Empezamos con todos los valores a cero.
+
+05:34.416 --> 05:39.730
+En cada vuelta, recorremos todos los estados, y aplicamos la ecuación usando los
+
+05:39.730 --> 05:41.722
+valores de la vuelta anterior.
+
+05:42.322 --> 05:45.739
+Es importante: a la derecha van los valores viejos.
+
+05:45.739 --> 05:50.362
+Los nuevos se guardan aparte, y no se usan hasta la siguiente vuelta.
+
+05:50.962 --> 05:55.768
+Apuntamos el cambio más grande que ha habido en esa vuelta, y lo llamamos delta.
+
+05:55.768 --> 05:59.012
+Cuando delta sea menor que un umbral pequeño, paramos.
+
+05:59.612 --> 06:04.983
+Está demostrado que siempre converge al valor óptimo, empecemos donde empecemos, si
+
+06:04.983 --> 06:10.355
+gamma es menor que uno. Y cuanto más pequeña es gamma, más rápido, porque el futuro
+
+06:10.355 --> 06:11.519
+lejano pesa menos.
+
+06:12.820 --> 06:18.846
+Hagámoslo a mano con el problema cinco. Cuatro estados, gamma 0,9, y recompensa por
+
+06:18.846 --> 06:21.024
+llegar: uno, dos, tres y diez.
+
+06:21.624 --> 06:26.563
+Primera pregunta: ¿cuántas políticas hay? Se multiplican las opciones de cada
+
+06:26.563 --> 06:31.824
+estado. Uno, por dos, por uno, por uno: dos. La única decisión de todo el problema
+
+06:31.824 --> 06:32.722
+está en s dos.
+
+06:33.322 --> 06:39.193
+Segunda: cuánto vale s cuatro. Es un estado especial, porque vuelve siempre a sí
+
+06:39.193 --> 06:44.330
+mismo, y cada vez cobra diez. Su ecuación es V igual a diez más 0,9 V.
+
+06:44.930 --> 06:50.865
+Pasamos restando: 0,1 V es diez, y V es cien. Es exactamente la cota de la clase
+
+06:50.865 --> 06:53.461
+pasada: diez entre uno menos gamma.
+
+06:54.061 --> 06:59.659
+Tercera: las ecuaciones óptimas. Todas son directas, menos la de s dos, que lleva el
+
+06:59.659 --> 07:00.125
+máximo.
+
+07:01.453 --> 07:05.954
+Y cuarta: aplicar la iteración de valores. Empezamos con todo a cero.
+
+07:06.554 --> 07:12.587
+Primera vuelta. Como los valores viejos son cero, solo cuentan las recompensas.
+
+07:12.587 --> 07:16.329
+S uno: la mitad de dos más la mitad de tres, 2,5.
+
+07:16.929 --> 07:23.013
+S dos: con a uno, tres. Con a dos, la mitad de diez más la mitad de dos, seis.
+
+07:23.013 --> 07:23.793
+Gana seis.
+
+07:24.393 --> 07:26.313
+S tres, uno. Y s cuatro, diez.
+
+07:26.913 --> 07:31.378
+Segunda vuelta, en s dos, que es lo que pide el enunciado.
+
+07:31.378 --> 07:37.691
+Usamos la fila de V uno. Con la acción a uno: tres más 0,9 por el valor de s tres,
+
+07:37.691 --> 07:38.999
+que era uno. 3,9.
+
+07:39.599 --> 07:46.262
+Con la acción a dos: la mitad de diez más 0,9 por diez, que es 9,5.
+
+07:46.262 --> 07:51.134
+Más la mitad de dos más 0,9 por seis, que es 3,7.
+
+07:51.134 --> 07:52.327
+Total, 13,2.
+
+07:52.927 --> 07:58.433
+Nos quedamos con 13,2. Y ya se intuye la respuesta: en s dos hay que arriesgarse con
+
+07:58.433 --> 08:02.562
+a dos, para intentar llegar a s cuatro y quedarse a vivir allí.
+
+08:03.162 --> 08:09.266
+Completo la fila para que comprobéis: 5,65, 13,2, 3,25 y diecinueve.
+
+08:09.266 --> 08:16.359
+Todavía estamos lejos del cien de s cuatro. Con gamma 0,9 harán falta bastantes
+
+08:16.359 --> 08:17.077
+vueltas.
+
+08:18.387 --> 08:23.303
+Ahora, el robot. Aquí tenéis la cuadrícula con todos los valores a cero.
+
+08:23.303 --> 08:26.921
+Los terminales no se tocan. Esta vez, gamma vale uno.
+
+08:27.521 --> 08:32.817
+Primera vuelta. Solo hay una casilla que ve la meta: la que está justo a su
+
+08:32.817 --> 08:37.266
+izquierda. Pasa a 0,79. Las demás solo ven el coste de moverse.
+
+08:37.866 --> 08:43.357
+Segunda vuelta. Ahora sus vecinas descubren que tienen al lado una casilla valiosa.
+
+08:43.357 --> 08:45.342
+El valor empieza a extenderse.
+
+08:45.942 --> 08:51.249
+Tercera. Cuarta. Quinta. Como una mancha de aceite, desde la meta hacia atrás.
+
+08:51.249 --> 08:55.740
+En la quinta llega a la esquina de salida, que está a cinco pasos.
+
+08:56.340 --> 09:00.486
+Dejo correr el algoritmo. Los cambios son cada vez más pequeños.
+
+09:00.486 --> 09:04.567
+En la vuelta veinte ya no se mueve ni la segunda cifra decimal.
+
+09:05.167 --> 09:11.546
+Estos son los valores de las diapositivas. La casilla de salida vale 0,745.
+
+09:11.546 --> 09:18.692
+Y mirad la de abajo a la derecha, 0,43: está cerquísima de la meta, pero también del
+
+09:18.692 --> 09:19.372
+agujero.
+
+09:20.687 --> 09:25.350
+Tenemos los valores, pero lo que el robot necesita es saber qué hacer.
+
+09:25.350 --> 09:30.946
+Falta un último paso: en cada casilla, calcular Q para las cuatro acciones, y elegir
+
+09:30.946 --> 09:31.546
+la mayor.
+
+09:32.146 --> 09:41.856
+Hagámoslo en la salida, la uno, uno. Sus vecinas valen 0,802, arriba, y 0,695, a la
+
+09:41.856 --> 09:45.249
+derecha. Y ella misma, 0,745.
+
+09:45.849 --> 09:55.655
+Arriba: 0,8 por menos 0,04 más 0,802. Más 0,1 por quedarse, que es el resbalón a la
+
+09:55.655 --> 10:01.090
+izquierda. Más 0,1 por la derecha. Sale 0,745.
+
+10:01.690 --> 10:07.627
+Izquierda: el 0,8 y uno de los resbalones chocan, y se queda.
+
+10:07.627 --> 10:12.300
+En total 0,9 de quedarse, y 0,1 de subir. 0,711.
+
+10:12.900 --> 10:18.534
+Abajo: 0,9 de quedarse, y 0,1 de ir a la derecha.
+
+10:18.534 --> 10:19.223
+0,700.
+
+10:19.823 --> 10:27.777
+Y derecha: 0,8 de ir a la derecha, 0,1 de subir, y 0,1 de quedarse.
+
+10:27.777 --> 10:28.489
+0,671.
+
+10:29.089 --> 10:35.247
+Gana arriba. Y fijaos en que su Q coincide con el valor de la casilla, 0,745.
+
+10:35.247 --> 10:40.046
+Tiene que ser así: el valor óptimo es el de la mejor acción.
+
+10:40.046 --> 10:43.566
+Es una buena forma de comprobar las cuentas.
+
+10:44.166 --> 10:51.480
+Un aviso: en las diapositivas, la acción derecha aparece con 0,63, porque usa otros
+
+10:51.480 --> 10:58.001
+valores para las casillas vecinas. Con los valores de la figura sale 0,67.
+
+10:58.001 --> 10:59.940
+La decisión no cambia.
+
+11:01.253 --> 11:05.361
+Para y piensa. Seguimos con el problema cuatro, apartado dos.
+
+11:05.361 --> 11:10.817
+En s uno hay otra acción, a dos, que lleva a s uno, s dos o s tres, con un tercio
+
+11:10.817 --> 11:15.329
+cada uno. Los valores actuales son menos dos, menos uno, uno y dos.
+
+11:15.329 --> 11:17.484
+¿Qué vale s uno tras una vuelta?
+
+11:22.084 --> 11:31.040
+Con a uno: 0,2 por uno más 0,5, es decir 0,3. Más 0,8 por uno más uno, 1,6.
+
+11:31.040 --> 11:32.354
+Total, 1,9.
+
+11:32.954 --> 11:38.426
+Con a dos: un tercio de menos cuatro, menos 2,5, más 1,5.
+
+11:38.426 --> 11:42.075
+Menos cinco tercios. El máximo es 1,9.
+
+11:43.387 --> 11:48.902
+Resumen. El valor de un estado es la recompensa del paso, más el valor descontado
+
+11:48.902 --> 11:50.468
+del sitio al que llego.
+
+11:51.068 --> 11:54.897
+Con una política fija, es un sistema lineal, y se resuelve.
+
+11:55.497 --> 11:59.259
+Para el óptimo aparece un máximo, y se resuelve repitiendo.
+
+11:59.859 --> 12:02.548
+Siempre con los valores de la vuelta anterior.
+
+12:03.148 --> 12:06.927
+Y con los valores finales, la política es la acción de mayor Q.
+
+12:07.527 --> 12:13.169
+En la próxima clase veremos otro camino hacia la política óptima, que es el que más
+
+12:13.169 --> 12:16.160
+cae en el examen: la iteración de políticas.

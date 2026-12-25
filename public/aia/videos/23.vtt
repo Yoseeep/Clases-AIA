@@ -1,0 +1,415 @@
+WEBVTT
+
+00:00.120 --> 00:05.401
+Hola a todos. En las dos últimas clases hicimos trampa: conocíamos todas las
+
+00:05.401 --> 00:09.222
+probabilidades del mundo. Hoy se las quitamos al robot.
+
+00:09.222 --> 00:13.043
+No sabe cuánto resbala el suelo, ni dónde está la meta.
+
+00:13.043 --> 00:18.393
+Solo puede moverse, y ver qué pasa. Aprenderemos los dos métodos básicos para
+
+00:18.393 --> 00:23.535
+estimar valores a partir de la experiencia: Monte Carlo, y las diferencias
+
+00:23.535 --> 00:24.299
+temporales.
+
+00:25.620 --> 00:31.222
+Recordad la ecuación de Bellman. Para usarla, necesitamos la P, las probabilidades
+
+00:31.222 --> 00:34.774
+de transición, y la r, las recompensas de cada paso.
+
+00:35.374 --> 00:40.550
+¿Quién nos da la probabilidad de que un cliente pinche en un anuncio, o de que un
+
+00:40.550 --> 00:45.598
+robot se caiga al subir un escalón? Nadie. En un problema real, no conocemos el
+
+00:45.598 --> 00:46.046
+modelo.
+
+00:46.646 --> 00:52.252
+¿Qué tenemos en su lugar? Experiencia. Estoy en un estado, hago una acción, y veo a
+
+00:52.252 --> 00:57.250
+qué estado llego y qué recompensa me dan. Cuatro datos: s, a, r y s prima.
+
+00:57.850 --> 01:01.148
+Con montones de esos cuatro datos, hay que aprender.
+
+01:01.148 --> 01:06.412
+Hoy, el problema más sencillo: me dan una política fija, y quiero saber cuánto vale
+
+01:06.412 --> 01:11.423
+cada estado. Es el problema de predicción. En la siguiente clase aprenderemos a
+
+01:11.423 --> 01:12.057
+mejorarla.
+
+01:13.387 --> 01:17.752
+La idea del método Monte Carlo es tan simple que casi parece trampa.
+
+01:17.752 --> 01:23.079
+El valor de un estado es el retorno medio. Pues juguemos muchas partidas, apuntemos
+
+01:23.079 --> 01:25.198
+los retornos, y hagamos la media.
+
+01:25.798 --> 01:29.494
+Es lo que haríais para saber si un dado está trucado.
+
+01:29.494 --> 01:33.050
+No calculáis nada: lo lanzáis mil veces, y contáis.
+
+01:33.650 --> 01:38.855
+¿Y las probabilidades? No hacen falta. Lo que es más probable saldrá más veces, y
+
+01:38.855 --> 01:43.545
+contará más en la media. La realidad ya hace la ponderación por nosotros.
+
+01:44.145 --> 01:49.364
+El nombre viene del casino de Montecarlo, porque se basa en repetir un proceso con
+
+01:49.364 --> 01:49.682
+azar.
+
+01:50.987 --> 01:57.385
+Hagamos el ejemplo de las diapositivas. La política está dibujada, gamma vale uno, y
+
+01:57.385 --> 02:01.270
+cada paso cuesta 0,04. Vamos a jugar tres partidas.
+
+02:01.870 --> 02:05.960
+Primera partida. Sale de la cuatro, uno. Va a la tres, uno.
+
+02:05.960 --> 02:10.397
+Resbala, y vuelve a la cuatro, uno. Y resbala otra vez: agujero.
+
+02:10.997 --> 02:16.736
+Calculamos los retornos. Desde la tres, uno: un paso normal, y el agujero.
+
+02:16.736 --> 02:23.096
+Menos 1,04. Y desde la cuatro, uno, la primera vez que pasó: dos pasos normales, y
+
+02:23.096 --> 02:24.880
+el agujero. Menos 1,08.
+
+02:25.480 --> 02:28.510
+Fijaos en que pasó dos veces por la cuatro, uno.
+
+02:28.510 --> 02:32.928
+Contamos solo la primera visita. Es la versión estándar del algoritmo.
+
+02:32.928 --> 02:36.083
+Hay otra que las cuenta todas, y también funciona.
+
+02:36.683 --> 02:41.830
+Segunda partida, desde la tres, dos. Sube, resbala y baja, vuelve a subir, y meta.
+
+02:41.830 --> 02:43.839
+Tres pasos normales y un premio.
+
+02:44.439 --> 02:53.174
+Desde la tres, dos: uno menos 0,12, 0,88. Desde la tres, tres, la primera vez: uno
+
+02:53.174 --> 02:54.985
+menos 0,08, 0,92.
+
+02:55.585 --> 03:00.319
+Tercera partida, desde la uno, dos. Choca y se queda, sube, derecha, derecha,
+
+03:00.319 --> 03:02.409
+resbala hacia abajo, sube, y meta.
+
+03:03.009 --> 03:08.358
+Son seis pasos normales. Desde la uno, dos, 0,76.
+
+03:08.358 --> 03:13.925
+Desde la uno, tres, 0,84. Desde la dos, tres, 0,88.
+
+03:13.925 --> 03:19.820
+Desde la tres, tres, 0,92. Y desde la tres, dos, 0,96.
+
+03:20.420 --> 03:30.547
+Y hacemos las medias. La tres, tres, 0,92. Y la tres, dos, la media de 0,88 y 0,96:
+
+03:30.547 --> 03:31.157
+0,92.
+
+03:31.757 --> 03:37.251
+En las diapositivas, la uno, tres aparece con 0,83.
+
+03:37.251 --> 03:43.392
+Es una errata: son cuatro pasos de 0,04, así que da 0,84.
+
+03:43.992 --> 03:47.844
+Con tres partidas, los valores aún son muy malos.
+
+03:47.844 --> 03:52.562
+La cuatro, uno sale con menos 1,08, y sabemos que vale 0,43.
+
+03:52.562 --> 03:56.493
+Con miles de partidas, la media se iría acercando.
+
+03:57.820 --> 04:03.131
+Un detalle práctico. Calcular el retorno de cada estado por separado es repetir
+
+04:03.131 --> 04:06.828
+cuentas. Hay una forma más lista: empezar por el final.
+
+04:07.428 --> 04:13.170
+Ponemos G a cero. Recorremos la partida al revés, y en cada paso: G es la recompensa
+
+04:13.170 --> 04:16.383
+de ese paso, más gamma por el G que llevábamos.
+
+04:16.983 --> 04:21.847
+Un ejemplo, con recompensas cero, cero, cinco y diez, y gamma 0,5.
+
+04:21.847 --> 04:27.522
+Es el de la pregunta de hace tres clases. Empezamos por el diez: G vale diez.
+
+04:28.122 --> 04:33.991
+Paso tres: cinco más 0,5 por diez, diez. Paso dos: cero más cinco, cinco.
+
+04:33.991 --> 04:40.583
+Paso uno: 2,5. El mismo resultado que obtuvimos entonces, pero hemos sacado de una
+
+04:40.583 --> 04:44.201
+sola pasada el retorno de los cuatro estados.
+
+04:45.520 --> 04:49.626
+Otro detalle, que va a ser la clave de todo lo que queda de tema.
+
+04:49.626 --> 04:52.658
+¿Hay que guardar la lista de todos los retornos?
+
+04:52.658 --> 04:57.901
+No. La media se puede actualizar con solo dos números: la media anterior, y cuántos
+
+04:57.901 --> 04:58.469
+llevamos.
+
+04:59.069 --> 05:04.312
+Si arreglamos la fracción, queda esto. La media nueva es la vieja, más un enésimo de
+
+05:04.312 --> 05:07.745
+la diferencia entre lo que acabo de ver y lo que creía.
+
+05:08.345 --> 05:17.910
+Comprobadlo con la casilla tres, dos. La media era 0,88, y llega un retorno de 0,96.
+
+05:17.910 --> 05:22.807
+0,88, más la mitad de 0,08: 0,92. Correcto.
+
+05:23.407 --> 05:29.182
+Leedla en palabras: valor nuevo es igual a valor viejo, más un trocito del error.
+
+05:29.182 --> 05:34.673
+El error es la sorpresa: cuánto se diferencia la realidad de lo que esperaba.
+
+05:35.273 --> 05:38.819
+Ese trocito se llama alfa, la tasa de aprendizaje.
+
+05:38.819 --> 05:43.570
+En vez de un enésimo, muchas veces se usa un número fijo, como 0,1.
+
+05:43.570 --> 05:49.385
+Así lo reciente pesa más que lo antiguo, y el agente se adapta si el mundo cambia.
+
+05:49.985 --> 05:55.224
+Guardad esta estructura. Todos los algoritmos que quedan, TD, SARSA y Q learning,
+
+05:55.224 --> 06:00.528
+son esta misma fórmula. Solo cambia lo que ponemos en el sitio de lo que he visto.
+
+06:01.853 --> 06:06.632
+Monte Carlo tiene un defecto: hasta que no acaba la partida, no aprende nada.
+
+06:06.632 --> 06:10.665
+Y si las partidas son larguísimas, o no terminan nunca, no sirve.
+
+06:11.265 --> 06:15.915
+Pensad en un viaje en coche a casa. Al salir calculáis que tardaréis treinta
+
+06:15.915 --> 06:19.647
+minutos. A los cinco minutos, os encontráis un atasco enorme.
+
+06:19.647 --> 06:23.257
+¿Esperáis a llegar para reconocer que os habéis equivocado?
+
+06:23.857 --> 06:29.036
+Claro que no. En ese mismo momento corregís: llevo cinco, y desde aquí me quedan
+
+06:29.036 --> 06:33.567
+cuarenta. Total, cuarenta y cinco. Habéis aprendido sin haber llegado.
+
+06:34.167 --> 06:39.838
+Habéis usado una estimación, los cuarenta que quedan, para corregir otra estimación,
+
+06:39.838 --> 06:44.429
+los treinta iniciales. Esa es la idea de las diferencias temporales.
+
+06:45.753 --> 06:49.165
+Traduzcámoslo. Estoy en s, y creo que vale V de s.
+
+06:49.165 --> 06:54.283
+Doy un paso, recibo r, y llego a s prima. Ahora sé más que antes: tengo una
+
+06:54.283 --> 06:58.514
+recompensa de verdad, más lo que creo que vale el nuevo sitio.
+
+06:59.114 --> 07:03.133
+Lo metemos en la fórmula de antes, en el lugar del retorno.
+
+07:03.133 --> 07:03.815
+Y ya está.
+
+07:04.415 --> 07:07.943
+Lo que hay entre corchetes se llama error TD, o delta.
+
+07:07.943 --> 07:12.321
+Si es positivo, me ha ido mejor de lo que pensaba, y subo el valor.
+
+07:12.321 --> 07:14.412
+Si es negativo, peor, y lo bajo.
+
+07:15.012 --> 07:19.522
+Un ejemplo con números. V de A es uno, V de B es tres.
+
+07:19.522 --> 07:24.116
+Paso de A a B, y recibo dos. Gamma es 0,9, y alfa, 0,1.
+
+07:24.716 --> 07:33.635
+Lo que he visto: dos más 0,9 por tres, 4,7. La sorpresa: 4,7 menos uno, 3,7.
+
+07:33.635 --> 07:39.386
+Y corrijo un diez por ciento: uno más 0,37, 1,37.
+
+07:39.986 --> 07:44.724
+No saltamos hasta 4,7, porque este paso puede haber sido suerte.
+
+07:44.724 --> 07:47.390
+Avanzamos un poco, y ya vendrán más.
+
+07:48.720 --> 07:53.511
+Veamos qué pasa partida tras partida. Un pasillo: A, B, C y fin.
+
+07:53.511 --> 07:59.576
+Solo hay premio al llegar al final, un uno. Gamma vale uno, alfa 0,5, y todos los
+
+07:59.576 --> 08:01.372
+valores empiezan a cero.
+
+08:01.972 --> 08:06.534
+Primera partida. De A a B, nada: cero más cero menos cero.
+
+08:06.534 --> 08:10.623
+De B a C, nada. De C al final, un uno: C sube a 0,5.
+
+08:11.223 --> 08:17.585
+Segunda partida. Ahora B descubre que C vale algo, y sube a 0,25.
+
+08:17.585 --> 08:20.032
+C sigue subiendo, a 0,75.
+
+08:20.632 --> 08:27.847
+Tercera. La noticia llega por fin a A, que sube a 0,125.
+
+08:27.847 --> 08:30.810
+B, a 0,5, y C, a 0,875.
+
+08:31.410 --> 08:36.636
+Y si seguimos, todas tienden a uno. El premio se va propagando hacia atrás, una
+
+08:36.636 --> 08:42.126
+casilla por partida. ¿Os suena? Es lo mismo que veíamos en la iteración de valores,
+
+08:42.126 --> 08:45.632
+la mancha de aceite. Pero ahora, sin conocer el mapa.
+
+08:46.232 --> 08:51.802
+Con Monte Carlo, en cambio, los tres habrían subido a la vez en la primera partida,
+
+08:51.802 --> 08:57.372
+porque todos ven el retorno final. A cambio, cuando hay mucho azar, sus valores dan
+
+08:57.372 --> 08:57.976
+bandazos.
+
+08:59.287 --> 09:04.192
+Ordenemos lo que tenemos. Tres formas de calcular el valor de una política.
+
+09:04.792 --> 09:08.275
+¿Necesitan el modelo? La programación dinámica, sí.
+
+09:08.275 --> 09:10.938
+Las otras dos, no: les basta con jugar.
+
+09:11.538 --> 09:14.465
+¿Hay que esperar al final? En Monte Carlo, sí.
+
+09:14.465 --> 09:16.438
+En TD, se aprende en cada paso.
+
+09:17.038 --> 09:19.835
+¿Corrigen estimaciones con otras estimaciones?
+
+09:19.835 --> 09:24.214
+La programación dinámica y TD, sí. Monte Carlo usa solo retornos reales.
+
+09:24.214 --> 09:26.221
+En inglés se llama bootstrapping.
+
+09:26.821 --> 09:32.344
+Y la varianza. Un retorno completo acumula el azar de toda la partida, así que Monte
+
+09:32.344 --> 09:35.763
+Carlo varía mucho. TD solo tiene el azar de un paso.
+
+09:36.363 --> 09:41.577
+Por eso se dice que TD está a medio camino entre los otros dos: aprende de la
+
+09:41.577 --> 09:47.129
+experiencia, como Monte Carlo, y usa a los vecinos, como la programación dinámica.
+
+09:48.453 --> 09:54.866
+Para y piensa. V de s es cuatro. Doy un paso, recibo menos uno, y llego a un estado
+
+09:54.866 --> 09:59.656
+terminal. Alfa es 0,5, y gamma 0,9. ¿Cuánto vale ahora V de s?
+
+10:04.256 --> 10:07.542
+El valor de un estado terminal es siempre cero.
+
+10:07.542 --> 10:11.596
+Lo que he visto es menos uno, más 0,9 por cero: menos uno.
+
+10:12.196 --> 10:16.132
+El error es menos cinco. Cuatro menos 2,5: 1,5.
+
+10:16.132 --> 10:19.815
+Una mala sorpresa, y el valor baja de golpe.
+
+10:21.120 --> 10:26.062
+Resumen. Sin modelo, se aprende de la experiencia: s, a, r y s prima.
+
+10:26.662 --> 10:30.879
+Monte Carlo hace la media de los retornos, al acabar cada partida.
+
+10:31.479 --> 10:35.770
+TD corrige en cada paso, con la recompensa y el valor del vecino.
+
+10:36.370 --> 10:40.295
+Y todos siguen el mismo esquema: nuevo es viejo, más alfa por el error.
+
+10:40.895 --> 10:44.421
+Ya sabemos valorar una política sin conocer el mundo.
+
+10:44.421 --> 10:49.278
+En la próxima clase, el agente aprenderá a mejorarla: SARSA y Q learning.
