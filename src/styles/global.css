@@ -13,15 +13,18 @@
   --fondo-2: #f1f6fb;
   --boli: #1d46c0;
   --casilla: #1d46c0;
+  --borde-boton: #1d46c0;
+  --texto-boton: #1d46c0;
+  --numero: #1d46c0;
   --rojo: #b9291f;
-  --amarillo: #ffe46b;
+  --marca: #ffe46b;
   --sobre-boli: #ffffff;
   --lado: 1.5rem;
   --ui: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   --texto: 'STIX Two Text Variable', 'STIX Two Math', 'Cambria Math', Georgia, serif;
   color-scheme: light;
 }
-/* Pizarra: grises sin tono y tiza amarilla para lo que se puede pulsar. */
+/* Oscuro: todo en grises neutros; el verde se reserva para enlaces, lo ya visto y la acción principal. */
 :root[data-tema='oscuro'] {
   --papel: #1f1f1f;
   --tinta: #ededed;
@@ -29,10 +32,13 @@
   --cuadro: #2d2d2d;
   --linea: #4a4a4a;
   --fondo-2: #2a2a2a;
-  --boli: #f4d35e;
-  --casilla: #7d7d7d;
+  --boli: #86d3a8;
+  --casilla: #5c5c5c;
+  --borde-boton: #6b6b6b;
+  --texto-boton: #ededed;
+  --numero: #c4c4c4;
   --rojo: #ff9d8a;
-  --amarillo: #64561f;
+  --marca: #2c4f3c;
   --sobre-boli: #1f1f1f;
   color-scheme: dark;
 }
@@ -65,9 +71,9 @@ button, input { font: inherit; color: inherit; }
 .pie { border-top: 1px solid var(--linea); padding: 1.5rem clamp(1rem, 4vw, 3rem); font: 400 0.95rem/1.5 var(--ui); color: var(--tinta-2); }
 
 /* Botones y enlaces de documento */
-.boton { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 1.5px solid var(--boli); border-radius: 4px; background: none; color: var(--boli); font: 600 1rem/1.2 var(--ui); text-decoration: none; cursor: pointer; }
-.boton:hover { background: var(--boli); color: var(--sobre-boli); }
-.boton.lleno { background: var(--boli); color: var(--sobre-boli); }
+.boton { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 1.5px solid var(--borde-boton); border-radius: 4px; background: none; color: var(--texto-boton); font: 600 1rem/1.2 var(--ui); text-decoration: none; cursor: pointer; }
+.boton:hover { background: var(--boli); border-color: var(--boli); color: var(--sobre-boli); }
+.boton.lleno { background: var(--boli); border-color: var(--boli); color: var(--sobre-boli); }
 .boton.lleno:hover { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
 
 /* Texto de los apuntes */
@@ -118,19 +124,19 @@ button, input { font: inherit; color: inherit; }
 .task-list-item input { flex: none; width: 1.1rem; height: 1.1rem; accent-color: var(--boli); translate: 0 0.15rem; }
 
 .solucion { margin: 0 0 1.5rem; }
-.solucion > summary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 1.5px solid var(--boli); border-radius: 4px; color: var(--boli); font: 600 1rem/1.2 var(--ui); cursor: pointer; list-style: none; }
+.solucion > summary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 1.5px solid var(--borde-boton); border-radius: 4px; color: var(--texto-boton); font: 600 1rem/1.2 var(--ui); cursor: pointer; list-style: none; }
 .solucion > summary::-webkit-details-marker { display: none; }
 .solucion[open] .ver, .solucion:not([open]) .ocultar { display: none; }
-.solucion > summary:hover { background: var(--boli); color: var(--sobre-boli); }
+.solucion > summary:hover { background: var(--boli); border-color: var(--boli); color: var(--sobre-boli); }
 .solucion[open] > summary { margin-bottom: 1.15rem; }
-.solucion[open] { background: linear-gradient(var(--amarillo), var(--amarillo)) 0 0 / 4px 100% no-repeat; padding-left: 1.25rem; }
+.solucion[open] { background: linear-gradient(var(--marca), var(--marca)) 0 0 / 4px 100% no-repeat; padding-left: 1.25rem; }
 
 /* Página de teoría o ejercicios */
 .lectura { display: grid; grid-template-columns: 16rem minmax(0, 44rem); gap: 0 clamp(2rem, 5vw, 5rem); align-items: start; }
 .lectura > header { grid-column: 2; margin-bottom: 2rem; }
 .lectura > header h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem); font-weight: 800; letter-spacing: -0.025em; margin: 0 0 1.25rem; }
 .pestanas { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
-.pestanas [aria-current] { background: var(--boli); color: var(--sobre-boli); }
+.pestanas [aria-current] { background: var(--boli); border-color: var(--boli); color: var(--sobre-boli); }
 .indice { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow-y: auto; font: 400 0.98rem/1.35 var(--ui); padding-right: 0.5rem; }
 .indice ul { list-style: none; margin: 0; padding: 0; }
 .indice a { display: block; padding: 0.32rem 0 0.32rem 0.8rem; border-left: 3px solid var(--cuadro); color: var(--tinta-2); text-decoration: none; }

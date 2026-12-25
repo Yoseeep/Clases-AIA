@@ -57,8 +57,8 @@ const total = Object.values(videos).reduce((s, v) => s + v.segundos, 0);
   li a { display: grid; grid-template-columns: calc(var(--c) * 3) 1fr; width: calc(100% + 1px); height: calc(100% + 1px); background: var(--papel); border: 1.5px solid var(--casilla); color: inherit; font-family: var(--ui); text-decoration: none; }
   li a:hover, li a:focus-visible { outline: 3px solid var(--boli); outline-offset: 0; }
   .n {
-    display: grid; place-items: center; border-right: 1.5px solid var(--casilla); color: var(--boli); font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums;
-    background: linear-gradient(var(--amarillo), var(--amarillo)) bottom / 100% calc(var(--f, 0) * 100%) no-repeat;
+    display: grid; place-items: center; border-right: 1.5px solid var(--casilla); color: var(--numero); font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums;
+    background: linear-gradient(var(--marca), var(--marca)) bottom / 100% calc(var(--f, 0) * 100%) no-repeat;
   }
   .visto .n { background: var(--boli); color: var(--sobre-boli); }
   .t { display: flex; flex-direction: column; justify-content: center; padding: 0.3rem 0.75rem; font-size: 1.0625rem; line-height: 1.22; }
