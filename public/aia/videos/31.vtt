@@ -1,0 +1,346 @@
+WEBVTT
+
+00:00.120 --> 00:04.781
+Hola a todos. Hasta ahora, cada ejemplo era independiente de los demás.
+
+00:04.781 --> 00:10.230
+Pero hay datos en los que el orden lo es todo: las palabras de una frase, las notas
+
+00:10.230 --> 00:15.416
+de una canción, la temperatura de cada hora. Para ellos se inventaron las redes
+
+00:15.416 --> 00:19.486
+recurrentes, que tienen algo que las otras no tienen: memoria.
+
+00:20.787 --> 00:24.271
+Mirad estas dos frases. El perro muerde al hombre.
+
+00:24.271 --> 00:29.359
+El hombre muerde al perro. Las mismas palabras, y no significan lo mismo.
+
+00:29.359 --> 00:33.262
+Con la bolsa de palabras del tema dos, serían idénticas.
+
+00:33.862 --> 00:38.249
+Una red densa tiene además otro problema: su entrada tiene tamaño fijo.
+
+00:38.249 --> 00:41.401
+Y una frase puede tener tres palabras, o cincuenta.
+
+00:42.001 --> 00:47.242
+Y un tercero: si aprende que una palabra es importante en la posición dos, no lo
+
+00:47.242 --> 00:52.155
+sabe para la posición siete. Lo mismo que pasaba con el gato en la esquina.
+
+00:52.755 --> 00:57.918
+¿Cómo leéis vosotros? Palabra a palabra, de izquierda a derecha, y guardando en la
+
+00:57.918 --> 01:03.208
+cabeza lo que lleváis leído. Pues eso es exactamente lo que hace una red recurrente.
+
+01:04.520 --> 01:10.060
+Una capa recurrente recibe dos cosas: la entrada de este instante, x, y su propia
+
+01:10.060 --> 01:12.248
+salida del instante anterior, h.
+
+01:12.848 --> 01:17.924
+Esa h se llama estado oculto. Es un vector que resume todo lo que ha visto hasta
+
+01:17.924 --> 01:19.256
+ahora. Es su memoria.
+
+01:19.856 --> 01:26.099
+La fórmula: multiplica la memoria anterior por una matriz, la entrada por otra, suma
+
+01:26.099 --> 01:29.295
+un sesgo, y aplica la tangente hiperbólica.
+
+01:29.895 --> 01:34.886
+Y si en ese instante hay que dar una respuesta, se calcula a partir de h, con otra
+
+01:34.886 --> 01:35.312
+matriz.
+
+01:35.912 --> 01:38.660
+¿Por qué la tangente hiperbólica, y no la ReLU?
+
+01:38.660 --> 01:43.219
+Porque h vuelve a entrar una y otra vez. Con la ReLU podría crecer sin límite.
+
+01:43.219 --> 01:45.909
+La tangente la mantiene entre menos uno y uno.
+
+01:47.220 --> 01:52.047
+Ese bucle cuesta de imaginar. El truco es desplegarlo en el tiempo: dibujar una
+
+01:52.047 --> 01:54.186
+copia de la capa por cada instante.
+
+01:54.786 --> 02:00.202
+Con la frase «La final es en París», la primera copia lee «La», y pasa su memoria a
+
+02:00.202 --> 02:03.464
+la segunda, que lee «final», y así hasta el final.
+
+02:04.064 --> 02:08.716
+Cuando llega a «París», la memoria contiene información de toda la frase.
+
+02:09.316 --> 02:12.987
+Y aquí está lo esencial: no son cinco capas distintas.
+
+02:12.987 --> 02:16.589
+Es la misma, con los mismos pesos, usada cinco veces.
+
+02:16.589 --> 02:20.667
+Es como el filtro de la convolución, que recorría la imagen.
+
+02:20.667 --> 02:22.434
+Aquí recorremos el tiempo.
+
+02:23.034 --> 02:27.651
+Por eso admite frases de cualquier longitud, sin añadir ni un parámetro.
+
+02:28.953 --> 02:33.912
+Hagamos las cuentas con la red más pequeña posible: una sola neurona.
+
+02:33.912 --> 02:37.506
+El peso de la memoria, 0,5. El de la entrada, uno.
+
+02:37.506 --> 02:40.380
+Sin sesgo. Y la memoria empieza en cero.
+
+02:40.980 --> 02:47.582
+La secuencia es uno, cero, dos. Primer instante: 0,5 por cero, más uno.
+
+02:47.582 --> 02:51.581
+Uno. La tangente hiperbólica de uno: 0,762.
+
+02:52.181 --> 03:03.820
+Segundo. Entra un cero. 0,5 por 0,762, 0,381. Su tangente, 0,363.
+
+03:04.420 --> 03:07.862
+Fijaos: la entrada era cero, y la salida no es cero.
+
+03:07.862 --> 03:11.304
+Es el recuerdo del uno anterior, que se va apagando.
+
+03:11.904 --> 03:22.489
+Tercero. Entra un dos. 0,5 por 0,363, 0,182, más dos, 2,182.
+
+03:22.489 --> 03:25.841
+Su tangente, 0,975.
+
+03:26.441 --> 03:32.115
+Si diéramos la vuelta a la secuencia, dos, cero, uno, el resultado final sería otro.
+
+03:32.115 --> 03:35.357
+El orden importa, que es justo lo que queríamos.
+
+03:36.687 --> 03:42.299
+Los parámetros. Con h unidades y entradas de tamaño e: una matriz de h por h para la
+
+03:42.299 --> 03:45.840
+memoria, otra de h por e para la entrada, y h sesgos.
+
+03:46.440 --> 03:53.258
+Ejemplo: dieciséis unidades, y cada palabra es un vector de ocho números.
+
+03:53.258 --> 03:58.302
+Dieciséis por dieciséis, 256. Dieciséis por ocho, 128.
+
+03:58.302 --> 04:01.478
+Y dieciséis sesgos. En total, 400.
+
+04:02.078 --> 04:05.423
+¿Y si la frase tiene cien palabras en vez de diez?
+
+04:05.423 --> 04:06.427
+Los mismos 400.
+
+04:07.027 --> 04:10.788
+La memoria también tiene un tamaño que elegís vosotros.
+
+04:10.788 --> 04:15.575
+Con más unidades, recuerda más cosas a la vez, y tiene más parámetros.
+
+04:15.575 --> 04:17.079
+Un hiperparámetro más.
+
+04:18.387 --> 04:22.314
+No todos los problemas dan una respuesta en cada paso.
+
+04:22.314 --> 04:26.969
+Según cuántas entradas y cuántas salidas haya, hay cuatro tipos.
+
+04:26.969 --> 04:32.933
+Y esta es la pregunta del examen de 2024, la de Netfloox, la plataforma de series.
+
+04:33.533 --> 04:38.006
+Uno. De uno a muchos. Entra una sola cosa, y sale una secuencia.
+
+04:38.006 --> 04:42.619
+En el examen: generar una reseña a partir del nombre de una serie.
+
+04:42.619 --> 04:45.765
+O componer una canción a partir de un estilo.
+
+04:46.365 --> 04:51.362
+Dos. De muchos a uno. Entra una secuencia, y sale una sola cosa, al final.
+
+04:51.362 --> 04:56.764
+Poner estrellas a una reseña. Es análisis de sentimientos: hay que leerla entera
+
+04:56.764 --> 04:57.912
+antes de puntuar.
+
+04:58.512 --> 05:01.684
+Tres. De muchos a muchos, con la misma longitud.
+
+05:01.684 --> 05:06.970
+Una salida por cada palabra. Buscar nombres de actores y directores dentro de la
+
+05:06.970 --> 05:11.859
+reseña: a cada palabra le ponemos un uno si es un nombre, y un cero si no.
+
+05:12.459 --> 05:17.947
+Y cuatro. El codificador y decodificador. Entra una secuencia, y sale otra de
+
+05:17.947 --> 05:23.791
+distinta longitud. Traducir. Primero se lee la frase entera, y luego se escribe la
+
+05:23.791 --> 05:24.575
+traducción.
+
+05:25.175 --> 05:28.891
+¿Por qué no traducir palabra por palabra, con el tipo tres?
+
+05:28.891 --> 05:33.299
+Porque las frases no miden lo mismo en cada idioma, y el orden cambia.
+
+05:33.299 --> 05:36.385
+«I like it» son tres palabras, y «me gusta», dos.
+
+05:36.985 --> 05:42.022
+La forma de razonarlo en el examen: contad las entradas, contad las salidas, y
+
+05:42.022 --> 05:45.445
+preguntaos si hay que leerlo todo antes de contestar.
+
+05:46.753 --> 05:51.311
+¿Cómo se entrena? Con retropropagación, sobre la red desplegada.
+
+05:51.311 --> 05:56.012
+El error viaja hacia atrás por las capas, y también por el tiempo.
+
+05:56.012 --> 05:57.009
+Se llama BPTT.
+
+05:57.609 --> 06:01.650
+La pérdida total es la suma de las pérdidas de cada instante.
+
+06:01.650 --> 06:06.023
+Y como los pesos son los mismos en todos, sus gradientes se suman.
+
+06:06.623 --> 06:12.134
+Y aquí aparece un viejo conocido. Una frase de cien palabras es como una red de cien
+
+06:12.134 --> 06:17.186
+capas. En cada paso hacia atrás, el gradiente se multiplica por el peso de la
+
+06:17.186 --> 06:19.942
+memoria, y por la derivada de la tangente.
+
+06:20.542 --> 06:26.425
+Si ese factor es menor que uno, se desvanece. Con 0,5, tras diez pasos queda una
+
+06:26.425 --> 06:27.087
+milésima.
+
+06:27.687 --> 06:32.914
+Y si es mayor que uno, explota. Con 1,5, tras cincuenta pasos, son más de
+
+06:32.914 --> 06:34.417
+seiscientos millones.
+
+06:35.720 --> 06:39.305
+En la práctica, ¿qué significa que el gradiente se desvanezca?
+
+06:39.305 --> 06:41.386
+Que la red olvida lo que está lejos.
+
+06:41.986 --> 06:47.840
+Leed esta frase: el perro, que ayer estuvo jugando toda la tarde en el parque con
+
+06:47.840 --> 06:51.236
+los niños del barrio, es un animal de compañía.
+
+06:51.236 --> 06:54.850
+¿Quién es un animal? El perro. Vosotros lo sabéis.
+
+06:54.850 --> 06:59.258
+Una red recurrente sencilla, al llegar ahí, ya no se acuerda.
+
+06:59.858 --> 07:03.268
+Se dice que no capta las dependencias a largo plazo.
+
+07:03.268 --> 07:06.876
+Es la principal limitación de la red recurrente básica.
+
+07:06.876 --> 07:08.843
+Y es otra respuesta de examen.
+
+07:09.443 --> 07:13.821
+Para la explosión, la solución es fácil: recortar el gradiente.
+
+07:13.821 --> 07:16.045
+Si pasa de un límite, se reduce.
+
+07:16.645 --> 07:19.493
+Para el desvanecimiento, no basta con un parche.
+
+07:19.493 --> 07:24.181
+Hay que cambiar la neurona por dentro. Darle una memoria que no se borre a cada
+
+07:24.181 --> 07:24.477
+paso.
+
+07:25.787 --> 07:30.912
+Para y piensa. Queréis un sistema que, al leer un correo, diga si es urgente o no.
+
+07:30.912 --> 07:34.663
+¿Qué tipo de red recurrente es, y qué pondríais a la salida?
+
+07:39.263 --> 07:44.662
+De muchos a uno. Entran muchas palabras, y sale una sola respuesta, después de
+
+07:44.662 --> 07:45.631
+leerlo entero.
+
+07:46.231 --> 07:51.254
+A la salida, una neurona con sigmoide, conectada al último estado oculto.
+
+07:51.254 --> 07:53.249
+Con entropía cruzada binaria.
+
+07:54.553 --> 07:59.394
+Resumen. Una red recurrente lee paso a paso, y guarda un estado oculto.
+
+07:59.994 --> 08:05.084
+La fórmula: tangente hiperbólica de la memoria y la entrada, con sus pesos.
+
+08:05.684 --> 08:07.916
+Los mismos pesos en todos los instantes.
+
+08:08.516 --> 08:11.397
+Cuatro tipos, según las entradas y las salidas.
+
+08:11.997 --> 08:13.675
+Y su defecto: memoria corta.
+
+08:14.275 --> 08:19.506
+En la última clase del curso le daremos una memoria de verdad: LSTM y GRU.
+
+08:19.506 --> 08:22.899
+Y veremos cómo se convierte un texto en números.

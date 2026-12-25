@@ -1,0 +1,421 @@
+WEBVTT
+
+00:00.120 --> 00:04.648
+Hola a todos. Hoy vamos a abrir el motor de las redes neuronales: la
+
+00:04.648 --> 00:09.774
+retropropagación. Es el algoritmo con el que se entrenan prácticamente todas.
+
+00:09.774 --> 00:14.901
+Tiene fama de difícil, pero no lo es. Es la regla de la cadena que visteis en
+
+00:14.901 --> 00:20.361
+cálculo, aplicada con orden. Vamos a hacer un paso completo, a mano, con todos los
+
+00:20.361 --> 00:20.894
+números.
+
+00:22.220 --> 00:26.818
+Sabemos lo que queremos: ajustar los pesos para que la pérdida baje.
+
+00:26.818 --> 00:30.943
+Y sabemos cómo, desde el tema dos: descenso por el gradiente.
+
+00:30.943 --> 00:34.188
+A cada peso le restamos la tasa por su derivada.
+
+00:34.788 --> 00:39.092
+En una sola neurona, la derivada era fácil: error por entrada.
+
+00:39.092 --> 00:44.228
+Pero, en una red, un peso de la primera capa está muy lejos del resultado.
+
+00:44.228 --> 00:46.935
+¿Cuánta culpa tiene él del error final?
+
+00:47.535 --> 00:50.891
+Pensad en una empresa que entrega un pedido tarde.
+
+00:50.891 --> 00:56.128
+El cliente se queja al repartidor. El repartidor dice: a mí me llegó tarde del
+
+00:56.128 --> 00:59.753
+almacén. Y el almacén: a mí me llegó tarde de fábrica.
+
+00:59.753 --> 01:04.050
+La queja va viajando hacia atrás, y a cada uno le toca su parte.
+
+01:04.650 --> 01:10.666
+Eso es la retropropagación. El error se calcula en la salida, y se reparte hacia
+
+01:10.666 --> 01:12.094
+atrás, capa a capa.
+
+01:13.420 --> 01:16.863
+La herramienta matemática es la regla de la cadena.
+
+01:16.863 --> 01:22.400
+Si A influye en B, y B influye en C, la influencia de A en C es el producto de las
+
+01:22.400 --> 01:22.670
+dos.
+
+01:23.270 --> 01:28.680
+Como los engranajes de una bici. Si el plato da una vuelta, el piñón da tres.
+
+01:28.680 --> 01:32.474
+Si el piñón da una vuelta, la rueda avanza dos metros.
+
+01:32.474 --> 01:36.900
+Entonces, por cada vuelta del plato, tres por dos: seis metros.
+
+01:37.500 --> 01:42.670
+Una red es una cadena muy larga: la entrada afecta a la suma, la suma a la
+
+01:42.670 --> 01:46.931
+activación, esta a la capa siguiente, y así hasta la pérdida.
+
+01:46.931 --> 01:49.656
+Multiplicamos los eslabones, y ya está.
+
+01:50.256 --> 01:53.757
+Y el truco para que sea rápido: empezar por el final.
+
+01:53.757 --> 01:56.861
+Muchos caminos comparten los últimos eslabones.
+
+01:56.861 --> 02:01.155
+Si los calculamos una vez y los guardamos, no hay que repetirlos.
+
+02:01.755 --> 02:06.816
+Por eso una pasada hacia atrás cuesta más o menos lo mismo que una hacia delante.
+
+02:06.816 --> 02:10.252
+Da igual que haya cien parámetros, o cien mil millones.
+
+02:11.553 --> 02:17.156
+Vamos con el ejemplo. Dos entradas, dos neuronas ocultas con ReLU, y una de salida
+
+02:17.156 --> 02:22.896
+con sigmoide. Los pesos están puestos sobre las flechas, y todos los sesgos empiezan
+
+02:22.896 --> 02:23.374
+a cero.
+
+02:23.974 --> 02:30.720
+Mirad cómo se leen: a la primera neurona oculta le llegan 0,5 desde x uno, y menos
+
+02:30.720 --> 02:36.726
+0,5 desde x dos. A la segunda, uno y uno. Y a la salida, uno y menos uno.
+
+02:37.326 --> 02:40.630
+El dato de entrenamiento es x igual a uno, cero.
+
+02:40.630 --> 02:44.761
+Y la respuesta correcta es uno. La tasa de aprendizaje, 0,1.
+
+02:45.361 --> 02:50.784
+Todo entrenamiento repite cuatro pasos. Hacia delante, medir el error, hacia atrás,
+
+02:50.784 --> 02:52.745
+y corregir. Vamos uno por uno.
+
+02:54.053 --> 02:59.462
+Paso uno. Hacia delante. Calculamos la predicción, y guardamos todos los valores
+
+02:59.462 --> 03:02.030
+intermedios, porque luego harán falta.
+
+03:02.630 --> 03:07.910
+Primera neurona oculta: 0,5 por uno, menos 0,5 por cero.
+
+03:07.910 --> 03:12.435
+0,5. Es positivo, así que la ReLU lo deja igual.
+
+03:13.035 --> 03:17.589
+Segunda: uno por uno, más uno por cero. Uno. También se queda igual.
+
+03:18.189 --> 03:23.100
+Salida: uno por 0,5, menos uno por uno. Menos 0,5.
+
+03:23.700 --> 03:32.315
+Y la sigmoide de menos 0,5: 0,3775. La red dice que hay un 38 % de probabilidad de
+
+03:32.315 --> 03:34.521
+que la clase sea uno.
+
+03:35.121 --> 03:38.322
+La respuesta correcta era uno, así que lo ha hecho mal.
+
+03:38.322 --> 03:39.952
+Está por debajo de la mitad.
+
+03:41.253 --> 03:44.609
+Paso dos. Medimos el error con la entropía cruzada.
+
+03:44.609 --> 03:48.097
+Como la respuesta es uno, es menos el logaritmo de p.
+
+03:48.697 --> 03:55.331
+0,974. Recordad este número, porque al final comprobaremos si ha bajado.
+
+03:55.931 --> 04:03.307
+Una referencia: si la red respondiera al azar, un 50 %, la pérdida sería 0,69.
+
+04:03.307 --> 04:06.238
+Está peor que tirar una moneda.
+
+04:07.553 --> 04:12.997
+Paso tres. Hacia atrás. Empezamos por el final: ¿cómo cambia la pérdida si cambia la
+
+04:12.997 --> 04:16.949
+z de la salida? A eso lo llamamos el error de la capa, delta.
+
+04:17.549 --> 04:22.743
+Con la sigmoide y la entropía cruzada, pasa algo precioso, que ya vimos en la
+
+04:22.743 --> 04:28.274
+regresión logística: se simplifica todo, y queda la predicción menos la respuesta.
+
+04:28.874 --> 04:37.745
+0,3775 menos uno: menos 0,6225. Es negativo: significa que la salida se ha quedado
+
+04:37.745 --> 04:40.882
+corta, y que hay que subir z.
+
+04:41.482 --> 04:45.000
+Con eso ya tenemos las derivadas de los pesos de salida.
+
+04:45.000 --> 04:49.019
+La derivada de cada peso es el error, por lo que entraba por él.
+
+04:49.619 --> 04:56.863
+Primer peso: menos 0,6225 por 0,5, menos 0,3113.
+
+04:56.863 --> 05:04.257
+Segundo peso: menos 0,6225 por uno, menos 0,6225.
+
+05:04.257 --> 05:08.482
+Y el sesgo, el propio delta.
+
+05:09.082 --> 05:14.272
+Fijaos: el segundo tiene el doble de gradiente, porque por él entraba el doble.
+
+05:14.272 --> 05:16.900
+Quien más participa, más culpa se lleva.
+
+05:18.220 --> 05:23.091
+Ahora, la capa oculta. Aquí nadie nos dice cuál era la respuesta correcta.
+
+05:23.091 --> 05:28.620
+El error le tiene que llegar desde la salida, por las mismas flechas, pero al revés.
+
+05:29.220 --> 05:34.588
+El error de una neurona oculta es el error de la salida, por el peso que las une,
+
+05:34.588 --> 05:36.775
+por la derivada de su activación.
+
+05:37.375 --> 05:42.510
+La derivada de la ReLU es facilísima. Uno si la z era positiva, y cero si era
+
+05:42.510 --> 05:45.445
+negativa. Aquí, las dos eran positivas: uno.
+
+05:46.045 --> 05:54.418
+Primera: menos 0,6225, por uno, por uno. Menos 0,6225.
+
+05:55.018 --> 06:00.558
+Segunda: menos 0,6225, por menos uno, por uno.
+
+06:00.558 --> 06:05.616
+Más 0,6225. El signo se ha dado la vuelta.
+
+06:06.216 --> 06:12.020
+Tiene todo el sentido. La salida debe subir. La primera neurona empuja hacia arriba,
+
+06:12.020 --> 06:15.474
+porque su peso es positivo: que suba ella también.
+
+06:15.474 --> 06:18.238
+La segunda empuja hacia abajo: que baje.
+
+06:18.838 --> 06:23.913
+Y si una ReLU hubiera estado apagada, con z negativa, su error sería cero.
+
+06:23.913 --> 06:26.999
+No participó, y no aprende nada en este paso.
+
+06:28.320 --> 06:33.056
+Ya tenemos el error de cada neurona oculta. Sus pesos siguen la misma regla de
+
+06:33.056 --> 06:37.367
+antes: el error, por lo que entraba. Y lo que entraba es x: uno y cero.
+
+06:37.967 --> 06:43.996
+Primera fila: menos 0,6225 por uno, y por cero.
+
+06:43.996 --> 06:49.256
+Segunda fila: 0,6225 por uno, y por cero.
+
+06:49.856 --> 06:55.146
+Los ceros no son casualidad. La segunda entrada valía cero, así que sus pesos no
+
+06:55.146 --> 06:57.593
+influyeron en nada, y no se corrigen.
+
+06:58.193 --> 07:03.506
+Y ya está todo. Hemos calculado las nueve derivadas de la red: seis pesos y tres
+
+07:03.506 --> 07:06.096
+sesgos, en una sola pasada hacia atrás.
+
+07:07.420 --> 07:14.235
+Paso cuatro. A cada parámetro le restamos 0,1 por su gradiente.
+
+07:14.235 --> 07:20.076
+Los de salida: uno, más 0,0311. Menos uno, más 0,0623.
+
+07:20.676 --> 07:29.460
+Los de la primera capa: 0,5 pasa a 0,5623, y uno, a 0,9378.
+
+07:29.460 --> 07:33.183
+Los otros dos no cambian.
+
+07:33.783 --> 07:44.885
+Y los sesgos, que estaban a cero: 0,0623 y menos 0,0623 en la capa oculta, y 0,0623
+
+07:44.885 --> 07:46.624
+en la salida.
+
+07:47.224 --> 07:56.048
+Cambios pequeñísimos. ¿Habrán servido? Repetimos la pasada hacia delante, con los
+
+07:56.048 --> 08:01.059
+pesos nuevos. Las ocultas dan 0,6245 y 0,8755.
+
+08:01.059 --> 08:03.564
+La salida, menos 0,115.
+
+08:04.164 --> 08:15.715
+La probabilidad ha subido de 0,378 a 0,471. Y la pérdida ha bajado de 0,974 a 0,752.
+
+08:15.715 --> 08:20.528
+Con un solo ejemplo y un solo paso.
+
+08:21.853 --> 08:25.826
+Entrenar es repetir esto. Los cuatro pasos, una y otra vez.
+
+08:25.826 --> 08:30.875
+Aquí tenéis nuestra red durante los siguientes pasos, con el mismo ejemplo.
+
+08:31.475 --> 08:35.656
+La pérdida baja rápido al principio, y cada vez más despacio.
+
+08:35.656 --> 08:37.849
+La probabilidad se acerca a uno.
+
+08:38.449 --> 08:42.679
+Pero, claro, aprenderse un solo ejemplo no tiene mérito.
+
+08:42.679 --> 08:46.759
+En la realidad se hace con lotes de 32, o 64 ejemplos.
+
+08:46.759 --> 08:50.989
+Se calculan los gradientes de todos, y se hace la media.
+
+08:50.989 --> 08:52.198
+Y se da un paso.
+
+08:52.798 --> 08:55.865
+Recorrer una vez todos los datos se llama época.
+
+08:55.865 --> 08:57.655
+Y se hacen decenas de ellas.
+
+08:58.987 --> 09:02.436
+La retropropagación se conocía desde los años ochenta.
+
+09:02.436 --> 09:07.546
+¿Por qué tardó treinta años en triunfar? Por un problema que ya podéis entender.
+
+09:07.546 --> 09:12.082
+El error se multiplica, en cada capa, por la derivada de la activación.
+
+09:12.682 --> 09:17.088
+Con la sigmoide, esa derivada vale, como mucho, 0,25.
+
+09:17.088 --> 09:18.917
+Y casi siempre, menos.
+
+09:19.517 --> 09:24.519
+Haced la cuenta con diez capas. 0,25 elevado a diez: una millonésima.
+
+09:24.519 --> 09:28.434
+A las primeras capas no les llega nada, y no aprenden.
+
+09:28.434 --> 09:31.044
+Es el desvanecimiento del gradiente.
+
+09:31.644 --> 09:37.113
+Es como el juego del teléfono escacharrado. Cada persona susurra un poco más bajo, y
+
+09:37.113 --> 09:40.174
+a la primera de la fila no le llega el mensaje.
+
+09:40.774 --> 09:44.403
+Con la ReLU, la derivada vale uno cuando está activa.
+
+09:44.403 --> 09:47.828
+Uno por uno por uno, uno. El mensaje llega entero.
+
+09:47.828 --> 09:53.170
+Ese cambio tan tonto es una de las razones del éxito del aprendizaje profundo.
+
+09:53.770 --> 09:58.695
+También existe el problema contrario: si los factores son mayores que uno, el
+
+09:58.695 --> 10:03.045
+gradiente explota. Se arregla recortándolo cuando pasa de un límite.
+
+10:04.353 --> 10:09.917
+Para y piensa. Inicializáis todos los pesos de la red al mismo valor, por ejemplo
+
+10:09.917 --> 10:12.459
+cero coma cinco. ¿Qué problema habrá?
+
+10:17.059 --> 10:22.341
+Todas las neuronas de una capa calculan lo mismo, reciben el mismo error, y se
+
+10:22.341 --> 10:23.357
+corrigen igual.
+
+10:23.957 --> 10:28.363
+Serán siempre idénticas. Cien neuronas trabajarán como una sola.
+
+10:28.363 --> 10:32.424
+Por eso se inicializan al azar: hay que romper la simetría.
+
+10:33.753 --> 10:39.241
+Resumen. La retropropagación reparte la culpa del error, de atrás hacia delante.
+
+10:39.841 --> 10:43.368
+En la salida, delta es la predicción menos la respuesta.
+
+10:43.968 --> 10:48.771
+En una capa oculta, el error que llega, por el peso, por la derivada de la
+
+10:48.771 --> 10:49.485
+activación.
+
+10:50.085 --> 10:53.467
+Y el gradiente de cada peso es el error, por lo que entraba.
+
+10:54.067 --> 10:57.992
+Con la sigmoide, el gradiente se desvanece. Con la ReLU, llega.
+
+10:58.592 --> 11:02.242
+En la próxima clase: cómo entrenar redes de verdad.
+
+11:02.242 --> 11:06.608
+Optimizadores, inicialización, dropout, y el código en Keras.

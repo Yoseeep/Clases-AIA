@@ -1,0 +1,430 @@
+WEBVTT
+
+00:00.120 --> 00:05.856
+Hola a todos. Hoy la red aprende a ver. Vamos a estudiar las redes convolucionales,
+
+00:05.856 --> 00:11.109
+las que reconocen caras, leen matrículas y detectan tumores en radiografías.
+
+00:11.109 --> 00:15.602
+Toda su magia está en una operación muy sencilla, la convolución.
+
+00:15.602 --> 00:21.062
+La haremos a mano, despacio, porque en el examen os la van a pedir con números.
+
+00:22.387 --> 00:26.202
+¿No podríamos usar la red densa de la clase anterior?
+
+00:26.202 --> 00:31.889
+Con imágenes de 28 por 28, funcionaba. Pero probad con una foto del móvil: doce
+
+00:31.889 --> 00:37.864
+millones de píxeles. Si la primera capa tuviera un millón de neuronas, harían falta
+
+00:37.864 --> 00:39.520
+doce billones de pesos.
+
+00:40.120 --> 00:43.598
+Primer problema: el número de parámetros es imposible.
+
+00:44.198 --> 00:49.700
+Segundo: para meterla en una capa densa hay que aplanar la foto, convertirla en una
+
+00:49.700 --> 00:54.870
+fila. Y al aplanar, un píxel y el que tiene justo debajo acaban separadísimos.
+
+00:54.870 --> 00:57.190
+Se pierde quién es vecino de quién.
+
+00:57.790 --> 01:03.133
+Y tercero: si la red aprende a reconocer un gato en la esquina izquierda, no sabe
+
+01:03.133 --> 01:07.223
+reconocerlo en la derecha. Son otros píxeles, con otros pesos.
+
+01:07.223 --> 01:09.333
+Tendría que aprenderlo otra vez.
+
+01:09.933 --> 01:15.456
+La inspiración vino del cerebro. Hubel y Wiesel, premios Nobel, descubrieron que en
+
+01:15.456 --> 01:19.315
+la corteza visual cada neurona mira solo una zona pequeña.
+
+01:19.315 --> 01:24.704
+Y que unas reaccionan a líneas horizontales, otras a verticales, y las siguientes
+
+01:24.704 --> 01:26.900
+combinan lo que ven las primeras.
+
+01:28.220 --> 01:32.618
+Aquí está la idea. Tenemos una imagen, que es una matriz de números.
+
+01:32.618 --> 01:37.275
+Y una matriz pequeñita, de tres por tres, que se llama filtro, o kernel.
+
+01:37.875 --> 01:41.059
+Colocamos el filtro sobre la esquina de la imagen.
+
+01:41.059 --> 01:46.346
+Multiplicamos cada número por el que le cae encima, y sumamos los nueve resultados.
+
+01:46.346 --> 01:47.620
+Sale un solo número.
+
+01:48.220 --> 01:52.893
+Hagámoslo. Primera columna: ceros por menos uno, cero.
+
+01:52.893 --> 01:58.084
+Segunda: por cero, cero. Tercera: nueve por uno, tres veces.
+
+01:58.084 --> 01:58.343
+27.
+
+01:58.943 --> 02:03.488
+Ahora movemos el filtro una casilla a la derecha, y repetimos.
+
+02:03.488 --> 02:07.520
+Ceros por menos uno, nueves por cero, y nueves por uno.
+
+02:07.520 --> 02:08.399
+Otra vez 27.
+
+02:08.999 --> 02:14.568
+Otra casilla más. Ahora todo son nueves: menos 27, cero y 27.
+
+02:14.568 --> 02:16.211
+Se cancelan. Cero.
+
+02:16.811 --> 02:21.734
+Al llegar al borde, bajamos una fila, y volvemos a empezar por la izquierda.
+
+02:21.734 --> 02:23.677
+Y así hasta recorrerla entera.
+
+02:24.277 --> 02:30.556
+Mirad el resultado: 27 donde la imagen pasa de oscuro a claro, y cero donde es toda
+
+02:30.556 --> 02:34.036
+igual. ¡Este filtro detecta bordes verticales!
+
+02:34.636 --> 02:37.622
+El resultado se llama mapa de características.
+
+02:37.622 --> 02:42.424
+Es un mapa que dice dónde está, en la imagen, aquello que el filtro busca.
+
+02:43.753 --> 02:47.650
+Cambiando los números del filtro, se buscan cosas distintas.
+
+02:47.650 --> 02:50.443
+Si lo giramos, detecta bordes horizontales.
+
+02:51.043 --> 02:55.328
+Con un uno en el centro y ceros alrededor, la imagen queda igual.
+
+02:55.328 --> 03:00.206
+Con todos iguales a un noveno, se hace la media de los vecinos: desenfoca.
+
+03:00.806 --> 03:03.858
+Son los filtros de cualquier programa de fotos.
+
+03:03.858 --> 03:09.182
+Durante años, los diseñaban personas. La gran idea de las redes convolucionales es
+
+03:09.182 --> 03:14.311
+que los números del filtro son pesos. Los aprende la red, con retropropagación.
+
+03:14.911 --> 03:19.628
+Nadie le dice «busca bordes». Descubre ella sola que buscar bordes le ayuda a
+
+03:19.628 --> 03:20.669
+distinguir gatos.
+
+03:21.987 --> 03:25.716
+Tres propiedades, que son también pregunta de examen.
+
+03:25.716 --> 03:31.345
+Una: conexiones locales. Cada neurona solo mira su ventanita, no toda la imagen.
+
+03:31.945 --> 03:37.778
+Dos: pesos compartidos. El mismo filtro, con los mismos nueve números, recorre toda
+
+03:37.778 --> 03:43.612
+la imagen. Da igual que la foto tenga mil píxeles, o doce millones: el filtro tiene
+
+03:43.612 --> 03:44.456
+nueve pesos.
+
+03:45.056 --> 03:50.413
+Tres: equivarianza a la traslación. Si el gato se mueve a la derecha, su huella en
+
+03:50.413 --> 03:54.986
+el mapa también se mueve a la derecha. Lo reconoce en cualquier sitio.
+
+03:55.586 --> 04:00.753
+Ojo: eso no vale para los giros. Un gato cabeza abajo es otra cosa para la red.
+
+04:00.753 --> 04:03.370
+Por eso se entrena con imágenes giradas.
+
+04:03.970 --> 04:08.944
+Con esto, se arreglan los tres problemas del principio: pocos parámetros, se
+
+04:08.944 --> 04:12.740
+respetan los vecinos, y lo aprendido vale en todas partes.
+
+04:14.053 --> 04:19.393
+Fijaos en que la imagen era de cinco por cinco, y el resultado, de tres por tres.
+
+04:19.393 --> 04:23.150
+Ha encogido, porque el filtro no puede salirse del borde.
+
+04:23.150 --> 04:25.919
+Con muchas capas, la imagen desaparecería.
+
+04:26.519 --> 04:30.997
+La solución es el relleno, el padding. Añadir un marco de ceros alrededor.
+
+04:31.597 --> 04:36.831
+Con un marco de uno y un filtro de tres, la salida mide lo mismo que la entrada.
+
+04:36.831 --> 04:40.233
+En Keras se llama same. Sin relleno, se llama valid.
+
+04:40.833 --> 04:46.208
+El otro ajuste es el paso, o stride: cuántas casillas se salta el filtro cada vez.
+
+04:46.208 --> 04:51.584
+Con paso uno, va de una en una. Con paso dos, se salta una, y la salida mide más o
+
+04:51.584 --> 04:52.567
+menos la mitad.
+
+04:53.167 --> 04:56.667
+Y todo junto da la fórmula más preguntada del tema.
+
+04:56.667 --> 05:02.226
+El tamaño de la salida: n más dos p menos f, entre s, redondeado hacia abajo, más
+
+05:02.226 --> 05:02.500
+uno.
+
+05:03.100 --> 05:08.085
+Donde n es el tamaño de entrada, p el relleno, f el lado del filtro, y s el paso.
+
+05:09.387 --> 05:16.691
+Tres ejemplos rápidos. Imagen de 200, filtro de tres, relleno uno, paso uno.
+
+05:16.691 --> 05:22.073
+200 más dos, menos tres: 199. Más uno: 200. Se conserva.
+
+05:22.673 --> 05:31.898
+Imagen de 150, filtro de tres, sin relleno. 150 menos tres, 147, más uno: 148.
+
+05:31.898 --> 05:33.199
+Pierde dos.
+
+05:33.799 --> 05:37.750
+Imagen de siete, filtro de tres, sin relleno, paso dos.
+
+05:37.750 --> 05:41.774
+Siete menos tres, cuatro. Entre dos, dos. Más uno: tres.
+
+05:42.374 --> 05:46.858
+Un truco para acordarse: sin relleno, un filtro de tres quita dos.
+
+05:46.858 --> 05:50.188
+Uno de cinco, quita cuatro. Siempre, f menos uno.
+
+05:51.520 --> 05:55.686
+Hasta ahora, la imagen era en blanco y negro: una sola matriz.
+
+05:55.686 --> 05:58.979
+Una foto en color tiene tres: rojo, verde y azul.
+
+05:58.979 --> 06:01.196
+Tres canales, una encima de otra.
+
+06:01.796 --> 06:07.179
+Entonces el filtro también tiene tres capas. No es de tres por tres, sino de tres
+
+06:07.179 --> 06:12.297
+por tres por tres. Se multiplican los 27 números, y se suma todo en uno solo.
+
+06:12.897 --> 06:18.219
+Muchísima gente se confunde aquí. Con un filtro sale un solo mapa, aunque la imagen
+
+06:18.219 --> 06:20.848
+tenga tres canales. Los canales se suman.
+
+06:21.448 --> 06:25.148
+Y si queremos buscar varias cosas, ponemos varios filtros.
+
+06:25.148 --> 06:29.613
+Uno para bordes verticales, otro para horizontales, otro para manchas.
+
+06:29.613 --> 06:31.718
+Cada uno da su mapa, y se apilan.
+
+06:32.318 --> 06:35.531
+Así, los canales de salida son el número de filtros.
+
+06:35.531 --> 06:37.878
+No dependen de los canales de entrada.
+
+06:39.187 --> 06:42.365
+¿Cuántos parámetros tiene una capa convolucional?
+
+06:42.365 --> 06:46.905
+Los de un filtro: alto por ancho por canales de entrada, más un sesgo.
+
+06:46.905 --> 06:48.981
+Y eso, por el número de filtros.
+
+06:49.581 --> 06:55.365
+Ejemplo: imagen en color, 32 filtros de tres por tres.
+
+06:55.365 --> 07:01.042
+Tres por tres por tres, 27. Más uno, 28. Por 32: 896.
+
+07:01.642 --> 07:07.117
+896 parámetros. Y fijaos en lo que no aparece: el tamaño de la imagen.
+
+07:07.117 --> 07:10.089
+Serían los mismos con una foto enorme.
+
+07:10.689 --> 07:18.429
+Comparad: una capa densa de 32 neuronas sobre una imagen en color de 150 por 150
+
+07:18.429 --> 07:21.138
+tendría más de dos millones.
+
+07:21.738 --> 07:27.107
+Y después de la convolución se aplica la activación, casi siempre ReLU, número a
+
+07:27.107 --> 07:29.456
+número. Los negativos pasan a cero.
+
+07:30.787 --> 07:34.047
+La otra capa típica es la de agrupación, o pooling.
+
+07:34.047 --> 07:39.225
+Sirve para reducir el tamaño. Divide el mapa en bloques de dos por dos, y de cada
+
+07:39.225 --> 07:41.142
+bloque se queda con un número.
+
+07:41.742 --> 07:47.464
+En la agrupación por máximo, el más grande. Primer bloque: uno, seis, dos y cuatro.
+
+07:47.464 --> 07:48.566
+El máximo, seis.
+
+07:49.166 --> 07:51.134
+Los demás: siete, cinco y ocho.
+
+07:51.734 --> 07:59.699
+También se puede hacer la media. 3,25, 2,75, 2,75 y 4,5.
+
+08:00.299 --> 08:04.415
+Lo habitual es el máximo, porque conserva la señal más fuerte.
+
+08:04.415 --> 08:07.934
+Si en esa zona había un borde, el máximo lo recuerda.
+
+08:08.534 --> 08:13.902
+Reduce el alto y el ancho a la mitad, y no toca los canales: se aplica a cada uno
+
+08:13.902 --> 08:16.686
+por separado. Y no tiene parámetros. Cero.
+
+08:17.286 --> 08:22.922
+Además, da una pequeña tolerancia: si el borde se mueve un píxel, el máximo suele
+
+08:22.922 --> 08:28.696
+ser el mismo. Bueno para clasificar. Malo para segmentar, donde importa la posición
+
+08:28.696 --> 08:29.183
+exacta.
+
+08:30.487 --> 08:34.057
+Hagamos el ejercicio que cayó en el examen de 2024.
+
+08:34.057 --> 08:39.099
+Imagen de tres por tres, filtro de dos por dos, sin relleno, y paso uno.
+
+08:39.099 --> 08:42.739
+Hay que calcular la convolución, y aplicar una ReLU.
+
+08:43.339 --> 08:47.356
+Primero, el tamaño: tres menos dos, más uno. Dos por dos.
+
+08:47.956 --> 08:51.196
+Ese filtro solo tiene dos números que no son cero.
+
+08:51.196 --> 08:56.639
+Así que cada cuenta es: el de arriba a la izquierda, menos el de abajo a la derecha.
+
+08:57.239 --> 09:00.381
+Primera posición: cero menos uno. Menos uno.
+
+09:00.981 --> 09:03.566
+Segunda, a la derecha: dos menos uno. Uno.
+
+09:04.166 --> 09:06.985
+Abajo a la izquierda: uno menos cero. Uno.
+
+09:07.585 --> 09:10.184
+Y la última: uno menos dos. Menos uno.
+
+09:10.784 --> 09:15.267
+Y la ReLU cambia los negativos por cero. Queda: cero, uno, uno, cero.
+
+09:15.867 --> 09:20.504
+Escribid siempre las cuatro cuentas. Aunque os equivoquéis en una suma, el
+
+09:20.504 --> 09:21.820
+procedimiento puntúa.
+
+09:23.153 --> 09:27.121
+Para y piensa. Entra una imagen de 32 por 32 por 3.
+
+09:27.121 --> 09:32.100
+Aplico 16 filtros de cinco por cinco, sin relleno, con paso uno.
+
+09:32.100 --> 09:35.367
+¿Qué forma sale, y cuántos parámetros hay?
+
+09:39.967 --> 09:47.371
+El tamaño: 32 menos cinco, más uno. 28. Y 16 canales, uno por filtro.
+
+09:47.371 --> 09:49.195
+28 por 28 por 16.
+
+09:49.795 --> 09:56.812
+Parámetros: cinco por cinco por tres, 75. Más uno, 76.
+
+09:56.812 --> 09:58.631
+Por 16: 1.216.
+
+09:59.953 --> 10:04.234
+Resumen. La convolución desliza un filtro, multiplica y suma.
+
+10:04.834 --> 10:06.644
+Los números del filtro se aprenden.
+
+10:07.244 --> 10:11.613
+El tamaño de la salida: n más dos p menos f, entre s, más uno.
+
+10:12.213 --> 10:16.417
+Los parámetros: f por f por canales, más uno, por filtros.
+
+10:17.017 --> 10:20.047
+Y la agrupación reduce el tamaño, sin parámetros.
+
+10:20.647 --> 10:26.120
+En la próxima clase montaremos una red convolucional completa, con el ejercicio de
+
+10:26.120 --> 10:26.987
+las ballenas.

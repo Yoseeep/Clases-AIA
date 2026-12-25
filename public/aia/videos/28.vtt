@@ -1,0 +1,442 @@
+WEBVTT
+
+00:00.120 --> 00:04.130
+Hola a todos. Ya sabemos cómo calcula una red sus gradientes.
+
+00:04.130 --> 00:09.323
+Pero, si os ponéis a entrenar una de verdad, lo normal es que la primera vez no
+
+00:09.323 --> 00:14.647
+funcione. Hoy veremos los trucos que hacen que funcione: qué tamaño de lote usar,
+
+00:14.647 --> 00:19.643
+cómo moverse mejor que con el descenso normal, cómo empezar, cómo evitar que
+
+00:19.643 --> 00:22.404
+memorice, y cómo se escribe todo en Keras.
+
+00:23.720 --> 00:26.887
+Antes de dar un paso hay que calcular el gradiente.
+
+00:26.887 --> 00:31.421
+¿Con cuántos ejemplos? Hay tres opciones, y ya las conocéis del tema dos.
+
+00:32.021 --> 00:36.337
+Con uno solo, el paso es baratísimo, pero la dirección baila mucho.
+
+00:36.937 --> 00:42.586
+Y lo que se usa siempre: un grupito, un minilote de 32, 64 o 128.
+
+00:42.586 --> 00:49.885
+Bastante preciso, y muy rápido en una tarjeta gráfica, que hace todas esas cuentas a
+
+00:49.885 --> 00:50.494
+la vez.
+
+00:51.094 --> 00:57.608
+Un cálculo que cae en los ejercicios. Tengo 60.000 imágenes, y lotes de 32.
+
+00:57.608 --> 01:02.473
+¿Cuántos pasos hay en una época? 60.000 entre 32: 1.875.
+
+01:03.073 --> 01:07.227
+Y en diez épocas, 18.750 correcciones de los pesos.
+
+01:07.227 --> 01:13.662
+Época es una vuelta completa a los datos. Paso, o iteración, es una corrección.
+
+01:13.662 --> 01:15.128
+No los confundáis.
+
+01:16.453 --> 01:22.059
+El hiperparámetro más importante, con diferencia, es la tasa de aprendizaje, eta.
+
+01:22.059 --> 01:27.873
+Si es muy pequeña, tarda una eternidad. Si es muy grande, salta de un lado a otro, y
+
+01:27.873 --> 01:28.911
+puede diverger.
+
+01:29.511 --> 01:32.928
+Lo mejor es empezar rápido y frenar al acercarse.
+
+01:32.928 --> 01:36.484
+Como al aparcar. Se llama planificación de la tasa.
+
+01:37.084 --> 01:42.570
+Puede ir bajando de forma exponencial, a escalones, o cuando el error de validación
+
+01:42.570 --> 01:43.628
+deja de mejorar.
+
+01:44.953 --> 01:48.928
+El descenso normal tiene un problema en los valles estrechos.
+
+01:48.928 --> 01:52.838
+La pendiente fuerte está en las paredes, no hacia el mínimo.
+
+01:52.838 --> 01:56.487
+Así que va rebotando de pared a pared, y casi no avanza.
+
+01:57.087 --> 02:02.550
+El método del momento le añade memoria. En vez de una persona que mira la pendiente
+
+02:02.550 --> 02:06.434
+y da un paso, imaginad una bola que rueda. Lleva velocidad.
+
+02:07.034 --> 02:10.498
+Los empujones hacia un lado y hacia el otro se cancelan.
+
+02:10.498 --> 02:14.087
+Y los que van hacia el mínimo se suman, y coge carrerilla.
+
+02:14.687 --> 02:20.534
+En la fórmula, m es la velocidad. Cada paso conserva una parte, beta, que suele ser
+
+02:20.534 --> 02:22.999
+0,9, y le añade el gradiente nuevo.
+
+02:23.599 --> 02:29.040
+Hay una mejora, la de Nesterov: calcula el gradiente un poco más adelante, donde la
+
+02:29.040 --> 02:31.925
+bola va a estar. Así frena antes de pasarse.
+
+02:33.253 --> 02:38.434
+Veamos los números con la función más sencilla: theta al cuadrado.
+
+02:38.434 --> 02:43.457
+Su gradiente es dos theta. Empezamos en uno, con velocidad cero.
+
+02:43.457 --> 02:45.341
+Beta es 0,9, y eta, 0,1.
+
+02:45.941 --> 02:50.462
+Primer paso. El gradiente es dos. La velocidad, menos 0,2.
+
+02:50.462 --> 02:54.126
+Theta baja a 0,8. Igual que el descenso normal.
+
+02:54.726 --> 03:04.106
+Segundo. El gradiente es 1,6. La velocidad: 0,9 por menos 0,2, menos 0,16.
+
+03:04.106 --> 03:07.908
+Menos 0,34. Theta baja a 0,46.
+
+03:08.508 --> 03:13.970
+Sin momento, estaríamos en 0,64. La bola ha cogido carrerilla.
+
+03:14.570 --> 03:19.038
+Tercero. Velocidad, menos 0,398. Theta, 0,062.
+
+03:19.038 --> 03:27.003
+Ya está casi en el mínimo. Eso sí, con esa velocidad, en el siguiente paso se va a
+
+03:27.003 --> 03:29.723
+pasar un poco. Es el precio.
+
+03:31.053 --> 03:35.013
+La otra gran idea: ¿por qué todos los pesos usan la misma tasa?
+
+03:35.013 --> 03:38.470
+Algunos tienen gradientes enormes, y otros, minúsculos.
+
+03:39.070 --> 03:44.413
+Adagrad y RMSProp llevan la cuenta de cómo de grandes son los gradientes de cada
+
+03:44.413 --> 03:49.020
+peso, y dividen por ella. Al que tiene pendientes fuertes, le frenan.
+
+03:49.020 --> 03:51.491
+Al que las tiene suaves, le aceleran.
+
+03:52.091 --> 03:57.594
+¿En qué se diferencian? Adagrad acumula desde el principio, y acaba frenando
+
+03:57.594 --> 04:00.853
+demasiado. RMSProp solo recuerda lo reciente.
+
+04:01.453 --> 04:07.043
+Y Adam junta las dos ideas: el momento, y el paso adaptado a cada peso.
+
+04:07.043 --> 04:13.421
+Es el optimizador por defecto. Si no sabéis cuál usar, usad Adam, con una tasa de
+
+04:13.421 --> 04:13.893
+0,001.
+
+04:15.220 --> 04:20.260
+¿Con qué valores empiezan los pesos? Todos a cero, no: ya vimos que todas las
+
+04:20.260 --> 04:23.990
+neuronas serían iguales. Al azar. Pero, ¿cómo de grandes?
+
+04:24.590 --> 04:28.954
+Si son demasiado grandes, la señal crece en cada capa, y explota.
+
+04:28.954 --> 04:34.324
+Si son demasiado pequeños, se apaga. Queremos que la señal conserve su tamaño al
+
+04:34.324 --> 04:35.465
+atravesar la red.
+
+04:36.065 --> 04:39.825
+Cuantas más entradas tiene una neurona, más números suma.
+
+04:39.825 --> 04:43.058
+Para compensar, sus pesos deben ser más pequeños.
+
+04:43.058 --> 04:47.279
+Por eso la varianza depende del número de entradas y de salidas.
+
+04:47.879 --> 04:51.453
+Glorot, para sigmoide, tangente hiperbólica y softmax.
+
+04:51.453 --> 04:56.549
+He, para la ReLU, que lleva un poco más, porque la ReLU apaga la mitad de las
+
+04:56.549 --> 04:57.078
+señales.
+
+04:57.678 --> 05:04.878
+Por ejemplo, la primera capa de la red de la ropa: 784 entradas y ReLU.
+
+05:04.878 --> 05:10.556
+Dos entre 784, y la raíz: una desviación típica de 0,05.
+
+05:11.887 --> 05:17.417
+Dos detalles que no se os pueden olvidar. El primero, escalar los datos de entrada.
+
+05:17.417 --> 05:23.015
+Si un atributo va de cero a uno, y otro, de cero a diez mil, el valle es larguísimo,
+
+05:23.015 --> 05:24.214
+y se avanza fatal.
+
+05:24.814 --> 05:29.115
+Con imágenes, basta dividir los píxeles entre 255.
+
+05:29.115 --> 05:32.900
+Con tablas, el StandardScaler del tema tres.
+
+05:33.500 --> 05:38.675
+El segundo, la normalización por lotes. La misma idea, pero dentro de la red: en
+
+05:38.675 --> 05:42.297
+cada capa, se centran y se escalan los valores del lote.
+
+05:42.297 --> 05:45.273
+El entrenamiento es más rápido, y más estable.
+
+05:45.873 --> 05:51.154
+Tiene cuatro parámetros por neurona. Dos se aprenden, la escala y el desplazamiento.
+
+05:51.154 --> 05:53.795
+Y dos se calculan: la media y la varianza.
+
+05:55.120 --> 05:59.974
+Las redes tienen tantos parámetros que pueden aprenderse los datos de memoria.
+
+05:59.974 --> 06:02.028
+El síntoma se ve en esta gráfica.
+
+06:02.628 --> 06:08.062
+La pérdida de entrenamiento baja siempre. La de validación baja al principio, pero,
+
+06:08.062 --> 06:13.234
+en un momento dado, empieza a subir. Desde ahí, la red ya no aprende: memoriza.
+
+06:13.834 --> 06:18.498
+Solución más sencilla: parar a tiempo. En inglés, early stopping.
+
+06:18.498 --> 06:24.383
+Se vigila la validación, y si pasan unas cuantas épocas sin mejorar, se para, y se
+
+06:24.383 --> 06:26.392
+recuperan los mejores pesos.
+
+06:26.992 --> 06:30.326
+Ese número de épocas de espera se llama paciencia.
+
+06:30.326 --> 06:35.527
+Con paciencia cinco, si la mejor fue la época diez, se para en la quince, y se
+
+06:35.527 --> 06:37.528
+vuelve a los pesos de la diez.
+
+06:38.853 --> 06:44.597
+Otra solución, muy curiosa: el dropout. En cada paso del entrenamiento se apaga al
+
+06:44.597 --> 06:48.379
+azar una parte de las neuronas. Por ejemplo, la mitad.
+
+06:48.979 --> 06:52.048
+¿Por qué ayuda? Pensad en un equipo de trabajo.
+
+06:52.048 --> 06:56.357
+Si siempre está la persona que lo sabe todo, los demás se relajan.
+
+06:56.357 --> 07:01.058
+Si cada día falta alguien al azar, todos tienen que saber hacer de todo.
+
+07:01.658 --> 07:04.543
+Las neuronas no pueden depender unas de otras.
+
+07:04.543 --> 07:09.623
+Aprenden cosas útiles por sí mismas. Y es como entrenar muchas redes distintas, y
+
+07:09.623 --> 07:10.564
+hacer la media.
+
+07:11.164 --> 07:14.738
+Muy importante: solo se apagan durante el entrenamiento.
+
+07:14.738 --> 07:20.034
+Al predecir, trabajan todas. Para que las cuentas cuadren, durante el entrenamiento
+
+07:20.034 --> 07:22.842
+las que quedan se multiplican por un factor.
+
+07:23.442 --> 07:28.734
+Con un dropout del 50 %, por dos. Y no tiene ningún parámetro que aprender.
+
+07:28.734 --> 07:30.427
+Eso también se pregunta.
+
+07:31.753 --> 07:36.674
+Más formas de combatir el sobreajuste. La mejor, siempre: conseguir más datos.
+
+07:37.274 --> 07:41.031
+Si no se puede, inventarlos a partir de los que tenéis.
+
+07:41.031 --> 07:46.564
+Es el aumento de datos. Una foto de un perro girada, recortada o más oscura sigue
+
+07:46.564 --> 07:47.657
+siendo un perro.
+
+07:48.257 --> 07:51.809
+Con sentido común: un seis girado del todo es un nueve.
+
+07:51.809 --> 07:54.327
+Y una cara cabeza abajo no aporta nada.
+
+07:54.927 --> 07:58.654
+Una pregunta de examen: ¿por qué se usa junto con el dropout?
+
+07:58.654 --> 08:01.464
+Porque atacan el mismo problema por dos lados.
+
+08:01.464 --> 08:06.169
+El aumento da variedad a los datos. El dropout debilita la memoria de la red.
+
+08:06.769 --> 08:11.417
+Además, las imágenes aumentadas se parecen mucho a las originales.
+
+08:11.417 --> 08:15.854
+Son datos nuevos solo a medias, así que por sí solas no bastan.
+
+08:16.454 --> 08:21.961
+Y quedan las de siempre: penalizar los pesos grandes, como en la regresión, o hacer
+
+08:21.961 --> 08:23.222
+la red más pequeña.
+
+08:24.553 --> 08:29.119
+Veamos cómo se escribe. Con Keras, una red es una lista de capas.
+
+08:29.719 --> 08:35.029
+Flatten convierte la imagen de 28 por 28 en una fila de 784.
+
+08:35.029 --> 08:41.843
+Luego, dos capas ocultas con ReLU e inicialización He, y un dropout en medio.
+
+08:42.443 --> 08:46.047
+La última: diez neuronas con softmax, una por clase.
+
+08:46.647 --> 08:50.609
+Con compile se elige la pérdida, el optimizador y la métrica.
+
+08:50.609 --> 08:55.870
+¿Por qué pone sparse en la pérdida? Porque las etiquetas son números, del cero al
+
+08:55.870 --> 09:00.547
+nueve. Si fueran vectores de ceros y un uno, sería categorical, a secas.
+
+09:01.147 --> 09:06.419
+Y con fit, a entrenar: épocas, tamaño del lote, y un 10 % para validar.
+
+09:06.419 --> 09:09.463
+La parada temprana se pasa como callback.
+
+09:10.787 --> 09:14.118
+Terminamos con las preguntas teóricas que han caído.
+
+09:14.118 --> 09:19.437
+Primera: ¿en qué se diferencia el preprocesado de una red del de un modelo clásico?
+
+09:20.037 --> 09:25.423
+En el clásico, una persona diseña los atributos: es el paso más laborioso.
+
+09:25.423 --> 09:31.247
+En una red, se le dan los datos casi en bruto, y las primeras capas aprenden los
+
+09:31.247 --> 09:31.975
+atributos.
+
+09:32.575 --> 09:37.774
+Segunda: ¿por qué necesitan tantos datos? Porque tienen muchísimos parámetros, y con
+
+09:37.774 --> 09:39.631
+pocos ejemplos, los memorizan.
+
+09:40.231 --> 09:45.778
+¿Siempre? No. Con transferencia de aprendizaje, se coge una red ya entrenada con
+
+09:45.778 --> 09:51.117
+millones de imágenes, y se reentrena solo la última parte con vuestros datos.
+
+09:51.117 --> 09:53.198
+Con unos cientos puede bastar.
+
+09:53.798 --> 09:58.831
+Y tercera: ¿de dónde viene su potencia? De que construyen una representación por
+
+09:58.831 --> 10:03.990
+niveles, cada vez más abstracta, y no lineal. Por eso también son más propensas al
+
+10:03.990 --> 10:04.745
+sobreajuste.
+
+10:06.053 --> 10:13.620
+Para y piensa. Entrenáis una red. En entrenamiento acierta el 99 %, y en validación,
+
+10:13.620 --> 10:16.953
+el 78 %. ¿Qué le pasa, y qué haríais?
+
+10:21.553 --> 10:26.864
+Está sobreajustada: se ha aprendido los ejemplos de memoria, y no generaliza.
+
+10:27.464 --> 10:32.755
+Más datos o aumento de datos, dropout, parada temprana, o una red más pequeña.
+
+10:32.755 --> 10:35.401
+Entrenar más épocas solo lo empeoraría.
+
+10:36.720 --> 10:41.534
+Resumen. Se entrena con minilotes, y Adam como optimizador por defecto.
+
+10:42.134 --> 10:46.224
+ReLU con inicialización He. Sigmoide o softmax, con Glorot.
+
+10:46.824 --> 10:48.605
+Hay que escalar la entrada, siempre.
+
+10:49.205 --> 10:53.065
+Contra el sobreajuste: datos, dropout y parada temprana.
+
+10:53.665 --> 10:58.530
+En la próxima clase veremos una red pensada para mirar imágenes: la red
+
+10:58.530 --> 10:59.489
+convolucional.

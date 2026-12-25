@@ -1,0 +1,406 @@
+WEBVTT
+
+00:00.120 --> 00:04.300
+Hola a todos. Empezamos el tema cinco, el aprendizaje profundo.
+
+00:04.300 --> 00:09.807
+Es el que está detrás de los asistentes de voz, de los traductores, y de los coches
+
+00:09.807 --> 00:14.850
+que ven. Y vamos a construirlo desde la pieza más pequeña: una sola neurona.
+
+00:14.850 --> 00:20.158
+Veremos qué puede hacer, qué no puede hacer, y por qué al juntar muchas en capas
+
+00:20.158 --> 00:20.954
+cambia todo.
+
+00:22.287 --> 00:26.802
+En 1997, un ordenador ganó al campeón del mundo de ajedrez.
+
+00:26.802 --> 00:33.230
+Y, sin embargo, en esos mismos años, ningún ordenador distinguía bien un perro de un
+
+00:33.230 --> 00:37.133
+gato. Algo que un niño de dos años hace sin pensar.
+
+00:37.733 --> 00:41.320
+¿Por qué? Porque el ajedrez se puede escribir con reglas.
+
+00:41.320 --> 00:44.655
+Pero intentad escribir la regla de lo que es un gato.
+
+00:44.655 --> 00:47.424
+Dos orejas en punta… ¿y si está de espaldas?
+
+00:48.024 --> 00:53.705
+El aprendizaje automático clásico, el de los temas anteriores, aprende de ejemplos.
+
+00:53.705 --> 00:58.496
+Pero hay un paso que seguimos haciendo nosotros: elegir los atributos.
+
+00:58.496 --> 01:02.329
+La edad, el sueldo, la glucosa. Con una tabla, es fácil.
+
+01:02.329 --> 01:06.778
+Con una foto, que son millones de píxeles, ¿qué atributos elegís?
+
+01:07.378 --> 01:11.999
+La idea del aprendizaje profundo es que también eso lo aprenda la máquina.
+
+01:11.999 --> 01:15.122
+Que descubra ella sola cómo representar los datos.
+
+01:15.722 --> 01:19.153
+Y lo hace por niveles. De los píxeles saca bordes.
+
+01:19.153 --> 01:22.721
+De los bordes, formas. De las formas, ojos y orejas.
+
+01:22.721 --> 01:26.770
+Y de ahí, un gato. Cada nivel se construye con el anterior.
+
+01:28.087 --> 01:32.970
+Una neurona artificial hace una cuenta muy sencilla, y ya la conocéis.
+
+01:32.970 --> 01:34.575
+Recibe varias entradas.
+
+01:35.175 --> 01:40.685
+Cada entrada se multiplica por un peso, que dice cuánto importa, y en qué sentido.
+
+01:40.685 --> 01:44.044
+Se suma todo, y se añade un número fijo, el sesgo.
+
+01:44.644 --> 01:50.089
+Y el resultado, que llamamos z, pasa por una función de activación, que decide qué
+
+01:50.089 --> 01:51.284
+sale. Eso es todo.
+
+01:51.884 --> 01:55.570
+Si la activación es un escalón, tenemos el perceptrón.
+
+01:55.570 --> 02:00.895
+Si es la sigmoide, la regresión logística. Llevamos medio curso trabajando con
+
+02:00.895 --> 02:02.397
+neuronas, sin decirlo.
+
+02:02.997 --> 02:06.824
+El sesgo es importante. Es el umbral cambiado de signo.
+
+02:06.824 --> 02:12.668
+Sin él, la frontera tendría que pasar siempre por el origen, y no podríamos moverla.
+
+02:13.987 --> 02:18.895
+La primera neurona artificial es de 1943, de McCulloch y Pitts.
+
+02:18.895 --> 02:24.505
+Sumaba entradas de ceros y unos, y se disparaba si llegaban a un umbral.
+
+02:24.505 --> 02:27.855
+Con eso ya se pueden hacer puertas lógicas.
+
+02:28.455 --> 02:33.904
+Con el umbral en dos, solo se activa si las dos entradas son uno: es una puerta Y.
+
+02:33.904 --> 02:37.626
+En el dibujo, una recta que separa la esquina de arriba.
+
+02:38.226 --> 02:41.770
+Con el umbral en uno, basta con una: es una puerta O.
+
+02:41.770 --> 02:43.241
+Otra recta, más abajo.
+
+02:43.841 --> 02:47.793
+Y ahora, la puerta que hizo historia: el O exclusivo, o XOR.
+
+02:47.793 --> 02:52.996
+Vale uno si las entradas son distintas. Los puntos verdes están en dos esquinas
+
+02:52.996 --> 02:56.751
+opuestas. Buscad una recta que los separe de los blancos.
+
+02:57.351 --> 03:02.134
+No existe. Si la bajáis, se cuela uno. Si la subís, se cuela otro.
+
+03:02.134 --> 03:08.222
+Una sola neurona solo sabe trazar una recta, y con una recta esto no se puede hacer.
+
+03:08.822 --> 03:15.222
+Minsky y Papert lo demostraron en 1969. Fue tal decepción que la investigación en
+
+03:15.222 --> 03:21.860
+redes se paró casi veinte años. Se conoce como el primer invierno de la inteligencia
+
+03:21.860 --> 03:22.730
+artificial.
+
+03:24.053 --> 03:27.319
+La solución era poner más neuronas, en otra capa.
+
+03:27.319 --> 03:30.784
+Vamos a hacerlo con los números de las diapositivas.
+
+03:31.384 --> 03:36.349
+Primera neurona oculta: se activa si la suma llega a 0,4.
+
+03:36.349 --> 03:41.662
+Es una puerta O. La segunda, si llega a 1,2. Es una puerta Y.
+
+03:42.262 --> 03:48.902
+La salida combina las dos: 0,6 por la primera, menos 0,2 por la segunda.
+
+03:48.902 --> 03:51.392
+Y se activa si llega a 0,5.
+
+03:51.992 --> 03:56.504
+Probemos los cuatro casos. Con cero y cero, la suma es cero.
+
+03:56.504 --> 03:59.136
+Ninguna se activa. Sale cero. Bien.
+
+03:59.736 --> 04:05.025
+Con cero y uno, la suma es uno. La primera se activa, y la segunda no.
+
+04:05.025 --> 04:10.164
+0,6, que supera 0,5. Sale uno. Con uno y cero, exactamente lo mismo.
+
+04:10.764 --> 04:15.994
+Y con uno y uno, la suma es dos: se activan las dos.
+
+04:15.994 --> 04:20.621
+0,6 menos 0,2, 0,4. No llega a 0,5. Sale cero.
+
+04:20.621 --> 04:21.627
+¡Resuelto!
+
+04:22.227 --> 04:26.113
+En palabras: la salida dice «una u otra, pero no las dos».
+
+04:26.113 --> 04:31.541
+Se combinan dos cosas sencillas, y sale una que ninguna podía hacer por separado.
+
+04:32.853 --> 04:37.144
+Hay otra forma de verlo, y es la idea más importante de la clase.
+
+04:37.144 --> 04:40.511
+La capa oculta no clasifica: transforma el espacio.
+
+04:41.111 --> 04:45.466
+Cada punto entra con sus coordenadas x, y sale con unas nuevas, h.
+
+04:45.466 --> 04:49.360
+El cero, cero va al cero, cero. El uno, uno va al uno, uno.
+
+04:49.960 --> 04:55.426
+Y los dos verdes, que estaban en esquinas opuestas, van a parar al mismo sitio: el
+
+04:55.426 --> 04:56.093
+uno, cero.
+
+04:56.693 --> 05:01.455
+Y ahora sí hay una recta que los separa. La última neurona solo tiene que trazarla.
+
+05:02.055 --> 05:07.360
+Esto es lo que hace cada capa de una red: recibe una representación del problema, y
+
+05:07.360 --> 05:12.153
+entrega otra. Un portal a otro espacio, en el que el problema es más fácil.
+
+05:12.753 --> 05:15.709
+Y lo mejor: aquí hemos puesto los pesos a mano.
+
+05:15.709 --> 05:18.916
+En una red de verdad, la transformación se aprende.
+
+05:20.220 --> 05:25.547
+Generalicemos. Una red de este tipo se llama perceptrón multicapa, o MLP.
+
+05:25.547 --> 05:29.853
+La primera capa es la de entrada: una neurona por atributo.
+
+05:29.853 --> 05:32.553
+No calcula nada, solo pasa los datos.
+
+05:33.153 --> 05:36.982
+Después, una o varias capas ocultas. Y al final, la de salida.
+
+05:37.582 --> 05:43.213
+Son capas densas: cada neurona recibe la salida de todas las de la capa anterior.
+
+05:43.213 --> 05:48.496
+Y la información va en un solo sentido, de izquierda a derecha, sin vueltas.
+
+05:49.096 --> 05:54.821
+En forma de matrices, cada capa hace dos cosas: multiplica por su matriz de pesos y
+
+05:54.821 --> 05:58.890
+suma el sesgo, y aplica la activación, elemento a elemento.
+
+05:59.490 --> 06:03.512
+Si hay varias capas ocultas, hablamos de aprendizaje profundo.
+
+06:03.512 --> 06:08.249
+De ahí viene el nombre: no es que sea filosófico, es que la red es larga.
+
+06:09.553 --> 06:13.436
+Una pregunta que cae siempre: ¿cuántos parámetros tiene una red?
+
+06:13.436 --> 06:18.290
+La regla, para cada capa densa: entradas por neuronas, que son los pesos, más un
+
+06:18.290 --> 06:19.382
+sesgo por neurona.
+
+06:19.982 --> 06:27.118
+Hagamos la red de la práctica. Clasifica fotos de ropa, de 28 por 28 píxeles.
+
+06:27.118 --> 06:31.658
+784 entradas. Capas de 300, 100, y diez neuronas.
+
+06:32.258 --> 06:40.376
+Primera capa: 784 por 300, más 300. 235.500.
+
+06:40.976 --> 06:48.141
+Segunda: 300 por cien, más cien. 30.100. Tercera: cien por diez, más diez.
+
+06:48.141 --> 06:48.722
+1.010.
+
+06:49.322 --> 06:56.850
+En total, 266.610. Y es una red pequeñita. Fijaos en que casi todos están en la
+
+06:56.850 --> 06:58.088
+primera capa.
+
+06:59.420 --> 07:03.358
+¿Y para qué sirve la función de activación? ¿No podríamos quitarla?
+
+07:03.358 --> 07:05.650
+Veamos qué pasa con dos capas sin ella.
+
+07:06.250 --> 07:11.721
+El producto de dos matrices es otra matriz. Dos capas lineales equivalen a una sola.
+
+07:11.721 --> 07:17.127
+Y cien, también. Habríamos gastado un millón de parámetros en una regresión lineal.
+
+07:17.727 --> 07:23.318
+La activación rompe eso. Mete una curva entre capa y capa, y entonces cada capa
+
+07:23.318 --> 07:24.804
+añade algo de verdad.
+
+07:25.404 --> 07:29.765
+Históricamente se usaba la sigmoide, o la tangente hiperbólica.
+
+07:29.765 --> 07:34.888
+Hoy, en las capas ocultas, casi siempre la ReLU: el máximo entre cero y z.
+
+07:34.888 --> 07:38.488
+Si es negativo, cero. Si es positivo, pasa tal cual.
+
+07:39.820 --> 07:44.859
+En las capas ocultas elegimos con libertad. En la de salida, no: la dicta el
+
+07:44.859 --> 07:47.179
+problema. Es otra pregunta clásica.
+
+07:47.779 --> 07:52.509
+Clasificación binaria, perro o gato: una neurona con sigmoide, que da una
+
+07:52.509 --> 07:55.165
+probabilidad. Y entropía cruzada binaria.
+
+07:55.765 --> 08:01.434
+Una clase entre varias: una neurona por clase, con softmax, para que sumen uno.
+
+08:01.434 --> 08:03.587
+Y entropía cruzada categórica.
+
+08:04.187 --> 08:08.626
+Varias etiquetas a la vez, como una película que es comedia y romántica.
+
+08:08.626 --> 08:13.496
+Una neurona por etiqueta, pero con sigmoide. Son preguntas independientes, y no
+
+08:13.496 --> 08:14.790
+tienen que sumar uno.
+
+08:15.390 --> 08:20.763
+Y regresión: una neurona por cada número que haya que predecir, y sin activación,
+
+08:20.763 --> 08:25.406
+para que pueda salir cualquier valor. La pérdida, el error cuadrático.
+
+08:26.720 --> 08:32.310
+El teorema de aproximación universal dice que una sola capa oculta puede aproximar
+
+08:32.310 --> 08:36.196
+cualquier función continua, con la precisión que queráis.
+
+08:36.796 --> 08:42.107
+Entonces, ¿para qué más? Porque el teorema no dice cuántas neuronas hacen falta, y
+
+08:42.107 --> 08:45.993
+pueden ser una barbaridad. Ni dice cómo encontrar los pesos.
+
+08:46.593 --> 08:50.742
+En la práctica, sale mejor hacer la red más profunda que más ancha.
+
+08:50.742 --> 08:54.148
+Las capas reutilizan lo que aprendieron las anteriores.
+
+08:54.748 --> 09:00.348
+Si hay pocos atributos, se empieza ensanchando, y luego se va estrechando hacia la
+
+09:00.348 --> 09:05.743
+salida. Si hay muchos, como en una imagen, se va reduciendo desde el principio.
+
+09:06.343 --> 09:12.158
+Pero no hay fórmula. Son hiperparámetros, y se eligen con un conjunto de validación,
+
+09:12.158 --> 09:14.027
+como vimos en el tema tres.
+
+09:15.353 --> 09:20.579
+Para y piensa. Una red recibe diez atributos, tiene una capa oculta de cinco
+
+09:20.579 --> 09:26.149
+neuronas, y clasifica en tres clases. ¿Cuántos parámetros tiene, y qué activación
+
+09:26.149 --> 09:27.387
+pones a la salida?
+
+09:31.987 --> 09:39.671
+Capa oculta: diez por cinco, más cinco. 55. Salida: cinco por tres, más tres.
+
+09:39.671 --> 09:41.367
+18. En total, 73.
+
+09:41.967 --> 09:45.707
+Y a la salida, softmax, porque es una sola clase entre tres.
+
+09:47.020 --> 09:51.988
+Resumen. Una neurona hace una suma con pesos, y aplica una activación.
+
+09:52.588 --> 09:56.079
+Sola, solo traza rectas. Por eso no puede con el XOR.
+
+09:56.679 --> 09:59.052
+Las capas ocultas transforman el espacio.
+
+09:59.652 --> 10:03.164
+Sin activaciones no lineales, apilar capas no sirve.
+
+10:03.764 --> 10:07.798
+Los parámetros de una capa: entradas más uno, por neuronas.
+
+10:08.398 --> 10:13.795
+Ya sabemos cómo es una red. Falta lo más difícil: cómo encuentra sus pesos.
+
+10:13.795 --> 10:18.401
+En la próxima clase, la retropropagación, con todos los números.

@@ -1,0 +1,373 @@
+WEBVTT
+
+00:00.120 --> 00:05.552
+Hola a todos. En la clase anterior aprendimos las piezas: la convolución y la
+
+00:05.552 --> 00:11.407
+agrupación. Hoy las montamos. Veremos cómo es una red convolucional entera, haremos
+
+00:11.407 --> 00:17.051
+el ejercicio de las ballenas del examen, dato a dato, y daremos un paseo por las
+
+00:17.051 --> 00:21.001
+redes que cambiaron la historia de la visión artificial.
+
+00:22.320 --> 00:26.153
+Casi todas las redes convolucionales tienen la misma forma.
+
+00:26.153 --> 00:30.700
+Dos grandes bloques. Y esto, tal cual, lo han preguntado en el examen.
+
+00:31.300 --> 00:36.439
+El primer bloque extrae características. Es una cadena de convolución, ReLU y
+
+00:36.439 --> 00:38.108
+agrupación, varias veces.
+
+00:38.708 --> 00:42.574
+El segundo clasifica. Es una red densa, de las de siempre.
+
+00:42.574 --> 00:47.973
+Entre los dos hay un aplanado, el flatten, que convierte el último volumen en una
+
+00:47.973 --> 00:49.040
+fila de números.
+
+00:49.640 --> 00:55.078
+Según avanzamos, el alto y el ancho se hacen más pequeños, y la profundidad, mayor.
+
+00:55.078 --> 00:58.944
+Cada vez sabemos menos de dónde está algo, y más de qué es.
+
+00:59.544 --> 01:03.597
+¿Y por qué reconoce objetos enteros con filtros de tres por tres?
+
+01:03.597 --> 01:06.964
+Porque cada capa mira sobre lo que ya vio la anterior.
+
+01:06.964 --> 01:11.641
+Una casilla de la segunda capa resume cinco por cinco píxeles de la imagen.
+
+01:11.641 --> 01:15.881
+Y tras cada agrupación, el doble. A eso se le llama campo receptivo.
+
+01:17.187 --> 01:23.603
+Vamos con el examen. La ONU quiere proteger a las ballenas, y busca si aparecen en
+
+01:23.603 --> 01:29.707
+imágenes de satélite. Nos dan una red, y una imagen de 200 por 200, con cuatro
+
+01:29.707 --> 01:30.332
+canales.
+
+01:30.932 --> 01:35.965
+¿Por qué cuatro? Las de satélite suelen llevar rojo, verde, azul, y además
+
+01:35.965 --> 01:36.713
+infrarrojo.
+
+01:37.313 --> 01:42.623
+Esta es la red. Convolución con doce filtros de tres por tres, con relleno.
+
+01:42.623 --> 01:48.075
+Agrupación de dos por dos. Convolución con veinticuatro filtros, sin relleno.
+
+01:48.075 --> 01:52.536
+Otra agrupación. Una densa de mil neuronas, y una densa de una.
+
+01:53.136 --> 01:58.979
+Nos piden tres cosas: la forma en cada punto, los parámetros de cada capa, y la
+
+01:58.979 --> 02:03.268
+activación y la inicialización. Vamos a rellenar la tabla.
+
+02:04.587 --> 02:09.554
+Empezamos por las formas. Recordad: n más dos p menos f, entre s, más uno.
+
+02:09.554 --> 02:12.843
+Y los canales de salida son el número de filtros.
+
+02:13.443 --> 02:19.544
+Primera convolución. Con relleno same, se conserva el tamaño: 200 por 200.
+
+02:19.544 --> 02:21.770
+Doce filtros, doce canales.
+
+02:22.370 --> 02:27.461
+Primera agrupación, de dos por dos. La mitad de alto y de ancho: cien por cien.
+
+02:27.461 --> 02:29.331
+Los canales no cambian: doce.
+
+02:29.931 --> 02:35.685
+Segunda convolución. Sin relleno, se pierden dos: 98 por 98.
+
+02:35.685 --> 02:39.810
+Y ahora hay 24 filtros, así que 24 canales.
+
+02:40.410 --> 02:46.450
+Segunda agrupación: la mitad de 98, 49. Y 24 canales.
+
+02:47.050 --> 02:53.885
+El aplanado pone todo en fila: 49 por 49 por 24.
+
+02:53.885 --> 02:56.021
+57.624 números.
+
+02:56.621 --> 03:00.589
+Y las densas dan tantos números como neuronas tienen: mil, y uno.
+
+03:01.189 --> 03:06.684
+Un fallo muy típico es poner cuatro canales a la salida de la primera convolución.
+
+03:06.684 --> 03:10.369
+No. Los de la entrada se mezclan, y mandan los filtros.
+
+03:11.687 --> 03:17.369
+Ahora, los parámetros. En las convoluciones: f por f por canales de entrada, más
+
+03:17.369 --> 03:22.839
+uno, por el número de filtros. En las densas: entradas más uno, por neuronas.
+
+03:23.439 --> 03:29.677
+Primera convolución. Tres por tres por cuatro canales, 36.
+
+03:29.677 --> 03:33.441
+Más uno, 37. Por doce filtros: 444.
+
+03:34.041 --> 03:39.315
+Las dos agrupaciones: cero. Solo cogen el máximo, no hay nada que aprender.
+
+03:39.915 --> 03:45.325
+Segunda convolución. Ojo: ahora entran doce canales.
+
+03:45.325 --> 03:51.255
+Tres por tres por doce, 108. Más uno, 109. Por 24: 2.616.
+
+03:51.855 --> 04:02.438
+Primera densa. Entran 57.624. Por mil, más mil sesgos: 57.625.000.
+
+04:03.038 --> 04:05.186
+Y la última: mil más uno. 1.001.
+
+04:05.786 --> 04:12.906
+Mirad qué desproporción. Las convoluciones, que hacen todo el trabajo de ver, tienen
+
+04:12.906 --> 04:18.670
+unos tres mil parámetros. La primera densa, 57 millones: el 99,99 %.
+
+04:18.670 --> 04:21.552
+Ahí está el riesgo de sobreajuste.
+
+04:22.853 --> 04:27.573
+Última parte: qué activación, y qué inicialización, en cada capa.
+
+04:28.173 --> 04:31.122
+En las convoluciones y en la densa oculta, ReLU.
+
+04:31.122 --> 04:33.333
+Y con la ReLU, inicialización de He.
+
+04:33.933 --> 04:38.972
+En las agrupaciones, ninguna. No tienen pesos, así que no hay nada que activar ni
+
+04:38.972 --> 04:39.967
+que inicializar.
+
+04:40.567 --> 04:46.000
+Y en la última, sigmoide, porque la pregunta es de sí o no: ballena, o no ballena.
+
+04:46.000 --> 04:48.783
+Con la sigmoide, inicialización de Glorot.
+
+04:49.383 --> 04:52.852
+¿Y si tuviera que distinguir entre cinco especies de ballena?
+
+04:52.852 --> 04:54.444
+Cinco neuronas, con softmax.
+
+04:55.044 --> 05:00.252
+Y el aumento de datos para este caso: desde un satélite no hay arriba ni abajo, así
+
+05:00.252 --> 05:05.272
+que valen todos los giros y volteos. También cambios de brillo, por la luz y las
+
+05:05.272 --> 05:05.648
+nubes.
+
+05:06.953 --> 05:13.164
+En la práctica construís una red para distinguir perros de gatos, o algo parecido,
+
+05:13.164 --> 05:19.147
+con imágenes de 150 por 150 en color. Tres bloques de convolución y agrupación.
+
+05:19.147 --> 05:21.419
+Comprobad que sabéis seguirla.
+
+05:22.019 --> 05:31.256
+Primer bloque: 148 por 148 por 16, con 448 parámetros.
+
+05:31.256 --> 05:33.651
+Agrupamos: 74.
+
+05:34.251 --> 05:43.629
+Segundo: 72 por 72 por 32, con 4.640. Agrupamos: 36.
+
+05:44.229 --> 05:54.672
+Tercero: 34 por 34 por 64, con 18.496. Agrupamos: diecisiete.
+
+05:55.272 --> 06:01.623
+Aplanamos: diecisiete por diecisiete por 64, 18.496.
+
+06:01.623 --> 06:08.340
+Que coincida con el número anterior es pura casualidad.
+
+06:08.340 --> 06:15.546
+La densa, con 512 neuronas: 9.470.464. Y la de salida, 513.
+
+06:16.146 --> 06:20.592
+En total, casi nueve millones y medio. Y otra vez, casi todos en la densa.
+
+06:21.920 --> 06:25.225
+Y así se escribe. Cada línea es una fila de la tabla.
+
+06:25.825 --> 06:31.628
+Una neurona con sigmoide a la salida, y entropía binaria como pérdida: van siempre
+
+06:31.628 --> 06:35.804
+juntas. Si no ponéis padding, Keras usa valid, sin relleno.
+
+06:36.404 --> 06:41.553
+Con modelo punto summary, Keras os imprime la tabla que acabamos de hacer a mano.
+
+06:41.553 --> 06:43.015
+Usadla para corregiros.
+
+06:44.320 --> 06:49.941
+Un poco de historia, que también entra. Desde 2010 se celebró un concurso, ImageNet,
+
+06:49.941 --> 06:55.161
+con más de un millón de fotos de mil clases. La medida era el error top cinco:
+
+06:55.161 --> 06:59.845
+cuántas veces la clase correcta no está entre las cinco más probables.
+
+07:00.445 --> 07:05.833
+Antes de las redes, los mejores métodos fallaban alrededor del 26 %.
+
+07:05.833 --> 07:12.329
+Y en 2012 llegó AlexNet, con un 16. Una red convolucional de ocho capas, con ReLU,
+
+07:12.329 --> 07:16.132
+dropout y aumento de datos. Ese día empezó todo.
+
+07:16.732 --> 07:21.731
+En 2013, ZF Net ajustó sus hiperparámetros, y bajó al 12.
+
+07:22.331 --> 07:28.537
+En 2014, dos. VGG, muy simple: solo filtros de tres por tres, pero dieciséis o
+
+07:28.537 --> 07:32.674
+diecinueve capas, y unos 140 millones de parámetros.
+
+07:32.674 --> 07:38.801
+Y GoogLeNet, con filtros de varios tamaños en paralelo, y solo seis millones.
+
+07:39.401 --> 07:46.695
+Y en 2015, ResNet, con 152 capas. Un 3,6 %. Menos que el error que se le estima a
+
+07:46.695 --> 07:48.676
+una persona, un cinco.
+
+07:49.987 --> 07:55.212
+¿Cómo se entrena una red de 152 capas sin que el gradiente se desvanezca?
+
+07:55.212 --> 08:00.937
+Con un atajo. La entrada de un bloque se salta dos capas, y se suma a la salida.
+
+08:01.537 --> 08:07.616
+Así, la salida es F de x más x. Las capas solo tienen que aprender la diferencia, el
+
+08:07.616 --> 08:10.510
+residuo. De ahí el nombre: red residual.
+
+08:11.110 --> 08:15.900
+Y el gradiente también puede volver por el atajo, sin multiplicarse por nada.
+
+08:15.900 --> 08:17.891
+Llega entero hasta el principio.
+
+08:18.491 --> 08:24.205
+Si una capa no aporta nada, basta con que aprenda a dar cero, y la señal pasa igual.
+
+08:24.205 --> 08:26.586
+Añadir capas deja de ser peligroso.
+
+08:27.887 --> 08:33.175
+Acabamos con algo muy práctico. No vais a tener un millón de fotos, ni semanas de
+
+08:33.175 --> 08:37.484
+tarjetas gráficas. Pero podéis aprovechar una red que ya las tuvo.
+
+08:38.084 --> 08:43.434
+Las primeras capas de una red de imágenes detectan bordes, colores y texturas.
+
+08:43.434 --> 08:47.343
+Eso sirve para perros, para radiografías y para ballenas.
+
+08:47.943 --> 08:52.763
+Así que se quita la última parte, la que clasifica, y se pone una vuestra.
+
+08:52.763 --> 08:57.257
+Se congelan las capas convolucionales, y se entrenan solo las nuevas.
+
+08:57.857 --> 09:03.621
+Si tenéis más datos, después se descongelan las últimas convoluciones, y se afinan
+
+09:03.621 --> 09:06.714
+con una tasa muy pequeña. Es el ajuste fino.
+
+09:07.314 --> 09:11.441
+Con unos cientos de fotos se consiguen resultados excelentes.
+
+09:11.441 --> 09:16.718
+Es la respuesta a la pregunta de examen de si el aprendizaje profundo necesita
+
+09:16.718 --> 09:18.139
+siempre muchos datos.
+
+09:19.453 --> 09:24.845
+Para y piensa. En la red de las ballenas, cambiamos la primera densa de mil neuronas
+
+09:24.845 --> 09:28.953
+por una de cien. ¿Cuántos parámetros nos ahorramos, más o menos?
+
+09:33.553 --> 09:43.554
+Tenía 57.625.000. Ahora, 57.624 más uno, por cien: 5.762.500.
+
+09:43.554 --> 09:48.800
+Y la última pasa de 1.001 a 101.
+
+09:49.400 --> 09:56.131
+Nos ahorramos unos 52 millones: el 90 %. Muchas veces, sin perder calidad.
+
+09:57.453 --> 10:02.602
+Resumen. Una red convolucional extrae características, y luego clasifica.
+
+10:03.202 --> 10:07.529
+Formas: la fórmula del tamaño, y los canales son los filtros.
+
+10:08.129 --> 10:11.388
+Parámetros: casi todos están en la primera densa.
+
+10:11.988 --> 10:14.932
+ResNet suma la entrada para que el gradiente llegue.
+
+10:15.532 --> 10:18.544
+Y con pocos datos, transferencia de aprendizaje.
+
+10:19.144 --> 10:24.339
+En la próxima clase, datos que tienen orden: texto, audio, series temporales.
+
+10:24.339 --> 10:25.823
+Las redes recurrentes.

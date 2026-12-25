@@ -1,0 +1,436 @@
+WEBVTT
+
+00:00.120 --> 00:05.285
+Hola a todos. Última clase del curso. En la clase anterior dejamos a las redes
+
+00:05.285 --> 00:10.582
+recurrentes con mala memoria. Hoy les vamos a dar una de verdad, con puertas que
+
+00:10.582 --> 00:15.880
+deciden qué guardar y qué olvidar. Después veremos cómo se convierte un texto en
+
+00:15.880 --> 00:20.184
+números, y cerraremos con las preguntas de examen de este bloque.
+
+00:21.487 --> 00:26.438
+En una red recurrente básica, la memoria se reescribe entera en cada paso.
+
+00:26.438 --> 00:31.656
+Es como intentar recordar una lista de la compra mientras alguien os habla sin
+
+00:31.656 --> 00:32.058
+parar.
+
+00:32.658 --> 00:38.652
+La solución que propusieron en 1997 Hochreiter y Schmidhuber es muy humana:
+
+00:38.652 --> 00:45.205
+apuntarlo en una libreta. Es una segunda memoria, c, que va pasando de instante en
+
+00:45.205 --> 00:47.282
+instante casi sin tocarse.
+
+00:47.882 --> 00:51.181
+Y en cada paso, tres decisiones. ¿Qué tacho de la libreta?
+
+00:51.181 --> 00:54.708
+¿Qué apunto nuevo? ¿Y qué parte de lo apuntado necesito ahora?
+
+00:55.308 --> 01:01.806
+Cada decisión la toma una puerta. Y una puerta no es más que una capa pequeña con
+
+01:01.806 --> 01:07.341
+sigmoide. Da un número entre cero y uno. Cero, cerrada: no pasa nada.
+
+01:07.341 --> 01:10.791
+Uno, abierta: pasa todo. 0,3, pasa el 30 %.
+
+01:11.391 --> 01:14.290
+Lo bonito es que nadie programa esas decisiones.
+
+01:14.290 --> 01:17.552
+Las puertas tienen pesos, y se aprenden con los datos.
+
+01:18.853 --> 01:23.531
+Vamos con las fórmulas de la LSTM. Primera puerta: la de olvido.
+
+01:23.531 --> 01:29.378
+Mira la palabra actual y el estado anterior, y decide qué parte de la libreta se
+
+01:29.378 --> 01:30.036
+conserva.
+
+01:30.636 --> 01:33.556
+Segunda: la de entrada. Decide cuánto apuntar.
+
+01:33.556 --> 01:38.506
+Y lo que se apunta es un candidato, que se calcula igual que en la red básica.
+
+01:39.106 --> 01:44.041
+Con esas dos se actualiza la libreta: lo que conservo de lo viejo, más lo que apunto
+
+01:44.041 --> 01:44.746
+de lo nuevo.
+
+01:45.346 --> 01:49.745
+Tercera: la de salida. Decide qué parte de la libreta se usa ahora.
+
+01:49.745 --> 01:54.275
+Y con eso se forma el estado oculto, que es la memoria a corto plazo.
+
+01:54.875 --> 01:58.557
+Mirad otra vez la fórmula de la libreta. Es una suma.
+
+01:58.557 --> 02:03.421
+Si la puerta de olvido vale uno, y la de entrada cero, c pasa intacta.
+
+02:03.421 --> 02:07.658
+Y hacia atrás, el gradiente también. Como el atajo de ResNet.
+
+02:07.658 --> 02:09.326
+Por eso no se desvanece.
+
+02:10.653 --> 02:14.960
+Un ejemplo de un solo número. En la libreta hay un dos.
+
+02:14.960 --> 02:21.067
+La puerta de olvido vale 0,5. El candidato es 0,8, y la puerta de entrada está
+
+02:21.067 --> 02:22.790
+abierta del todo: uno.
+
+02:23.390 --> 02:28.092
+De lo viejo conservo la mitad: uno. De lo nuevo, todo: 0,8.
+
+02:28.092 --> 02:30.005
+En la libreta queda 1,8.
+
+02:30.605 --> 02:37.125
+Ahora la salida. La tangente hiperbólica de 1,8 es 0,947.
+
+02:37.125 --> 02:42.158
+Y con la puerta de salida a la mitad, 0,473.
+
+02:42.758 --> 02:48.037
+¿Y si la puerta de olvido hubiera sido cero? Borrón y cuenta nueva: la libreta
+
+02:48.037 --> 02:51.691
+tendría solo el 0,8. ¿Y si olvido uno, y entrada cero?
+
+02:51.691 --> 02:53.654
+Seguiría el dos, sin cambios.
+
+02:54.987 --> 02:58.689
+En 2014 apareció una versión más sencilla: la GRU.
+
+02:58.689 --> 03:03.427
+Junta las dos memorias en una. Y usa dos puertas en vez de tres.
+
+03:04.027 --> 03:08.770
+La idea: si apunto algo nuevo, tacho lo viejo en la misma proporción.
+
+03:08.770 --> 03:13.375
+Con una sola puerta, la de actualización, se deciden las dos cosas.
+
+03:13.975 --> 03:19.219
+Con la puerta en cero, todo se conserva. Con la puerta en uno, todo se sustituye.
+
+03:19.219 --> 03:24.529
+Y la segunda puerta, la de reinicio, decide cuánto del pasado se usa para calcular
+
+03:24.529 --> 03:25.370
+el candidato.
+
+03:25.970 --> 03:31.330
+Volvamos a la frase del perro. Una casilla de la memoria puede guardar si el sujeto
+
+03:31.330 --> 03:35.720
+es singular. Al leer «perro», la puerta se abre, y se apunta un uno.
+
+03:36.320 --> 03:41.421
+Durante toda la frase intermedia, la puerta sigue cerrada, y el uno viaja sin
+
+03:41.421 --> 03:45.264
+cambiar. Al llegar al verbo, sigue ahí: «es», en singular.
+
+03:45.864 --> 03:51.718
+¿Cuál es mejor? No hay una respuesta única. La GRU tiene menos parámetros y entrena
+
+03:51.718 --> 03:56.162
+más rápido. La LSTM, algo más de capacidad. Se prueban las dos.
+
+03:57.487 --> 04:03.551
+Los parámetros son fáciles si recordáis los de la red básica: h, por h más e más
+
+04:03.551 --> 04:07.493
+uno. Con dieciséis unidades y entradas de ocho, 400.
+
+04:08.093 --> 04:13.114
+La LSTM tiene cuatro bloques así: tres puertas y el candidato.
+
+04:13.114 --> 04:14.572
+Por cuatro: 1.600.
+
+04:15.172 --> 04:19.181
+La GRU, tres: dos puertas y el candidato. 1.200.
+
+04:19.781 --> 04:24.201
+Un aviso: si lo hacéis en Keras, os saldrá 1.248.
+
+04:24.201 --> 04:28.711
+Es porque su versión usa dos sesgos en vez de uno.
+
+04:28.711 --> 04:30.064
+No os asustéis.
+
+04:30.664 --> 04:35.284
+Y la pregunta de examen: ¿por qué se usan? Porque la unidad básica sufre el
+
+04:35.284 --> 04:38.672
+desvanecimiento del gradiente, y no recuerda lo lejano.
+
+04:38.672 --> 04:40.274
+Las puertas lo solucionan.
+
+04:41.587 --> 04:45.055
+Cambiamos de asunto. Las redes solo entienden números.
+
+04:45.055 --> 04:47.624
+¿Cómo le damos una frase? En tres pasos.
+
+04:48.224 --> 04:51.552
+Primero, partirla en trozos, normalmente palabras.
+
+04:51.552 --> 04:52.816
+Se llama tokenizar.
+
+04:53.416 --> 04:59.018
+Segundo, el diccionario. Con los textos de entrenamiento se hace una lista de las
+
+04:59.018 --> 05:04.274
+palabras más frecuentes, diez o veinte mil, y a cada una se le da un número.
+
+05:04.274 --> 05:07.662
+Y cada palabra de la frase se cambia por el suyo.
+
+05:08.262 --> 05:13.334
+¿Y si llega una palabra que no está? Se usa un número especial, el de palabra
+
+05:13.334 --> 05:18.011
+desconocida. Por eso el diccionario se construye solo con los textos de
+
+05:18.011 --> 05:20.448
+entrenamiento, nunca con los de test.
+
+05:21.048 --> 05:26.468
+Tercero, igualar longitudes. Los lotes son matrices, y todas las filas deben medir
+
+05:26.468 --> 05:31.359
+lo mismo. Las frases cortas se rellenan con ceros, y las largas se cortan.
+
+05:31.359 --> 05:32.615
+En inglés, padding.
+
+05:33.215 --> 05:38.731
+Entonces, ¿para qué sirve el diccionario? Es la pregunta de examen: para traducir
+
+05:38.731 --> 05:42.884
+cada palabra a un número, y fijar qué palabras conoce la red.
+
+05:44.187 --> 05:50.331
+Pero esos números son arbitrarios. Que gato sea el 500, y coche el 501, no significa
+
+05:50.331 --> 05:52.818
+que se parezcan. La red se liaría.
+
+05:53.418 --> 05:57.894
+Una opción es el one hot: un vector con miles de ceros, y un solo uno.
+
+05:57.894 --> 06:02.307
+Pero es gigantesco, y todas las palabras quedan a la misma distancia.
+
+06:02.307 --> 06:05.057
+Gato está tan lejos de perro como de coche.
+
+06:05.657 --> 06:11.096
+La solución es la capa de embedding. A cada palabra le asigna un vector corto, de
+
+06:11.096 --> 06:14.587
+ocho, o de cien números, y esos números se aprenden.
+
+06:14.587 --> 06:19.825
+Con el entrenamiento, las palabras que se usan de forma parecida acaban cerca.
+
+06:20.425 --> 06:25.820
+No los colocamos nosotros. Lo descubre la red, porque le viene bien para acertar.
+
+06:26.420 --> 06:31.903
+¿Cuántos parámetros tiene? Palabras del diccionario por tamaño del vector.
+
+06:31.903 --> 06:36.051
+Diez mil palabras, más la desconocida, por ocho: 80.008.
+
+06:36.651 --> 06:42.137
+¿Es obligatoria? No. Se puede usar one hot, o cargar embeddings ya entrenados con
+
+06:42.137 --> 06:45.456
+millones de textos, como los de Word2Vec o GloVe.
+
+06:45.456 --> 06:50.671
+Y si la secuencia ya es numérica, como la temperatura, no hace falta ninguno.
+
+06:51.987 --> 06:57.449
+Leed el principio de esta frase: «el banco». ¿Es una entidad con dinero, un asiento,
+
+06:57.449 --> 07:01.415
+o un grupo de peces? No lo sabéis. Falta lo que viene detrás.
+
+07:02.015 --> 07:04.973
+Una red recurrente normal solo conoce el pasado.
+
+07:04.973 --> 07:08.485
+Cuando está en la segunda palabra, no ha visto la cuarta.
+
+07:09.085 --> 07:14.493
+La solución: poner dos. Una lee de izquierda a derecha, y otra, de derecha a
+
+07:14.493 --> 07:15.205
+izquierda.
+
+07:15.805 --> 07:21.053
+Y en cada posición se juntan los dos estados. Así, al decidir sobre «banco», la red
+
+07:21.053 --> 07:23.139
+ya sabe que después venían peces.
+
+07:23.739 --> 07:28.673
+Tiene un precio: el doble de parámetros, y hay que tener la frase completa.
+
+07:28.673 --> 07:34.134
+Sirve para traducir un documento. No sirve para predecir la bolsa, porque el futuro
+
+07:34.134 --> 07:34.989
+no se conoce.
+
+07:36.320 --> 07:41.698
+Las capas recurrentes también se apilan: la salida de una es la entrada de la
+
+07:41.698 --> 07:46.378
+siguiente. Pero pocas: dos o tres. Más, cuesta mucho y aporta poco.
+
+07:46.978 --> 07:51.636
+Veamos el modelo de la práctica: decidir si un texto es positivo o negativo.
+
+07:52.236 --> 07:55.561
+Embedding: cada palabra pasa a ser un vector de ocho.
+
+07:55.561 --> 08:00.267
+Después, una GRU bidireccional. Luego otra GRU, y una neurona con sigmoide.
+
+08:00.867 --> 08:05.921
+El detalle importante es return sequences. Si la siguiente capa también es
+
+08:05.921 --> 08:11.043
+recurrente, necesita recibir una salida por cada palabra: hay que ponerlo a
+
+08:11.043 --> 08:15.072
+verdadero. En la última, no: solo queremos el estado final.
+
+08:16.387 --> 08:21.694
+Repasemos el ejercicio tres del examen de 2024, en dos frases por pregunta.
+
+08:21.694 --> 08:27.356
+¿Qué papel tienen los diccionarios? Asignan un número a cada palabra, y fijan el
+
+08:27.356 --> 08:29.479
+vocabulario que conoce la red.
+
+08:30.079 --> 08:35.437
+¿Qué es una capa de embedding? ¿Va siempre? Convierte cada número en un vector denso
+
+08:35.437 --> 08:38.881
+que se aprende, donde palabras parecidas quedan cerca.
+
+08:38.881 --> 08:40.029
+No es obligatoria.
+
+08:40.629 --> 08:45.724
+¿Por qué LSTM y GRU? Porque la básica sufre desvanecimiento del gradiente, y no
+
+08:45.724 --> 08:50.819
+capta dependencias largas. Las puertas controlan qué se guarda y qué se olvida.
+
+08:51.419 --> 08:56.586
+¿Qué aportan las bidireccionales? Contexto del pasado y del futuro en cada posición.
+
+08:56.586 --> 08:58.677
+Eso sí, con la secuencia completa.
+
+08:59.987 --> 09:03.930
+¿Y los modelos de hoy, los que escriben textos enteros?
+
+09:03.930 --> 09:07.372
+Usan otra arquitectura, el transformer, de 2017.
+
+09:07.372 --> 09:12.964
+En vez de leer palabra a palabra, mira toda la frase a la vez, y aprende a qué
+
+09:12.964 --> 09:14.828
+palabras prestar atención.
+
+09:15.428 --> 09:20.703
+Pero por dentro reconoceréis todo lo de este curso: embeddings, capas densas,
+
+09:20.703 --> 09:26.321
+softmax, atajos como los de ResNet, entropía cruzada, y descenso por el gradiente.
+
+09:26.921 --> 09:31.345
+Mirad qué camino hemos hecho. Empezamos creando un array de NumPy.
+
+09:31.345 --> 09:36.575
+Aprendimos a trazar una recta, a clasificar, a evaluar sin hacernos trampas, a
+
+09:36.575 --> 09:40.865
+decidir con recompensas, y a construir redes que ven y que leen.
+
+09:41.465 --> 09:46.785
+Y casi siempre con la misma receta: un modelo, una pérdida, y un gradiente que nos
+
+09:46.785 --> 09:47.953
+dice por dónde ir.
+
+09:49.253 --> 09:54.614
+Última pregunta del curso. En una LSTM, la puerta de olvido vale uno y la de
+
+09:54.614 --> 09:59.270
+entrada, cero, durante cincuenta pasos. ¿Qué le pasa a la memoria?
+
+10:03.870 --> 10:07.320
+Nada. C es igual a uno por la c anterior, más cero.
+
+10:07.320 --> 10:10.094
+Llega intacta después de cincuenta pasos.
+
+10:10.694 --> 10:16.451
+En una red básica se habría multiplicado cincuenta veces por un peso, y no quedaría
+
+10:16.451 --> 10:17.145
+ni rastro.
+
+10:18.453 --> 10:22.758
+Resumen. La LSTM tiene una memoria larga, y tres puertas.
+
+10:23.358 --> 10:25.664
+La GRU, una sola memoria y dos puertas.
+
+10:26.264 --> 10:31.476
+El diccionario convierte palabras en números, y el embedding, números en vectores.
+
+10:32.076 --> 10:34.670
+Y las bidireccionales leen en los dos sentidos.
+
+10:35.270 --> 10:40.677
+Y hasta aquí la asignatura. Repasad los ejercicios a mano, que es como de verdad se
+
+10:40.677 --> 10:42.956
+aprende. Mucha suerte en el examen.
