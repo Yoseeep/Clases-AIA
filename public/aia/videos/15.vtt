@@ -1,0 +1,469 @@
+WEBVTT
+
+00:00.120 --> 00:05.901
+Hola a todos. Empezamos el tema tres. Hasta ahora hemos estudiado algoritmos, y los
+
+00:05.901 --> 00:09.871
+datos nos llegaban ya limpios. En la vida real no es así.
+
+00:09.871 --> 00:15.444
+Se suele decir que preparar los datos es el ochenta por ciento del trabajo de un
+
+00:15.444 --> 00:21.085
+proyecto. Hoy veremos los cuatro problemas más habituales, uno por uno, y con los
+
+00:21.085 --> 00:22.687
+ejercicios del boletín.
+
+00:24.020 --> 00:27.140
+Un proyecto de ciencia de datos tiene varias fases.
+
+00:27.140 --> 00:29.831
+Primero, comprender el objetivo y los datos.
+
+00:30.431 --> 00:34.016
+Después, prepararlos: limpiar, transformar y reducir.
+
+00:34.016 --> 00:38.684
+Después, el modelado, que es donde están los algoritmos del tema dos.
+
+00:39.284 --> 00:43.610
+Luego se evalúa el modelo, se pone en marcha, y se vigila y se mantiene.
+
+00:44.210 --> 00:49.551
+En este tema nos ocupamos de lo que nos faltaba: la fase dos, que veremos hoy y en
+
+00:49.551 --> 00:53.329
+la próxima clase, y la fase cuatro, en las dos siguientes.
+
+00:53.329 --> 00:58.279
+Son menos vistosas que los algoritmos, pero deciden si el proyecto funciona.
+
+00:59.587 --> 01:02.098
+Mirad esta tabla, y buscad los problemas.
+
+01:04.498 --> 01:08.114
+Falta una edad. Hay una edad imposible, 230 años.
+
+01:08.114 --> 01:14.238
+Sevilla está escrita de dos formas. Y hay unos ingresos muy alejados del resto, que
+
+01:14.238 --> 01:15.566
+quizá sean verdad.
+
+01:16.166 --> 01:21.379
+Además, las escalas son muy distintas, y una columna ni siquiera es numérica.
+
+01:21.379 --> 01:24.155
+Vamos a resolver cada problema por orden.
+
+01:25.487 --> 01:30.034
+Con los valores ausentes hay tres opciones. Borrar la fila, si son pocas.
+
+01:30.034 --> 01:34.518
+Borrar la columna, si está casi vacía. O rellenar, que se llama imputar.
+
+01:35.118 --> 01:39.882
+¿Con qué rellenamos? Con la media, si la variable es numérica y más o menos
+
+01:39.882 --> 01:43.121
+simétrica. Con la mediana, si hay valores extremos.
+
+01:43.121 --> 01:45.026
+Con la moda, si es categórica.
+
+01:45.626 --> 01:51.640
+¿Por qué la mediana? Mirad estos ingresos en miles: dieciocho, veinte, veintidós,
+
+01:51.640 --> 01:56.615
+veinticuatro y dos mil. La media es 416, que no representa a nadie.
+
+01:56.615 --> 01:58.397
+La mediana es veintidós.
+
+01:59.720 --> 02:04.258
+Vamos con el primer ejercicio del boletín. Seis clientes de un banco.
+
+02:04.258 --> 02:07.743
+A dos les falta la edad, y a otros dos, los ingresos.
+
+02:07.743 --> 02:12.412
+Nos piden rellenar la edad con la media, y los ingresos con la mediana.
+
+02:13.012 --> 02:18.940
+La media de la edad se calcula solo con los valores conocidos.
+
+02:18.940 --> 02:24.582
+Son cuatro: 25, 40, 35 y 50. Suman 150. Entre cuatro, 37,5.
+
+02:24.582 --> 02:30.415
+Dividimos entre cuatro, no entre seis: los huecos no cuentan.
+
+02:31.015 --> 02:35.359
+Así que a los clientes tres y seis les ponemos 37,5.
+
+02:35.959 --> 02:41.072
+Ahora los ingresos, con la mediana. Ordenamos los conocidos de menor a mayor:
+
+02:41.072 --> 02:45.189
+treinta, cuarenta y cinco, cincuenta, y cincuenta y cinco mil.
+
+02:45.189 --> 02:50.236
+Como son cuatro, un número par, la mediana es la media de los dos centrales.
+
+02:50.836 --> 02:54.819
+Cuarenta y cinco más cincuenta, entre dos: 47.500.
+
+02:54.819 --> 02:57.766
+Y rellenamos los clientes dos y seis.
+
+02:58.366 --> 03:03.690
+¿Cuándo media y cuándo mediana? La media usa todos los valores, y va bien si están
+
+03:03.690 --> 03:08.170
+repartidos de forma simétrica. Pero un solo valor enorme la arrastra.
+
+03:08.170 --> 03:13.169
+La mediana solo mira quién está en el centro, y por eso aguanta los extremos.
+
+03:13.169 --> 03:15.312
+Con dinero, casi siempre mediana.
+
+03:16.620 --> 03:19.921
+El ejercicio también pregunta por otras estrategias.
+
+03:19.921 --> 03:24.490
+Antes, entendamos qué riesgo tiene rellenar siempre con el mismo número.
+
+03:24.490 --> 03:27.664
+Aquí hay veinte edades conocidas, bien repartidas.
+
+03:28.264 --> 03:33.740
+Si faltan otras diez, y las rellenamos todas con la media, aparece una torre en el
+
+03:33.740 --> 03:34.208
+centro.
+
+03:34.808 --> 03:38.671
+Los datos parecen ahora mucho menos variados de lo que son.
+
+03:38.671 --> 03:43.714
+Hemos inventado diez personas idénticas. Si faltan pocos valores, no importa.
+
+03:43.714 --> 03:47.774
+Si falta un tercio de la columna, estamos engañando al modelo.
+
+03:48.374 --> 03:53.426
+Una alternativa más fina es predecir el valor que falta a partir de las demás
+
+03:53.426 --> 03:58.675
+columnas, con un modelo. Por ejemplo, buscar los cinco clientes más parecidos, y
+
+03:58.675 --> 04:00.512
+usar la media de sus edades.
+
+04:01.112 --> 04:05.770
+Y otra idea muy útil: añadir una columna que diga si el dato faltaba.
+
+04:05.770 --> 04:11.306
+A veces la ausencia ya es información. Que alguien no quiera declarar sus ingresos
+
+04:11.306 --> 04:12.927
+puede decirnos bastante.
+
+04:14.253 --> 04:19.859
+Para detectar atípicos, la regla más usada es la del rango intercuartílico, la de
+
+04:19.859 --> 04:21.382
+los diagramas de caja.
+
+04:21.982 --> 04:27.433
+Primero necesitamos los cuartiles. Con los datos ordenados, la mediana los parte en
+
+04:27.433 --> 04:32.884
+dos mitades. El primer cuartil es la mediana de la mitad de abajo, y el tercero, la
+
+04:32.884 --> 04:38.269
+mediana de la mitad de arriba. Aquí tenemos doce valores, así que cada mitad tiene
+
+04:38.269 --> 04:38.597
+seis.
+
+04:39.197 --> 04:45.872
+Los centrales de la primera mitad son quince y dieciséis: el primer cuartil es 15,5.
+
+04:45.872 --> 04:49.606
+Los de la segunda, veintiuno y veintidós: 21,5.
+
+04:50.206 --> 04:55.625
+La caja va del primer cuartil al tercero, y contiene la mitad central de los datos.
+
+04:55.625 --> 04:58.172
+Su anchura es el rango intercuartílico.
+
+04:58.772 --> 05:04.712
+Todo lo que se aleje más de una vez y media ese rango por fuera de la caja se
+
+05:04.712 --> 05:09.880
+considera atípico. Aquí el límite superior es 21,5 más nueve, 30,5.
+
+05:09.880 --> 05:12.580
+El cuarenta y cinco se queda fuera.
+
+05:13.180 --> 05:17.701
+Detectarlo no significa borrarlo. Si es un error, se corrige o se quita.
+
+05:17.701 --> 05:21.093
+Si es real, puede ser lo más interesante de los datos.
+
+05:22.420 --> 05:28.052
+El tercer problema son las escalas. Como vimos con kNN, la variable con números más
+
+05:28.052 --> 05:31.174
+grandes manda sin merecerlo. Hay dos remedios.
+
+05:31.774 --> 05:35.484
+Uno, min-max: llevar todo al intervalo entre cero y uno.
+
+05:35.484 --> 05:38.532
+Restamos el mínimo y dividimos entre el rango.
+
+05:39.132 --> 05:45.168
+El mínimo es 150 y el máximo 180, así que el rango es treinta.
+
+05:45.168 --> 05:52.956
+Para 160, diez entre treinta, 0,333. El más bajo da siempre cero, y el más alto,
+
+05:52.956 --> 05:53.346
+uno.
+
+05:53.946 --> 05:59.031
+Dos, estandarizar: restar la media y dividir entre la desviación típica.
+
+05:59.031 --> 06:02.350
+El resultado tiene media cero y desviación uno.
+
+06:02.950 --> 06:11.636
+La media es 167 y la desviación, 10,77. Para 160, menos siete entre 10,77, menos
+
+06:11.636 --> 06:19.454
+0,65. Es decir, está a dos tercios de desviación por debajo de la media.
+
+06:20.054 --> 06:25.794
+¿Cuál elegir? Min-max es muy sensible a los extremos: un solo valor enorme aplasta a
+
+06:25.794 --> 06:31.466
+todos los demás contra el cero. Estandarizar aguanta algo mejor, y es la opción por
+
+06:31.466 --> 06:32.013
+defecto.
+
+06:32.613 --> 06:37.622
+Los árboles y los bosques no necesitan escalar, porque solo preguntan si algo es
+
+06:37.622 --> 06:38.874
+mayor que un umbral.
+
+06:40.187 --> 06:45.433
+El ejercicio dos del boletín pide lo mismo con dos variables: altura y peso.
+
+06:45.433 --> 06:50.817
+La altura acabamos de hacerla. Vamos con el peso, despacio, porque calcular la
+
+06:50.817 --> 06:54.061
+desviación típica a mano es donde más se falla.
+
+06:54.661 --> 07:01.027
+Primero, min-max. El mínimo es 50 y el máximo 90, así que el rango es 40.
+
+07:01.027 --> 07:05.125
+A 70 le corresponde veinte entre cuarenta, 0,5.
+
+07:05.725 --> 07:15.088
+Ahora la estandarización. Paso uno, la media. Setenta, más 65, más 90, más 50, más
+
+07:15.088 --> 07:18.627
+80, suman 355. Entre cinco, 71.
+
+07:19.227 --> 07:24.640
+Paso dos: a cada valor le restamos la media. Menos uno, menos seis, diecinueve,
+
+07:24.640 --> 07:30.121
+menos veintiuno, y nueve. Una comprobación: esta columna siempre tiene que sumar
+
+07:30.121 --> 07:30.464
+cero.
+
+07:31.064 --> 07:40.148
+Paso tres: las elevamos al cuadrado. 1, 36, 361, 441 y 81.
+
+07:40.148 --> 07:41.715
+Suman 920.
+
+07:42.315 --> 07:50.301
+Dividimos entre cinco: 184. Es la varianza. Y su raíz cuadrada, 13,56, es la
+
+07:50.301 --> 07:52.192
+desviación típica.
+
+07:52.792 --> 07:58.298
+Paso cuatro: cada diferencia, entre la desviación.
+
+07:58.298 --> 08:05.344
+Menos uno entre 13,56, menos 0,07. Diecinueve entre 13,56, 1,40.
+
+08:05.344 --> 08:07.106
+Y así con todas.
+
+08:07.706 --> 08:13.342
+Ojo con un detalle. Algunos libros dividen entre cinco, y otros entre cuatro, uno
+
+08:13.342 --> 08:17.656
+menos que el número de datos. Scikit-learn divide entre cinco.
+
+08:17.656 --> 08:22.457
+Pandas, entre cuatro. Las dos cosas son válidas, si decís cuál usáis.
+
+08:23.787 --> 08:27.474
+Hay un error muy común al escalar, y cae en los exámenes.
+
+08:27.474 --> 08:32.196
+¿Con qué datos calculamos el mínimo, el máximo, la media y la desviación?
+
+08:34.796 --> 08:39.946
+Solo con los de entrenamiento. Los datos de prueba hacen el papel del futuro: gente
+
+08:39.946 --> 08:45.034
+que todavía no ha llegado. No podemos usarlos para nada, ni siquiera para calcular
+
+08:45.034 --> 08:45.655
+una media.
+
+08:46.255 --> 08:51.785
+Después, a los de prueba les aplicamos esa misma transformación, con el mínimo y el
+
+08:51.785 --> 08:53.384
+máximo de entrenamiento.
+
+08:53.984 --> 09:00.433
+¿Sale 1,33, mayor que uno? No pasa nada. Es correcto: esa persona es más alta que
+
+09:00.433 --> 09:02.981
+todas las que vimos al entrenar.
+
+09:03.581 --> 09:08.593
+En código: fit transform con entrenamiento, y solo transform con prueba.
+
+09:08.593 --> 09:12.977
+Fit es aprender la media y la desviación. Transform es usarlas.
+
+09:13.577 --> 09:19.175
+Si calculáis la media con todos los datos juntos, ha habido una fuga de información:
+
+09:19.175 --> 09:22.574
+el modelo ya sabe algo del examen antes de hacerlo.
+
+09:23.887 --> 09:28.208
+Cuarto problema: los modelos quieren números, y tenemos ciudades.
+
+09:28.208 --> 09:33.461
+Lo primero que se le ocurre a uno es numerarlas: Sevilla uno, Cádiz dos, Huelva
+
+09:33.461 --> 09:33.793
+tres.
+
+09:34.393 --> 09:39.509
+Es un error. Le estamos diciendo al modelo que Huelva es el triple que Sevilla, y
+
+09:39.509 --> 09:43.868
+que Cádiz está justo en medio. Nos inventamos un orden que no existe.
+
+09:44.468 --> 09:49.908
+Lo correcto es la codificación one-hot: una columna por categoría, con un uno donde
+
+09:49.908 --> 09:54.037
+toca y ceros en el resto. Así todas están a la misma distancia.
+
+09:54.637 --> 09:59.675
+Numerar sí es correcto cuando hay un orden de verdad: bajo, medio, alto.
+
+09:59.675 --> 10:01.775
+O suspenso, aprobado, notable.
+
+10:02.375 --> 10:08.112
+¿Y cuántas columnas salen? Tres numéricas más una ciudad con tres valores: seis.
+
+10:08.112 --> 10:13.563
+Con un código postal saldrían miles, y ahí empieza otro problema: demasiadas
+
+10:13.563 --> 10:14.280
+variables.
+
+10:15.587 --> 10:20.940
+En la práctica, cada tipo de columna necesita su propio tratamiento, y todo debe
+
+10:20.940 --> 10:24.220
+repetirse exactamente igual con los datos nuevos.
+
+10:24.220 --> 10:27.097
+Para eso están las tuberías, las pipelines.
+
+10:27.697 --> 10:32.982
+A las numéricas: primero imputar con la mediana, y después estandarizar.
+
+10:33.582 --> 10:37.867
+A las categóricas: imputar con la moda, y después one-hot.
+
+10:38.467 --> 10:41.941
+Las columnas resultantes se juntan, y entran en el modelo.
+
+10:42.541 --> 10:47.722
+En scikit-learn se escribe así. Column transformer reparte las columnas, y el
+
+10:47.722 --> 10:52.633
+pipeline encadena los pasos. Al llamar a fit, todo se aprende solo con el
+
+10:52.633 --> 10:57.342
+entrenamiento, y al llamar a predict, se aplica sin volver a aprender.
+
+10:57.342 --> 10:59.024
+Es imposible equivocarse.
+
+11:00.353 --> 11:05.201
+Comprobemos si se ha entendido. Tenéis la variable nivel de estudios: primaria,
+
+11:05.201 --> 11:08.453
+secundaria, universidad. Y la variable color de ojos.
+
+11:08.453 --> 11:10.232
+¿Cómo codificaríais cada una?
+
+11:14.832 --> 11:20.332
+El nivel de estudios tiene un orden natural, así que se puede numerar: uno, dos y
+
+11:20.332 --> 11:20.672
+tres.
+
+11:21.272 --> 11:26.086
+El color de ojos no tiene ningún orden. One-hot, con una columna para cada color.
+
+11:27.387 --> 11:32.380
+Resumen. Los ausentes se borran o se imputan. Con extremos, mejor la mediana.
+
+11:32.980 --> 11:38.199
+Los atípicos se detectan con el rango intercuartílico, y se decide caso por caso.
+
+11:38.799 --> 11:41.144
+Escalamos con min-max, o estandarizando.
+
+11:41.744 --> 11:45.107
+Las categorías, con one-hot, salvo que haya un orden.
+
+11:45.707 --> 11:47.983
+Y todo se aprende solo con el entrenamiento.
+
+11:48.583 --> 11:53.861
+En la próxima clase veremos qué hacer cuando hay demasiadas variables: el análisis
+
+11:53.861 --> 11:55.598
+de componentes principales.

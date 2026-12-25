@@ -1,0 +1,499 @@
+WEBVTT
+
+00:00.120 --> 00:05.455
+Hola a todos. Hoy toca una de las clases más importantes del curso, aunque no
+
+00:05.455 --> 00:11.067
+aparezca ningún algoritmo nuevo. La pregunta es: ¿cómo sé si mi modelo funcionará
+
+00:11.067 --> 00:16.541
+con datos que todavía no ha visto? Si esto se hace mal, todo lo demás da igual.
+
+00:16.541 --> 00:21.875
+Vamos a ir despacio, porque los errores aquí son muy fáciles de cometer y muy
+
+00:21.875 --> 00:23.400
+difíciles de detectar.
+
+00:24.720 --> 00:29.838
+Imaginad un profesor que, el día antes del examen, reparte las preguntas con las
+
+00:29.838 --> 00:32.973
+respuestas. Al día siguiente todos sacan un diez.
+
+00:32.973 --> 00:36.045
+¿Qué ha aprendido el profesor sobre sus alumnos?
+
+00:38.645 --> 00:41.741
+Nada. No sabe quién entiende y quién ha memorizado.
+
+00:41.741 --> 00:44.291
+Con los modelos pasa exactamente lo mismo.
+
+00:44.891 --> 00:48.198
+Pensad en el vecino más cercano, con k igual a uno.
+
+00:48.198 --> 00:53.127
+Si le preguntamos por los mismos datos con los que se entrenó, cada punto se
+
+00:53.127 --> 00:57.926
+encuentra a sí mismo, a distancia cero. Acierta el cien por cien, siempre.
+
+00:57.926 --> 01:01.298
+Y eso no dice nada de lo que hará con un dato nuevo.
+
+01:01.898 --> 01:04.815
+De ahí sale la regla de oro de todo este tema.
+
+01:04.815 --> 01:09.760
+La evaluación final nunca se hace con datos que hayan servido para aprender el
+
+01:09.760 --> 01:13.691
+modelo. Ni tampoco con datos que hayan servido para ajustarlo.
+
+01:13.691 --> 01:17.749
+Esta segunda parte es la que se olvida, y volveremos sobre ella.
+
+01:19.053 --> 01:23.508
+La solución más sencilla se llama holdout, que significa reservar.
+
+01:23.508 --> 01:27.558
+Aquí tenemos cien datos: sesenta azules y cuarenta naranjas.
+
+01:28.158 --> 01:32.612
+Los separamos al azar en dos montones. Con el 70 % entrenamos.
+
+01:32.612 --> 01:36.707
+El 30 restante lo guardamos en un cajón, y no lo tocamos.
+
+01:37.307 --> 01:42.459
+Entrenamos con los de la izquierda. Y al final, una sola vez, abrimos el cajón y
+
+01:42.459 --> 01:47.482
+medimos. Como el modelo nunca ha visto esos treinta datos, el resultado es una
+
+01:47.482 --> 01:50.509
+estimación honrada de lo que hará en el futuro.
+
+01:51.109 --> 01:56.753
+Fijaos en que en los dos montones hay la misma proporción de colores: seis azules
+
+01:56.753 --> 02:02.049
+por cada cuatro naranjas. No es casualidad. Se llama división estratificada.
+
+02:02.649 --> 02:08.242
+Con clases desequilibradas es imprescindible. Si solo hay diez enfermos entre mil, y
+
+02:08.242 --> 02:12.038
+dividimos sin mirar, podría no caer ninguno en la prueba.
+
+02:12.038 --> 02:15.634
+En scikit-learn se consigue con el argumento stratify.
+
+02:16.953 --> 02:22.626
+Ahora, la parte sutil. Casi todos los modelos tienen hiperparámetros: la k de los
+
+02:22.626 --> 02:28.019
+vecinos, la profundidad de un árbol, la C de una máquina de vectores soporte.
+
+02:28.019 --> 02:31.801
+No se aprenden solos. Los elegimos nosotros, probando.
+
+02:32.401 --> 02:37.876
+Lo que hace casi todo el mundo la primera vez es probar varios valores, medir cada
+
+02:37.876 --> 02:41.548
+uno con el conjunto de prueba, y quedarse con el mejor.
+
+02:41.548 --> 02:44.152
+Parece razonable. ¿Dónde está el fallo?
+
+02:47.252 --> 02:52.656
+Os lo cuento con monedas. Un examen de diez preguntas de verdadero o falso.
+
+02:52.656 --> 02:58.637
+Un alumno que contesta a cara o cruz tiene solo un 5 % de probabilidades de acertar
+
+02:58.637 --> 02:59.429
+ocho o más.
+
+03:00.029 --> 03:05.834
+Pero si se presentan veinte alumnos, todos tirando una moneda, la probabilidad de
+
+03:05.834 --> 03:10.636
+que al menos uno saque un ocho sube al 67 %. ¿Sabe algo ese alumno?
+
+03:10.636 --> 03:14.720
+Nada. Simplemente, hemos elegido al que ha tenido suerte.
+
+03:15.320 --> 03:20.438
+Eso mismo ocurre al elegir el mejor de veinte modelos con el conjunto de prueba.
+
+03:20.438 --> 03:25.491
+Su nota está inflada por la suerte. Los datos de prueba ya no son vírgenes: los
+
+03:25.491 --> 03:27.090
+hemos usado para decidir.
+
+03:27.690 --> 03:29.433
+La solución es partir en tres.
+
+03:30.753 --> 03:34.309
+Entrenamiento, para aprender. Validación, para elegir.
+
+03:34.309 --> 03:36.812
+Y prueba, solo para dar la nota final.
+
+03:37.412 --> 03:42.458
+El procedimiento completo es este. Uno: para cada valor del hiperparámetro,
+
+03:42.458 --> 03:47.572
+entrenamos con el conjunto de entrenamiento, y medimos con el de validación.
+
+03:48.172 --> 03:52.271
+Dos: nos quedamos con el valor que mejor nota saque en validación.
+
+03:52.871 --> 03:58.544
+Tres: volvemos a entrenar un modelo con ese valor, usando juntos entrenamiento y
+
+03:58.544 --> 04:03.792
+validación. Más datos nunca vienen mal, y ya no necesitamos la validación.
+
+04:04.392 --> 04:07.403
+Y cuatro: medimos una única vez con la prueba.
+
+04:07.403 --> 04:12.704
+Ese es el número que damos al cliente. Si no nos gusta, no se vale volver atrás y
+
+04:12.704 --> 04:13.751
+seguir probando.
+
+04:14.351 --> 04:20.954
+Los porcentajes no son sagrados. En las diapositivas aparecen 50, 20 y 30, o 40, 20
+
+04:20.954 --> 04:27.000
+y 40. Con millones de datos, la prueba puede ser un uno por ciento, y sobra.
+
+04:28.320 --> 04:32.138
+La validación sirve también para detectar el sobreajuste.
+
+04:32.138 --> 04:37.764
+Aquí, en horizontal, las iteraciones del entrenamiento, o la complejidad del modelo.
+
+04:37.764 --> 04:39.238
+En vertical, el error.
+
+04:39.838 --> 04:45.163
+El error de entrenamiento baja siempre. Cuanto más entrenamos, mejor se ajusta a sus
+
+04:45.163 --> 04:46.051
+propios datos.
+
+04:46.651 --> 04:51.564
+El de validación también baja al principio. Pero llega un punto en que deja de
+
+04:51.564 --> 04:53.138
+bajar, y empieza a subir.
+
+04:53.738 --> 04:59.296
+A partir de ahí, el modelo ya no aprende el patrón: memoriza el ruido de sus datos.
+
+04:59.296 --> 05:04.854
+Es el sobreajuste. Y ese punto, el mínimo de la curva roja, es donde hay que parar.
+
+05:05.454 --> 05:10.695
+Las dos curvas juntas dan el diagnóstico. A la izquierda, las dos altas: el modelo
+
+05:10.695 --> 05:16.001
+es demasiado simple, le falta aprender. A la derecha, una baja y otra alta: se está
+
+05:16.001 --> 05:16.960
+sobreajustando.
+
+05:18.287 --> 05:23.387
+El holdout tiene dos problemas. Si tenemos pocos datos, reservar la mitad duele.
+
+05:23.387 --> 05:28.615
+Y el resultado depende de la suerte del reparto: quizá los casos fáciles han caído
+
+05:28.615 --> 05:29.826
+todos en la prueba.
+
+05:30.426 --> 05:35.735
+La validación cruzada los resuelve con una idea muy bonita: que todos los datos
+
+05:35.735 --> 05:41.179
+hagan de todo, por turnos. Dividimos el conjunto en k partes iguales, normalmente
+
+05:41.179 --> 05:42.052
+cinco o diez.
+
+05:42.652 --> 05:48.630
+Primera ronda: la parte uno hace de validación, y entrenamos con las otras cuatro.
+
+05:48.630 --> 05:49.869
+Anotamos la nota.
+
+05:50.469 --> 05:55.892
+Segunda ronda: ahora valida la parte dos, y entrenamos un modelo nuevo, desde cero,
+
+05:55.892 --> 06:00.139
+con las demás. Y así hasta que todas han pasado por el banquillo.
+
+06:00.739 --> 06:06.925
+La nota final es la media de las cinco: 80 %. Cada dato se ha usado exactamente una
+
+06:06.925 --> 06:11.994
+vez para validar, y cuatro para entrenar. No se desperdicia ninguno.
+
+06:12.594 --> 06:18.983
+Y hay un regalo: como tenemos cinco notas, y no una, podemos ver cuánto varían.
+
+06:18.983 --> 06:23.755
+Si van del 50 al 95 %, no hay que fiarse mucho de la media.
+
+06:25.087 --> 06:30.223
+Hagámoslo a mano. Diez instancias, con clases A y B, y cinco pliegues.
+
+06:30.223 --> 06:34.259
+Primera pregunta: dividirlas manteniendo la proporción.
+
+06:34.859 --> 06:39.186
+Contamos: la uno, la dos, la cuatro, la seis y la ocho son A.
+
+06:39.186 --> 06:45.073
+Cinco. Las otras cinco son B. Mitad y mitad. Con dos por pliegue, cada pliegue debe
+
+06:45.073 --> 06:46.491
+tener una A y una B.
+
+06:47.091 --> 06:52.248
+Emparejamos por orden: uno con tres, dos con cinco, cuatro con siete, seis con
+
+06:52.248 --> 06:57.206
+nueve, y ocho con diez. Cualquier otro emparejamiento A con B también vale.
+
+06:57.806 --> 07:01.289
+Segunda pregunta: ¿cuántas veces se entrena? Cinco.
+
+07:01.289 --> 07:06.753
+Y cada vez, con cuatro pliegues, es decir, ocho instancias, y se valida con dos.
+
+07:07.353 --> 07:12.617
+Tercera: con las notas 80, 70, 75, 85 y 90, la media es 80.
+
+07:12.617 --> 07:20.022
+Para la desviación, las diferencias con la media son cero, menos diez, menos cinco,
+
+07:20.022 --> 07:21.182
+cinco y diez.
+
+07:21.782 --> 07:26.380
+Sus cuadrados suman 250. Entre cinco, cincuenta.
+
+07:26.380 --> 07:32.319
+La raíz: 7,07. Así que el resultado se escribe 80 más menos 7.
+
+07:32.919 --> 07:37.802
+Si dividís entre cuatro en lugar de entre cinco, sale 7,91.
+
+07:37.802 --> 07:42.188
+Es la desviación muestral. Decid cuál usáis, y listo.
+
+07:43.520 --> 07:47.710
+Mil instancias. El método uno, holdout, con 80 y 20 %.
+
+07:47.710 --> 07:51.357
+El dos, validación cruzada con k igual a cinco.
+
+07:51.357 --> 07:53.840
+¿Cuántas veces entrena cada uno?
+
+07:54.440 --> 07:58.856
+El holdout, una vez, con 800 datos. Y valida con 200.
+
+07:59.456 --> 08:05.538
+La cruzada, cinco veces. En cada una entrena con cuatro quintos de mil, 800, y
+
+08:05.538 --> 08:11.386
+valida con 200. Los mismos tamaños, pero cinco veces, con partes distintas.
+
+08:11.986 --> 08:22.295
+Las notas son 78, 80, 77, 82 y 79. Suman 396. Entre cinco, 79,2.
+
+08:22.895 --> 08:33.334
+Las diferencias al cuadrado: 1,44, 0,64, 4,84, 7,84 y 0,04.
+
+08:33.334 --> 08:40.766
+Suman 14,8. Entre cinco, 2,96. Raíz: 1,72.
+
+08:41.366 --> 08:45.791
+Las notas son muy parecidas entre sí, así que el modelo es estable.
+
+08:45.791 --> 08:48.961
+Eso, con un solo holdout, no lo sabríamos nunca.
+
+08:49.561 --> 08:54.153
+¿Y cuándo es mejor el holdout? Es una pregunta de examen, de 2023.
+
+08:54.153 --> 08:58.814
+Cuando hay muchísimos datos, porque una sola división ya es fiable.
+
+08:58.814 --> 09:04.172
+O cuando entrenar cuesta horas, y no podemos permitirnos hacerlo cinco veces.
+
+09:05.487 --> 09:10.352
+Un malentendido muy frecuente. Tras la validación cruzada tengo cinco modelos.
+
+09:10.352 --> 09:12.348
+¿Con cuál me quedo? Con ninguno.
+
+09:12.948 --> 09:17.061
+La validación cruzada no fabrica modelos: evalúa una receta.
+
+09:17.061 --> 09:22.819
+Contesta a la pregunta: si uso kNN con k igual a cinco en datos como estos, ¿qué tal
+
+09:22.819 --> 09:25.012
+irá? Los cinco modelos se tiran.
+
+09:25.612 --> 09:30.791
+Con esa información elegimos la mejor receta. Y entonces sí, entrenamos un modelo
+
+09:30.791 --> 09:33.859
+definitivo con todos los datos de entrenamiento.
+
+09:34.459 --> 09:39.863
+Y ese modelo final se evalúa con el conjunto de prueba, que sigue guardado en el
+
+09:39.863 --> 09:44.996
+cajón desde el primer minuto. La validación cruzada sustituye al conjunto de
+
+09:44.996 --> 09:47.495
+validación. No sustituye a la prueba.
+
+09:48.820 --> 09:54.430
+Pongámoslo en práctica. Queremos ajustar una máquina de vectores soporte, que tiene
+
+09:54.430 --> 09:59.634
+dos hiperparámetros: C y gamma. Probamos cuatro valores de C y tres de gamma.
+
+09:59.634 --> 10:02.541
+Todas las combinaciones forman una rejilla.
+
+10:03.141 --> 10:08.691
+Para cada casilla hacemos una validación cruzada completa, de cinco pliegues, y
+
+10:08.691 --> 10:09.955
+anotamos la media.
+
+10:10.555 --> 10:13.578
+Gana C igual a diez, con gamma 0,1.
+
+10:14.178 --> 10:19.430
+¿Cuántos modelos hemos entrenado? Cuatro por tres, doce combinaciones, por cinco
+
+10:19.430 --> 10:24.812
+pliegues, sesenta. Y uno más, el definitivo, con todos los datos de entrenamiento.
+
+10:24.812 --> 10:25.731
+Sesenta y uno.
+
+10:26.331 --> 10:31.601
+En scikit-learn lo hace todo grid search CV. Al terminar, ya ha entrenado el modelo
+
+10:31.601 --> 10:35.156
+final. Y la última línea es la única que toca la prueba.
+
+10:35.756 --> 10:41.274
+Es exactamente lo que pide otra pregunta de examen: qué instrucciones haríais para
+
+10:41.274 --> 10:46.455
+ajustar los parámetros de un modelo, y cómo daríais la estimación final de su
+
+10:46.455 --> 10:51.097
+rendimiento. La respuesta son estas cinco líneas, con su explicación.
+
+10:52.420 --> 10:57.687
+Quedan tres variantes. La primera, dejar uno fuera, en inglés leave one out.
+
+10:57.687 --> 11:02.746
+Es una validación cruzada llevada al extremo: tantos pliegues como datos.
+
+11:02.746 --> 11:07.667
+Con cien datos, cien entrenamientos, y cada vez se valida con uno solo.
+
+11:08.267 --> 11:13.919
+La segunda, particiones aleatorias. Se repite el holdout varias veces, cada una con
+
+11:13.919 --> 11:19.299
+un reparto nuevo al azar, y se hace la media. Algunos datos pueden salir varias
+
+11:19.299 --> 11:20.933
+veces, y otros, ninguna.
+
+11:21.533 --> 11:27.103
+Y la tercera, bootstrap. Sacamos una muestra del mismo tamaño que el conjunto, pero
+
+11:27.103 --> 11:31.801
+con reemplazo: cada vez que cogemos un dato, lo devolvemos a la bolsa.
+
+11:32.401 --> 11:38.132
+Por ejemplo, con diez datos podría salir esto: el dos y el siete aparecen dos veces,
+
+11:38.132 --> 11:42.363
+el tres, tres, y el uno, el cinco, el seis y el diez no salen.
+
+11:42.363 --> 11:44.819
+Entrenamos con esa muestra repetida.
+
+11:45.419 --> 11:50.220
+De media, en cada muestra entra un 63 % de los datos distintos.
+
+11:50.220 --> 11:55.860
+Según las diapositivas, se evalúa sobre el conjunto original, y por eso la
+
+11:55.860 --> 12:01.729
+estimación sale algo optimista: buena parte de esos datos ya se habían visto.
+
+12:03.053 --> 12:08.699
+Para y piensa. Un compañero estandariza todos los datos juntos, y después hace la
+
+12:08.699 --> 12:11.487
+validación cruzada. ¿Hay algún problema?
+
+12:16.087 --> 12:21.842
+Sí lo hay. La media y la desviación ya contienen información de los pliegues de
+
+12:21.842 --> 12:23.590
+validación. Es una fuga.
+
+12:24.190 --> 12:27.776
+Lo correcto es meter el escalado dentro de un pipeline.
+
+12:27.776 --> 12:32.795
+Así, en cada ronda, se aprende solo con los cuatro pliegues de entrenamiento.
+
+12:34.120 --> 12:39.233
+Resumen. Nunca se evalúa con datos usados para aprender o para ajustar.
+
+12:39.833 --> 12:45.091
+Entrenamiento para aprender, validación para elegir, prueba para la nota final.
+
+12:45.691 --> 12:50.765
+La validación cruzada reparte los papeles por turnos, y da una media y una
+
+12:50.765 --> 12:51.520
+desviación.
+
+12:52.120 --> 12:56.107
+Siempre estratificada, si es un problema de clasificación.
+
+12:56.707 --> 13:00.294
+Y al acabar, se entrena un modelo final con la mejor receta.
+
+13:00.894 --> 13:06.389
+Hasta aquí, cómo medir. En la próxima clase, qué medir, porque el porcentaje de
+
+13:06.389 --> 13:08.684
+aciertos puede engañar muchísimo.

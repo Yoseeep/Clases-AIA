@@ -1,0 +1,391 @@
+WEBVTT
+
+00:00.120 --> 00:05.467
+Hola a todos. Seguimos con las métricas. Hoy veremos que un mismo modelo puede ser
+
+00:05.467 --> 00:08.858
+prudente o atrevido, según dónde pongamos el umbral.
+
+00:08.858 --> 00:13.618
+De ahí saldrá la famosa curva ROC, que vamos a construir punto por punto.
+
+00:13.618 --> 00:19.030
+Y en la segunda mitad pasaremos a problemas con tres y cuatro clases, que es lo que
+
+00:19.030 --> 00:20.660
+ha caído en los exámenes.
+
+00:21.987 --> 00:26.202
+La mayoría de los clasificadores no dicen directamente sí o no.
+
+00:26.202 --> 00:30.552
+Dan una puntuación entre cero y uno, como la regresión logística.
+
+00:30.552 --> 00:36.039
+Aquí están los veinte correos de la clase anterior, colocados según su puntuación.
+
+00:36.039 --> 00:39.787
+Arriba, los que son spam de verdad. Abajo, los normales.
+
+00:40.387 --> 00:44.860
+Un buen modelo pone los rojos a la derecha y los azules a la izquierda.
+
+00:44.860 --> 00:49.838
+Este lo hace bastante bien, pero no perfecto: hay azules con puntuación alta, y
+
+00:49.838 --> 00:51.476
+rojos con puntuación baja.
+
+00:52.076 --> 00:55.100
+Para decidir hay que poner un umbral, una raya.
+
+00:55.100 --> 00:58.316
+Todo lo que quede a la derecha se marca como spam.
+
+00:58.316 --> 01:00.118
+Lo normal es ponerla en 0,5.
+
+01:00.718 --> 01:04.810
+Con ese umbral, a la derecha hay seis rojos y dos azules.
+
+01:04.810 --> 01:09.334
+TP seis, FP dos. Es exactamente la matriz de la clase anterior.
+
+01:09.934 --> 01:13.598
+Ahora muevo la raya hacia la izquierda, hasta 0,25.
+
+01:13.598 --> 01:19.490
+El modelo se vuelve atrevido. Cazamos un spam más, siete, pero también caen cuatro
+
+01:19.490 --> 01:23.370
+correos normales. Sube el recall, y baja la precisión.
+
+01:23.970 --> 01:28.936
+Y ahora hacia la derecha, hasta 0,75. El modelo se vuelve prudente.
+
+01:28.936 --> 01:34.495
+Solo cuatro spam, pero un único error. Sube la precisión, y baja el recall.
+
+01:35.095 --> 01:39.129
+Fijaos: el modelo es el mismo. No hemos vuelto a entrenar nada.
+
+01:39.129 --> 01:44.314
+Solo hemos cambiado la decisión. El umbral es un mando que podemos girar según lo
+
+01:44.314 --> 01:45.979
+que nos cueste cada error.
+
+01:47.287 --> 01:52.652
+El ejercicio ocho pide justo esto. Tres umbrales, con su precisión y su recall, y
+
+01:52.652 --> 01:54.176
+hay que calcular el F1.
+
+01:54.776 --> 02:04.815
+Para 0,3: dos por 0,6 por 0,9, 1,08. Entre 0,6 más 0,9, 1,5.
+
+02:04.815 --> 02:06.488
+Sale 0,72.
+
+02:07.088 --> 02:14.067
+Para 0,5: cuando precisión y recall son iguales, F1 vale lo mismo que ellas.
+
+02:14.067 --> 02:16.272
+0,75, sin hacer cuentas.
+
+02:16.872 --> 02:22.602
+Para 0,7, los mismos números que el primero, cambiados de sitio.
+
+02:22.602 --> 02:23.856
+0,72 otra vez.
+
+02:24.456 --> 02:28.042
+Al subir el umbral, la precisión sube, y el recall baja.
+
+02:28.042 --> 02:30.476
+El mejor equilibrio está en el centro.
+
+02:31.076 --> 02:36.236
+¿Cuándo conviene bajo? Cuando un falso negativo es muy caro: enfermedades, fraude,
+
+02:36.236 --> 02:41.334
+seguridad. ¿Y alto? Cuando lo caro es la falsa alarma: borrar un correo, bloquear
+
+02:41.334 --> 02:43.348
+una tarjeta, o acusar a alguien.
+
+02:44.653 --> 02:49.100
+Si cada umbral da un resultado distinto, ¿cómo comparamos dos modelos?
+
+02:49.100 --> 02:52.721
+Mirando todos los umbrales a la vez. Eso es la curva ROC.
+
+02:53.321 --> 02:58.552
+En el eje vertical ponemos el recall, que aquí se llama también tasa de verdaderos
+
+02:58.552 --> 03:03.272
+positivos: qué parte del spam cazamos. En el horizontal, la tasa de falsos
+
+03:03.272 --> 03:07.355
+positivos: qué parte de los correos normales marcamos por error.
+
+03:07.955 --> 03:15.043
+El umbral 0,5 nos daba seis de nueve, 0,67, y dos de once, 0,18.
+
+03:15.043 --> 03:16.039
+Un punto.
+
+03:16.639 --> 03:20.714
+El umbral 0,25: siete de nueve, y cuatro de once.
+
+03:20.714 --> 03:27.284
+Otro punto, más arriba y más a la derecha. Y el 0,75: cuatro de nueve, y uno de
+
+03:27.284 --> 03:27.700
+once.
+
+03:28.300 --> 03:33.308
+Si vamos bajando el umbral poco a poco desde uno, la curva se dibuja sola.
+
+03:33.308 --> 03:37.233
+Cada vez que la raya pasa por un rojo, subimos un escalón.
+
+03:37.233 --> 03:40.888
+Cada vez que pasa por un azul, avanzamos a la derecha.
+
+03:41.488 --> 03:46.568
+Empieza en cero, cero, donde no marcamos nada, y acaba en uno, uno, donde lo
+
+03:46.568 --> 03:47.504
+marcamos todo.
+
+03:48.104 --> 03:53.498
+¿Qué sería lo ideal? La esquina de arriba a la izquierda: cazarlo todo, sin una sola
+
+03:53.498 --> 03:57.737
+falsa alarma. Cuanto más se acerque la curva a esa esquina, mejor.
+
+03:58.337 --> 04:03.418
+Y la diagonal es el azar. Un clasificador que tira una moneda caza la misma
+
+04:03.418 --> 04:09.040
+proporción de spam que de correos buenos. Por debajo de la diagonal, sería peor que
+
+04:09.040 --> 04:09.988
+no saber nada.
+
+04:10.588 --> 04:16.039
+Para resumirla en un número se mide el área por debajo, el AUC.
+
+04:16.039 --> 04:19.932
+Uno es perfecto, y 0,5, azar. Aquí sale 0,81.
+
+04:20.532 --> 04:26.962
+Y tiene una lectura preciosa. Si cojo al azar un correo spam y uno normal, el AUC es
+
+04:26.962 --> 04:31.708
+la probabilidad de que el modelo le dé más puntuación al spam.
+
+04:31.708 --> 04:34.922
+De las 99 parejas posibles, acierta en 80.
+
+04:36.253 --> 04:41.836
+Una advertencia. Con clases muy desequilibradas, la curva ROC puede ser demasiado
+
+04:41.836 --> 04:42.525
+optimista.
+
+04:43.125 --> 04:49.882
+Pensad en 10.000 personas, con cien enfermas. Un modelo detecta a 90, y da falsa
+
+04:49.882 --> 04:56.131
+alarma en el 5 % de las sanas. En la curva ROC, el punto 0,05 y 0,9 parece
+
+04:56.131 --> 04:57.229
+espectacular.
+
+04:57.829 --> 05:06.320
+Pero el 5 % de 9.900 sanas son 495. Así que la precisión es 90 entre 585.
+
+05:06.320 --> 05:11.786
+Un 15 %. De cada siete avisos, seis son falsos.
+
+05:12.386 --> 05:17.727
+Por eso existe la curva precisión recall, que pone la precisión en el eje vertical,
+
+05:17.727 --> 05:22.552
+y el recall en el horizontal. Con pocos positivos, es la que hay que mirar.
+
+05:23.152 --> 05:27.832
+Allí la esquina ideal es la de arriba a la derecha: recall uno, y precisión uno.
+
+05:29.153 --> 05:35.193
+Segunda parte. ¿Qué hacemos con tres clases? La matriz de confusión crece, pero se
+
+05:35.193 --> 05:39.317
+lee igual. Esta es la del examen de 2025, con mil datos.
+
+05:39.317 --> 05:42.705
+Filas, la clase real. Columnas, la predicción.
+
+05:43.305 --> 05:54.046
+La tasa de aciertos es la diagonal entre el total: 255 más 325 más 300, 880, entre
+
+05:54.046 --> 05:55.356
+mil. 0,88.
+
+05:55.956 --> 06:00.743
+Para la precisión, el recall y el F1, el truco es ir clase por clase.
+
+06:00.743 --> 06:06.433
+Nos preguntan por la clase dos. Entonces la dos es la positiva, y todas las demás,
+
+06:06.433 --> 06:08.098
+juntas, son la negativa.
+
+06:08.698 --> 06:15.806
+Precisión: el acierto entre la suma de su columna.
+
+06:15.806 --> 06:22.346
+325, entre 32 más 325 más 25, 382. Sale 0,851.
+
+06:22.946 --> 06:34.440
+Recall: el acierto entre la suma de su fila. 325, entre 22 más 325 más tres, 350.
+
+06:34.440 --> 06:35.292
+0,929.
+
+06:35.892 --> 06:45.787
+Y F1: dos por 0,851 por 0,929, entre la suma. 0,888.
+
+06:45.787 --> 06:53.019
+O con el atajo: 650 entre 382 más 350.
+
+06:53.619 --> 06:58.734
+Para no equivocaros nunca: la precisión va por columnas, porque la columna es lo que
+
+06:58.734 --> 07:02.754
+he predicho. El recall va por filas, porque la fila es lo que hay.
+
+07:04.087 --> 07:08.354
+Con tres clases tenemos tres precisiones, tres recalls y tres F1.
+
+07:08.354 --> 07:12.555
+Si queremos un solo número, hay que promediar, y hay dos formas.
+
+07:13.155 --> 07:17.400
+La media normal, que se llama macro: sumamos y dividimos entre tres.
+
+07:17.400 --> 07:21.332
+Todas las clases pesan igual, aunque una tenga muy pocos datos.
+
+07:21.932 --> 07:25.947
+Y la media ponderada: cada clase pesa según su número de datos.
+
+07:25.947 --> 07:30.470
+Es la tercera pregunta de ese examen: el promedio ponderado del recall.
+
+07:31.070 --> 07:36.459
+Hacemos la cuenta, y da 0,88. ¿Os suena? Es la tasa de aciertos.
+
+07:37.059 --> 07:42.093
+No es casualidad. El recall de una clase es sus aciertos entre sus datos.
+
+07:42.093 --> 07:47.608
+Al multiplicar por sus datos, se cancelan, y queda solo la suma de los aciertos,
+
+07:47.608 --> 07:52.228
+entre el total. El recall ponderado es siempre igual a la accuracy.
+
+07:52.228 --> 07:56.433
+Sabiéndolo, os ahorráis la cuenta. O la usáis para comprobar.
+
+07:57.033 --> 08:00.278
+Con la precisión no pasa. Ahí no se cancela nada.
+
+08:01.587 --> 08:05.100
+El último ejercicio del boletín tiene cuatro clases.
+
+08:05.100 --> 08:10.369
+El procedimiento es idéntico. Primero, sumamos las filas y las columnas, y las
+
+08:10.369 --> 08:11.721
+apuntamos al margen.
+
+08:12.321 --> 08:26.041
+Clase uno. Precisión, 210 entre 230, 0,913. Recall, 210 entre 247, 0,850.
+
+08:26.041 --> 08:27.921
+F1, 0,881.
+
+08:28.521 --> 08:40.711
+Las otras tres, igual. Os recomiendo parar el vídeo y hacerlas.
+
+08:40.711 --> 08:53.482
+La clase dos, 0,761, 0,826 y 0,792. La tres, 0,826, 0,844 y 0,835.
+
+08:53.482 --> 08:59.674
+La cuatro, 0,946, 0,924 y 0,935.
+
+09:00.274 --> 09:09.352
+Y las medias ponderadas, con pesos 247, 224, 225 y 304.
+
+09:09.352 --> 09:17.604
+Precisión 0,870. Recall 0,866, que es la accuracy.
+
+09:17.604 --> 09:19.420
+Y F1 0,867.
+
+09:20.020 --> 09:24.650
+La clase cuatro es la que mejor se reconoce. Y la dos, la peor.
+
+09:24.650 --> 09:30.016
+¿Por qué? Mirad su columna: 23, 21 y 14 datos de otras clases acaban ahí.
+
+09:30.016 --> 09:33.398
+La clase dos es el cajón de sastre del modelo.
+
+09:33.998 --> 09:38.904
+Eso es lo mejor de la matriz de confusión. No solo dice cuánto falla el modelo, sino
+
+09:38.904 --> 09:41.649
+en qué. Y por tanto, por dónde hay que mejorar.
+
+09:42.953 --> 09:48.602
+Una última, del examen de 2023. En esta matriz, ¿sobre qué clase es más fiable el
+
+09:48.602 --> 09:52.855
+clasificador? Justificadlo de forma intuitiva, y con números.
+
+09:57.455 --> 10:03.427
+Intuitivamente, la tres: casi no hay nada fuera de la diagonal en su fila ni en su
+
+10:03.427 --> 10:06.632
+columna. Solo dieciséis errores en cada una.
+
+10:07.232 --> 10:16.274
+Con números: precisión 305 entre 321, y recall 305 entre 321.
+
+10:16.274 --> 10:26.205
+0,95 las dos, y F1 0,95. La uno se queda en 0,87, y la dos en 0,90.
+
+10:27.520 --> 10:32.837
+Resumen. El umbral regula el equilibrio: bajo, más recall; alto, más precisión.
+
+10:33.437 --> 10:37.981
+La curva ROC recorre todos los umbrales. El ideal, arriba a la izquierda.
+
+10:38.581 --> 10:42.116
+Con pocos positivos, mejor la curva precisión recall.
+
+10:42.716 --> 10:46.628
+Con varias clases, precisión por columnas y recall por filas.
+
+10:47.228 --> 10:49.763
+Y el recall ponderado es siempre la accuracy.
+
+10:50.363 --> 10:55.700
+Aquí acaba el tema tres. En el siguiente cambiamos por completo de idea: máquinas
+
+10:55.700 --> 10:58.928
+que aprenden solas, a base de premios y castigos.

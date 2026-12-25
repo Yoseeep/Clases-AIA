@@ -1,0 +1,511 @@
+WEBVTT
+
+00:00.120 --> 00:05.886
+Hola a todos. Hoy vamos a dedicar la clase entera a una sola técnica, el análisis de
+
+00:05.886 --> 00:11.653
+componentes principales, o PCA. Sirve para reducir el número de variables sin perder
+
+00:11.653 --> 00:15.291
+casi información. Primero veremos por qué hace falta.
+
+00:15.291 --> 00:20.920
+Después, la idea, con dibujos. Y al final haremos dos ejercicios completos a mano,
+
+00:20.920 --> 00:22.430
+con todas las cuentas.
+
+00:23.753 --> 00:27.745
+¿Qué tiene de malo tener muchas variables? Que el espacio se vacía.
+
+00:27.745 --> 00:29.770
+Diez puntos llenan bien una línea.
+
+00:30.370 --> 00:34.635
+Esos mismos diez puntos, en un cuadrado, ya quedan separados.
+
+00:34.635 --> 00:40.509
+En un cubo, casi perdidos. Para mantener la misma densidad harían falta cien, y mil.
+
+00:41.109 --> 00:46.680
+Con cientos de variables, todos los puntos están lejos de todos, y los métodos
+
+00:46.680 --> 00:50.822
+basados en distancias dejan de funcionar. Hay que reducir.
+
+00:50.822 --> 00:52.037
+Y aquí entra PCA.
+
+00:53.353 --> 00:58.871
+La buena noticia es que casi nunca necesitamos todas las variables, porque muchas
+
+00:58.871 --> 01:04.116
+repiten lo mismo. Pensad en estas cinco personas, con su altura y su peso, ya
+
+01:04.116 --> 01:05.137
+estandarizados.
+
+01:05.737 --> 01:09.802
+Los puntos casi forman una línea. Quien es más alto, pesa más.
+
+01:09.802 --> 01:13.932
+Si os digo la altura de alguien, ya sabéis más o menos su peso.
+
+01:14.532 --> 01:17.655
+Así que no hay dos informaciones independientes.
+
+01:17.655 --> 01:22.210
+Hay una sola, que podríamos llamar tamaño, más una pequeña diferencia.
+
+01:22.810 --> 01:28.421
+Nadie ha medido el tamaño, pero está ahí, escondido, como una mezcla de las otras
+
+01:28.421 --> 01:33.547
+dos. Encontrar esas mezclas, por orden de importancia, es lo que hace PCA.
+
+01:34.853 --> 01:39.497
+Tenemos puntos en dos dimensiones, y queremos describirlos con un solo número.
+
+01:39.497 --> 01:43.188
+¿Sobre qué recta los proyectamos para perder lo menos posible?
+
+01:43.788 --> 01:49.577
+Voy a girar una recta. Fijaos en las sombras rojas de los puntos sobre ella, y en su
+
+01:49.577 --> 01:52.885
+varianza, es decir, en lo repartidas que quedan.
+
+01:53.485 --> 01:58.623
+En esta dirección se amontonan: puntos muy distintos caen en el mismo sitio, y
+
+01:58.623 --> 02:00.928
+perdemos información. Sigo girando.
+
+02:01.528 --> 02:05.639
+Y aquí, a lo largo de la nube, las sombras se separan al máximo.
+
+02:05.639 --> 02:10.329
+Esta es la primera componente principal: la dirección de máxima varianza.
+
+02:10.929 --> 02:16.571
+La segunda componente es perpendicular a la primera, y recoge la varianza que queda.
+
+02:16.571 --> 02:21.677
+En tres o más dimensiones se sigue igual, cada una perpendicular a todas las
+
+02:21.677 --> 02:22.416
+anteriores.
+
+02:23.720 --> 02:27.448
+Detengámonos un momento. ¿Por qué buscamos la máxima varianza?
+
+02:27.448 --> 02:30.154
+¿Por qué varianza es sinónimo de información?
+
+02:32.254 --> 02:35.640
+Imaginad que os preguntan por vuestros compañeros.
+
+02:35.640 --> 02:41.329
+Si os dicen que uno tiene dos ojos, no os sirve para distinguirlo: todos tienen dos.
+
+02:41.329 --> 02:43.496
+Varianza cero, información cero.
+
+02:44.096 --> 02:48.724
+Si os dicen que mide un metro noventa y cinco, ya casi sabéis quién es.
+
+02:48.724 --> 02:52.440
+La altura varía mucho de unos a otros, y por eso informa.
+
+02:53.040 --> 02:58.326
+Hay otra forma de verlo, que es equivalente. La distancia de cada punto al centro no
+
+02:58.326 --> 03:02.039
+cambia al girar la recta. Es la hipotenusa de un triángulo.
+
+03:02.639 --> 03:07.884
+Un cateto es la sombra sobre la recta, y el otro, lo que perdemos al proyectar.
+
+03:07.884 --> 03:13.262
+Por Pitágoras, si la sombra es lo más larga posible, la pérdida es lo más pequeña
+
+03:13.262 --> 03:13.793
+posible.
+
+03:15.120 --> 03:20.257
+El procedimiento tiene cinco pasos. Uno: centrar los datos, y casi siempre
+
+03:20.257 --> 03:21.368
+estandarizarlos.
+
+03:21.968 --> 03:27.834
+Si no estandarizamos, la variable con números más grandes tendrá la mayor varianza,
+
+03:27.834 --> 03:31.792
+y la primera componente será, simplemente, esa variable.
+
+03:32.392 --> 03:38.232
+Dos: calcular la matriz de covarianzas. En la diagonal están las varianzas, y fuera,
+
+03:38.232 --> 03:41.082
+cómo varían juntas cada par de variables.
+
+03:41.682 --> 03:47.414
+Tres: obtener sus autovalores y autovectores. Los autovectores son las direcciones,
+
+03:47.414 --> 03:50.798
+y cada autovalor es la varianza en esa dirección.
+
+03:51.398 --> 03:55.590
+Cuatro: ordenarlos de mayor a menor, y quedarse con los primeros.
+
+03:56.190 --> 04:01.592
+Y cinco: proyectar, es decir, multiplicar los datos centrados por esos vectores.
+
+04:01.592 --> 04:04.698
+Cada producto escalar es una coordenada nueva.
+
+04:06.020 --> 04:09.368
+Quizá os preguntéis qué pintan aquí los autovalores.
+
+04:09.368 --> 04:14.584
+Una matriz transforma vectores: entra una flecha, y sale otra, girada y estirada.
+
+04:15.184 --> 04:18.573
+Por ejemplo, el uno, cero se convierte en cuatro, dos.
+
+04:18.573 --> 04:20.142
+Ha cambiado de dirección.
+
+04:20.742 --> 04:25.283
+Pero hay direcciones especiales, que al pasar por la matriz no giran.
+
+04:25.283 --> 04:30.547
+Solo se estiran. Esos son los autovectores, y lo que se estiran es el autovalor.
+
+04:31.147 --> 04:36.815
+En una matriz de covarianzas, esas direcciones que no giran son, precisamente, los
+
+04:36.815 --> 04:42.553
+ejes naturales de la nube de puntos. Y el estiramiento es la varianza a lo largo de
+
+04:42.553 --> 04:46.493
+cada eje. La demostración es de álgebra. La idea es esta.
+
+04:47.820 --> 04:52.714
+Hagámoslo con números. La matriz de covarianzas es cuatro, dos, dos, tres.
+
+04:52.714 --> 04:56.418
+¿Qué parte de la varianza explica la primera componente?
+
+04:57.018 --> 05:02.487
+Los autovalores salen de igualar a cero el determinante de sigma menos lambda por la
+
+05:02.487 --> 05:03.138
+identidad.
+
+05:03.738 --> 05:07.999
+Cuatro menos lambda, por tres menos lambda, menos dos por dos.
+
+05:07.999 --> 05:13.360
+Desarrollando: lambda al cuadrado, menos siete lambda, más ocho, igual a cero.
+
+05:13.960 --> 05:22.496
+Resolvemos la ecuación de segundo grado: siete más menos raíz de diecisiete, entre
+
+05:22.496 --> 05:25.098
+dos. Salen 5,562 y 1,438.
+
+05:25.698 --> 05:31.366
+Una comprobación gratis: la suma de los autovalores tiene que ser la suma de la
+
+05:31.366 --> 05:34.452
+diagonal. Cuatro más tres, siete. Correcto.
+
+05:35.052 --> 05:41.004
+La proporción explicada es 5,562 entre siete: 79,5 %.
+
+05:41.004 --> 05:45.609
+La segunda se queda con el 20,5 restante.
+
+05:46.209 --> 05:55.367
+Falta la dirección. Con lambda uno: cuatro menos 5,562, por a, más dos b, igual a
+
+05:55.367 --> 06:03.960
+cero. Sale b igual a 0,781 a. Normalizamos para que mida uno: 0,788 y 0,615.
+
+06:04.560 --> 06:12.621
+Y proyectamos un punto. Si centrado es dos, uno, su nueva coordenada es dos por
+
+06:12.621 --> 06:19.559
+0,788 más uno por 0,615: 2,19. Dos números se han convertido en uno.
+
+06:20.887 --> 06:24.863
+El boletín pide también el otro vector propio, y la nueva base.
+
+06:24.863 --> 06:29.407
+En dos dimensiones hay un atajo: tiene que ser perpendicular al primero.
+
+06:29.407 --> 06:32.816
+Se intercambian las coordenadas, y se cambia un signo.
+
+06:33.416 --> 06:39.603
+Comprobación: el producto escalar tiene que dar cero.
+
+06:39.603 --> 06:44.040
+Menos 0,485 más 0,485, cero. Perfecto.
+
+06:44.640 --> 06:48.904
+La nueva base es la matriz que tiene esos vectores como columnas.
+
+06:48.904 --> 06:54.414
+Para pasar los datos a las coordenadas nuevas, multiplicamos los datos centrados por
+
+06:54.414 --> 06:54.742
+ella.
+
+06:55.342 --> 07:02.319
+Y la última pregunta: ¿cuántas componentes para conservar el 90 % de la varianza?
+
+07:02.319 --> 07:08.003
+La primera explica un 79,5. No llega. Así que hacen falta las dos.
+
+07:08.603 --> 07:14.109
+Es decir, en este caso PCA gira los datos, pero no nos ahorra ninguna variable.
+
+07:14.109 --> 07:19.753
+También eso es una respuesta válida. Se deja escrita la justificación, y ya está.
+
+07:21.053 --> 07:26.134
+¿Y si nos quedamos solo con una? Veamos qué perdemos con el punto dos, uno.
+
+07:26.134 --> 07:29.386
+Su coordenada en la primera componente era 2,19.
+
+07:29.986 --> 07:39.024
+Para volver al espacio original multiplicamos esa coordenada por el vector.
+
+07:39.024 --> 07:43.000
+2,19 por 0,788, y 2,19 por 0,615.
+
+07:43.600 --> 07:48.249
+No recuperamos exactamente el dos, uno, sino 1,73 y 1,35.
+
+07:48.249 --> 07:52.164
+Es el punto de la recta más cercano al original.
+
+07:52.164 --> 07:56.813
+La distancia entre los dos es el error de reconstrucción.
+
+07:57.413 --> 08:02.759
+Es lo mismo que hace una foto comprimida. Guardamos menos números, y al abrirla la
+
+08:02.759 --> 08:05.627
+imagen no es idéntica, pero se parece mucho.
+
+08:06.953 --> 08:12.609
+Ahora, el recorrido entero con las cinco personas de antes, desde los datos hasta la
+
+08:12.609 --> 08:17.591
+nueva variable. Ya están estandarizadas. Las hicimos en la clase anterior.
+
+08:18.191 --> 08:24.631
+Paso dos, la matriz de covarianzas. La diagonal es fácil: al estandarizar, cada
+
+08:24.631 --> 08:31.398
+varianza vale uno. Fuera va la covarianza: multiplicamos cada altura por su peso, y
+
+08:31.398 --> 08:33.762
+hacemos la media. Sale 0,979.
+
+08:34.362 --> 08:39.273
+Un valor tan cercano a uno confirma lo que veíamos: altura y peso van casi de la
+
+08:39.273 --> 08:39.579
+mano.
+
+08:40.179 --> 08:48.483
+Paso tres, los autovalores. Uno menos lambda, al cuadrado, menos 0,979 al cuadrado,
+
+08:48.483 --> 08:54.685
+igual a cero. Es decir, uno menos lambda es más o menos 0,979.
+
+08:55.285 --> 09:05.068
+Lambda uno, 1,979. Lambda dos, 0,021. La primera componente explica 1,979 de un
+
+09:05.068 --> 09:10.269
+total de dos: casi el 99 % de la varianza.
+
+09:10.869 --> 09:17.775
+El primer autovector es 0,707 y 0,707. Las dos variables pesan exactamente lo mismo,
+
+09:17.775 --> 09:23.448
+así que la nueva variable es, en el fondo, la media de altura y peso.
+
+09:23.448 --> 09:26.078
+Es el tamaño del que hablábamos.
+
+09:26.678 --> 09:36.515
+Y proyectamos. Persona uno: 0,707 por 0,28, más 0,707 por menos 0,07: 0,14.
+
+09:36.515 --> 09:46.745
+Persona tres, la más grande, 1,84. Persona cuatro, la más pequeña, menos 2,21.
+
+09:47.345 --> 09:54.135
+Hemos pasado de dos números por persona a uno solo, y hemos conservado casi el 99 %
+
+09:54.135 --> 09:55.608
+de la información.
+
+09:56.920 --> 10:00.080
+Con muchas variables se mira la varianza acumulada.
+
+10:00.080 --> 10:02.806
+Cada componente añade menos que la anterior.
+
+10:03.406 --> 10:08.592
+Un criterio habitual es quedarse con las necesarias para llegar al noventa o al
+
+10:08.592 --> 10:13.910
+noventa y cinco por ciento. Aquí, con cinco de ocho llegamos al noventa y cuatro.
+
+10:14.510 --> 10:18.596
+En scikit-learn basta con pasar la proporción que queremos conservar.
+
+10:18.596 --> 10:21.202
+Y, como siempre, fit solo con entrenamiento.
+
+10:21.802 --> 10:27.224
+Un aviso: PCA no mira la clase. La dirección con más varianza no tiene por qué ser
+
+10:27.224 --> 10:32.380
+la que mejor separa las clases. Y las nuevas variables son mezclas, así que se
+
+10:32.380 --> 10:34.033
+pierde interpretabilidad.
+
+10:35.353 --> 10:39.885
+Hacedlo vosotros. Es el ejercicio cuatro del boletín.
+
+10:39.885 --> 10:45.357
+Tres componentes explican el 65, el 25 y el 10 % de la varianza.
+
+10:45.357 --> 10:49.888
+¿Cuántas hacen falta para conservar al menos el 90 %?
+
+10:54.488 --> 10:58.397
+Acumulamos. Sesenta y cinco. Más veinticinco, noventa.
+
+10:58.397 --> 11:01.076
+Y el enunciado dice al menos noventa.
+
+11:01.676 --> 11:07.431
+Así que con dos componentes basta. Nos ahorramos una variable de tres, y perdemos
+
+11:07.431 --> 11:08.355
+solo un 10 %.
+
+11:09.687 --> 11:15.163
+Terminemos con las ventajas y los límites, que también los pregunta el boletín.
+
+11:15.163 --> 11:20.917
+A favor: menos variables, así que los modelos entrenan más rápido y se sobreajustan
+
+11:20.917 --> 11:21.333
+menos.
+
+11:21.933 --> 11:25.024
+Las componentes no están correlacionadas entre sí.
+
+11:25.024 --> 11:29.352
+Y con dos o tres podemos dibujar datos que tenían cientos de columnas.
+
+11:29.952 --> 11:34.618
+En contra. Las nuevas variables son mezclas, y cuesta interpretarlas.
+
+11:34.618 --> 11:39.961
+Si hay que explicar a un cliente por qué se le niega un crédito, decirle que su
+
+11:39.961 --> 11:42.192
+componente tres es baja no ayuda.
+
+11:42.792 --> 11:48.364
+Solo encuentra relaciones lineales. Si los datos forman una espiral, o un círculo,
+
+11:48.364 --> 11:50.538
+girar los ejes no sirve de nada.
+
+11:51.138 --> 11:55.177
+Es sensible a la escala, así que hay que estandarizar antes.
+
+11:55.177 --> 12:00.697
+Y no mira la clase: una dirección con poca varianza podría ser justo la que separa
+
+12:00.697 --> 12:01.908
+enfermos de sanos.
+
+12:02.508 --> 12:06.965
+Por eso el número de componentes se trata como un hiperparámetro más.
+
+12:06.965 --> 12:12.261
+Se prueban varios valores, y nos quedamos con el que mejor funcione en validación.
+
+12:13.587 --> 12:17.451
+Dos preguntas cortas que cayeron en el examen de 2025.
+
+12:17.451 --> 12:21.530
+Primera: decid si es correcta esta frase, y justificadlo.
+
+12:21.530 --> 12:27.541
+Las componentes principales son aquellas características originales que más influyen
+
+12:27.541 --> 12:28.973
+en las predicciones.
+
+12:32.573 --> 12:37.816
+Es falsa, y por dos motivos. Uno: no son características originales, sino
+
+12:37.816 --> 12:43.778
+combinaciones lineales de todas ellas. PCA no selecciona columnas: fabrica columnas
+
+12:43.778 --> 12:44.281
+nuevas.
+
+12:44.881 --> 12:48.163
+Y dos: no tienen nada que ver con las predicciones.
+
+12:48.163 --> 12:53.503
+Se ordenan por la varianza que recogen, y PCA no sabe siquiera que exista una clase
+
+12:53.503 --> 12:54.339
+que predecir.
+
+12:54.939 --> 12:59.284
+Segunda pregunta: ¿es una técnica supervisada, o no supervisada?
+
+13:01.884 --> 13:06.601
+No supervisada. Solo usa las variables de entrada, nunca la etiqueta.
+
+13:07.920 --> 13:13.789
+Resumen. PCA busca las direcciones de máxima varianza, que son también las de menor
+
+13:13.789 --> 13:14.355
+pérdida.
+
+13:14.955 --> 13:21.153
+El procedimiento: centrar o estandarizar, calcular la matriz de covarianzas, y sus
+
+13:21.153 --> 13:23.194
+autovalores y autovectores.
+
+13:23.794 --> 13:29.711
+La varianza explicada por cada una es su autovalor, dividido entre la suma de todos.
+
+13:30.311 --> 13:33.496
+Y proyectar es hacer un producto escalar con cada vector.
+
+13:34.096 --> 13:38.679
+En la próxima clase contestaremos a la gran pregunta: ¿cómo sé si mi modelo es
+
+13:38.679 --> 13:39.032
+bueno?
