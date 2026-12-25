@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Cuadricula from '../components/Cuadricula.astro';
+import { asignaturas, url } from '../lib/asignaturas';
+---
+<Base>
+  <div class="pagina">
+    <div class="intro">
+      <h1>Apuntes de tercero</h1>
+      <p>Clases en vídeo, teoría y ejercicios resueltos paso a paso, en el orden en que conviene estudiarlos.</p>
+    </div>
+    {asignaturas.map((a) => (
+      <section class="asignatura">
+        <div class="cab">
+          <h2><a href={url(`${a.id}/`)}>{a.nombre}</a></h2>
+          <a class="boton lleno" data-seguir={a.id} href={url(`${a.id}/clases/${a.temas[0].clases[0].slug}/`)}>Empezar por la clase 1</a>
+        </div>
+        <Cuadricula asignatura={a} />
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .asignatura { margin-top: 3rem; }
+  .cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 2rem; margin-bottom: 1.25rem; }
+  h2 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); font-weight: 750; letter-spacing: -0.015em; margin: 0; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-color: var(--boli); }
+</style>
+
+<script>
+  import { leer } from '../lib/progreso';
+  // El botón lleva a la primera clase que falte por terminar.
+  for (const boton of document.querySelectorAll<HTMLAnchorElement>('[data-seguir]')) {
+    const avance = leer(boton.dataset.seguir!);
+    if (!Object.keys(avance).length) continue;
+    const casillas = [...document.querySelectorAll<HTMLAnchorElement>(`[data-asignatura="${boton.dataset.seguir}"] [data-clase]`)];
+    const falta = casillas.find((c) => (avance[c.dataset.clase!]?.f ?? 0) < 0.95);
+    if (!falta) { boton.hidden = true; boton.style.display = 'none'; continue; }
+    boton.href = falta.href;
+    boton.textContent = `Seguir por la clase ${Number(falta.textContent)}`;
+  }
+</script>

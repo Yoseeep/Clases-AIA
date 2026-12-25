@@ -1,0 +1,298 @@
+{
+  "nombre": "Ampliación de Inteligencia Artificial",
+  "siglas": "AIA",
+  "orden": 1,
+  "temas": [
+    {
+      "n": 1,
+      "titulo": "Python para datos",
+      "resumen": "NumPy, pandas, Matplotlib y scikit-learn",
+      "clases": [
+        {
+          "n": 1,
+          "slug": "numpy-arrays",
+          "titulo": "NumPy I: arrays, formas y ejes",
+          "resumen": "Qué es un array, qué forma tiene y qué significa operar sobre un eje",
+          "teoria": ["1.1", "1.4", "1.5"],
+          "ejercicios": [1, 5]
+        },
+        {
+          "n": 2,
+          "slug": "numpy-indices",
+          "titulo": "NumPy II: índices, máscaras y broadcasting",
+          "resumen": "Índices, vistas, máscaras, broadcasting y ejercicios del boletín",
+          "teoria": ["1.2", "1.3"],
+          "ejercicios": [1, 2, 3, 4, 5]
+        },
+        {
+          "n": 3,
+          "slug": "pandas",
+          "titulo": "pandas",
+          "resumen": "Seleccionar, filtrar, limpiar, agrupar y combinar tablas",
+          "teoria": ["2"],
+          "ejercicios": [6, 7, 8, 9]
+        },
+        {
+          "n": 4,
+          "slug": "graficas-y-scikit-learn",
+          "titulo": "Gráficas y scikit-learn",
+          "resumen": "Del conjunto de datos iris a un clasificador bien evaluado",
+          "teoria": ["3", "4"],
+          "ejercicios": [10, 11, 12]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "titulo": "Modelos supervisados",
+      "resumen": "De la regresión lineal a Naive Bayes",
+      "clases": [
+        {
+          "n": 5,
+          "slug": "regresion-lineal",
+          "titulo": "Regresión lineal",
+          "resumen": "El modelo, el error y la mejor recta, deducida paso a paso",
+          "teoria": ["1", "2"],
+          "ejercicios": [1]
+        },
+        {
+          "n": 6,
+          "slug": "descenso-por-el-gradiente",
+          "titulo": "Descenso por el gradiente",
+          "resumen": "Cómo aprende una máquina: paso a paso, cuesta abajo",
+          "teoria": ["2.4"],
+          "ejercicios": [2, 3]
+        },
+        {
+          "n": 7,
+          "slug": "sobreajuste-y-regularizacion",
+          "titulo": "Sobreajuste y regularización",
+          "resumen": "Por qué un error cero puede ser una mala noticia",
+          "teoria": ["3"],
+          "ejercicios": [13]
+        },
+        {
+          "n": 8,
+          "slug": "perceptron",
+          "titulo": "El perceptrón",
+          "resumen": "Clasificar con una recta, y aprender de los fallos",
+          "teoria": ["4"],
+          "ejercicios": [4, 5]
+        },
+        {
+          "n": 9,
+          "slug": "regresion-logistica-y-softmax",
+          "titulo": "Regresión logística y softmax",
+          "resumen": "De decir sí o no, a dar probabilidades",
+          "teoria": ["5"],
+          "ejercicios": [4, 6, 10, 11, 12, 14, 15, 18]
+        },
+        {
+          "n": 10,
+          "slug": "k-vecinos",
+          "titulo": "k vecinos más cercanos",
+          "resumen": "Clasificar por parecido: distancias, escalado y elección de k",
+          "teoria": ["6"],
+          "ejercicios": [8]
+        },
+        {
+          "n": 11,
+          "slug": "arboles-y-ensembles",
+          "titulo": "Árboles y ensembles",
+          "resumen": "Cómo muchos modelos mediocres hacen uno excelente",
+          "teoria": ["7"],
+          "ejercicios": [7, 16]
+        },
+        {
+          "n": 12,
+          "slug": "svm",
+          "titulo": "Máquinas de vectores soporte",
+          "resumen": "El margen más ancho, y el truco del kernel",
+          "teoria": ["8"],
+          "ejercicios": [17]
+        },
+        {
+          "n": 13,
+          "slug": "textos-tf-idf-y-coseno",
+          "titulo": "Textos, tf-idf y coseno",
+          "resumen": "Cómo representar documentos y medir cuánto se parecen",
+          "teoria": ["9.1", "9.2"],
+          "ejercicios": [8]
+        },
+        {
+          "n": 14,
+          "slug": "naive-bayes",
+          "titulo": "Naive Bayes",
+          "resumen": "Clasificar con probabilidades y una suposición descarada",
+          "teoria": ["9.3"],
+          "ejercicios": [8, 9]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "titulo": "Preprocesado, ajuste y evaluación",
+      "resumen": "Limpiar datos, validar y medir",
+      "clases": [
+        {
+          "n": 15,
+          "slug": "preprocesado",
+          "titulo": "Preprocesado de datos",
+          "resumen": "Valores ausentes, atípicos, escalas y categorías",
+          "teoria": ["1", "2"],
+          "ejercicios": [1, 2]
+        },
+        {
+          "n": 16,
+          "slug": "pca",
+          "titulo": "PCA, componentes principales",
+          "resumen": "Reducir el número de variables perdiendo lo mínimo",
+          "teoria": ["3"],
+          "ejercicios": [3, 4, 14, 15]
+        },
+        {
+          "n": 17,
+          "slug": "validacion-cruzada",
+          "titulo": "Validación y validación cruzada",
+          "resumen": "Holdout, validación cruzada y ajuste de hiperparámetros",
+          "teoria": ["4"],
+          "ejercicios": [5, 6, 12]
+        },
+        {
+          "n": 18,
+          "slug": "metricas-precision-recall-f1",
+          "titulo": "Métricas I: precisión, recall y F1",
+          "resumen": "Por qué el porcentaje de aciertos no basta",
+          "teoria": ["5"],
+          "ejercicios": [7, 9, 10, 16]
+        },
+        {
+          "n": 19,
+          "slug": "metricas-roc-y-multiclase",
+          "titulo": "Métricas II: curva ROC y multiclase",
+          "resumen": "Mover la decisión, comparar modelos y promediar por clases",
+          "teoria": ["5.3", "5.4", "6"],
+          "ejercicios": [8, 11, 13, 17]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "titulo": "Aprendizaje por refuerzo",
+      "resumen": "Decidir a base de recompensas",
+      "clases": [
+        {
+          "n": 20,
+          "slug": "refuerzo-y-mdp",
+          "titulo": "Aprendizaje por refuerzo y MDP",
+          "resumen": "Agente, entorno, políticas y recompensas con descuento",
+          "teoria": ["1", "2"],
+          "ejercicios": [1]
+        },
+        {
+          "n": 21,
+          "slug": "bellman-e-iteracion-de-valores",
+          "titulo": "Bellman e iteración de valores",
+          "resumen": "Calcular lo que vale cada estado, y deducir qué hacer",
+          "teoria": ["3", "4.2"],
+          "ejercicios": [3, 4]
+        },
+        {
+          "n": 22,
+          "slug": "iteracion-de-politicas",
+          "titulo": "Iteración de políticas y examen",
+          "resumen": "Evaluar, mejorar y repetir, con el ejercicio de examen",
+          "teoria": ["4.1", "4.3"],
+          "ejercicios": [1, 2, 5]
+        },
+        {
+          "n": 23,
+          "slug": "monte-carlo-y-td",
+          "titulo": "Monte Carlo y diferencias temporales",
+          "resumen": "Estimar valores a partir de la experiencia",
+          "teoria": ["5", "7"],
+          "ejercicios": [6, 7]
+        },
+        {
+          "n": 24,
+          "slug": "sarsa-y-q-learning",
+          "titulo": "SARSA y Q-learning",
+          "resumen": "Aprender a decidir: exploración y control sin modelo",
+          "teoria": ["6", "7.1", "7.2"],
+          "ejercicios": [8, 9]
+        },
+        {
+          "n": 25,
+          "slug": "aproximacion-dqn-y-politicas",
+          "titulo": "Aproximación, DQN y gradiente de políticas",
+          "resumen": "Aproximación de funciones, redes Q profundas y REINFORCE",
+          "teoria": ["8", "9", "10"],
+          "ejercicios": [10]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "titulo": "Deep learning",
+      "resumen": "Redes densas, convolucionales y recurrentes",
+      "clases": [
+        {
+          "n": 26,
+          "slug": "de-la-neurona-a-la-red",
+          "titulo": "Redes neuronales: de la neurona a la red",
+          "resumen": "Umbral, pesos, el problema XOR y las capas ocultas",
+          "teoria": ["1", "2"],
+          "ejercicios": [8]
+        },
+        {
+          "n": 27,
+          "slug": "retropropagacion",
+          "titulo": "Retropropagación paso a paso",
+          "resumen": "Cómo aprende una red: la regla de la cadena, con números",
+          "teoria": ["3.1", "3.2", "3.3"],
+          "ejercicios": [11, 12, 16]
+        },
+        {
+          "n": 28,
+          "slug": "entrenar-redes",
+          "titulo": "Entrenar redes: optimizadores, dropout y Keras",
+          "resumen": "Lotes, optimizadores, inicialización, sobreajuste y Keras",
+          "teoria": ["3.4", "3.5", "3.6", "3.7", "3.8"],
+          "ejercicios": [2, 17]
+        },
+        {
+          "n": 29,
+          "slug": "la-convolucion",
+          "titulo": "Redes convolucionales: la convolución",
+          "resumen": "Filtros, mapas de características, relleno, paso y agrupación",
+          "teoria": ["4", "5"],
+          "ejercicios": [7, 13, 14]
+        },
+        {
+          "n": 30,
+          "slug": "cnn-completas",
+          "titulo": "CNN completas: el ejercicio de las ballenas",
+          "resumen": "Montar una CNN completa, contar formas y parámetros",
+          "teoria": ["6"],
+          "ejercicios": [4, 5, 6, 9]
+        },
+        {
+          "n": 31,
+          "slug": "rnn",
+          "titulo": "Redes recurrentes, RNN",
+          "resumen": "Secuencias, estado oculto, tipos de problema y memoria",
+          "teoria": ["7"],
+          "ejercicios": [1, 15]
+        },
+        {
+          "n": 32,
+          "slug": "lstm-gru-y-embeddings",
+          "titulo": "LSTM, GRU, embeddings y redes bidireccionales",
+          "resumen": "Puertas, diccionarios, embeddings y redes bidireccionales",
+          "teoria": ["8", "9", "10"],
+          "ejercicios": [3, 10]
+        }
+      ]
+    }
+  ]
+}

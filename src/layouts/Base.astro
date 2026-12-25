@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import { asignaturas, url } from '../lib/asignaturas';
+interface Props { titulo?: string; descripcion?: string; asignatura?: string }
+const { titulo, descripcion = 'Vídeos, teoría y ejercicios resueltos, ordenados por temas.', asignatura } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo ? `${titulo} | Apuntes de tercero` : 'Apuntes de tercero'}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href={url('icono.svg')} />
+    <script is:inline>
+      document.documentElement.dataset.tema =
+        localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+    </script>
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Ir al contenido</a>
+    <header class="cabecera">
+      <nav aria-label="Principal">
+        <a class="marca" href={url('')}>Apuntes de tercero</a>
+        {asignaturas.map((a) => <a href={url(`${a.id}/`)} title={a.nombre} aria-current={asignatura === a.id ? 'true' : undefined}>{a.siglas}</a>)}
+        <a class="fin" href={url('buscar/')}>Buscar</a>
+        <button type="button" id="cambiar-tema" aria-label="Cambiar entre modo claro y oscuro">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg>
+        </button>
+      </nav>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="pie">Material de estudio propio. Puede contener errores: ante la duda, manda lo que diga el profesorado.</footer>
+    <script>
+      document.getElementById('cambiar-tema')!.addEventListener('click', () => {
+        const raiz = document.documentElement;
+        raiz.dataset.tema = raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+        localStorage.setItem('tema', raiz.dataset.tema);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+---
+import { url, dos, minutos, documento, type Asignatura } from '../lib/asignaturas';
+interface Props { asignatura: Asignatura }
+const { asignatura: a } = Astro.props;
+---
+<div class="cuadricula" data-asignatura={a.id}>
+  {a.temas.map((t) => (
+    <section class="fila">
+      <h3><a href={url(`${a.id}/#tema-${t.n}`)}><span class="oculto">Tema </span>{t.n}. {t.titulo}</a></h3>
+      <p class="docs">
+        {documento(a, t, 'teoria') && <a href={url(`${a.id}/tema-${t.n}/teoria/`)} aria-label={`Teoría del tema ${t.n}`}>Teoría</a>}
+        {documento(a, t, 'ejercicios') && <a href={url(`${a.id}/tema-${t.n}/ejercicios/`)} aria-label={`Ejercicios del tema ${t.n}`}>Ejercicios</a>}
+      </p>
+      <ol>
+        {t.clases.map((c) => (
+          <li><a href={url(`${a.id}/clases/${c.slug}/`)} data-clase={c.slug} data-titulo={`Clase ${c.n}: ${c.titulo}, ${minutos(a.videos[c.n]?.segundos)}`} aria-label={`Clase ${c.n}: ${c.titulo}`}>{dos(c.n)}</a></li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <p class="leyenda" aria-hidden="true">Cada casilla es una clase en vídeo. Se rellena según la vas viendo.</p>
+</div>
+
+<style>
+  .cuadricula {
+    --c: var(--lado);
+    background-image: linear-gradient(var(--cuadro) 1px, transparent 1px), linear-gradient(90deg, var(--cuadro) 1px, transparent 1px);
+    background-size: var(--c) var(--c);
+    background-position: -1px -1px;
+    border: 1px solid var(--cuadro);
+    padding: var(--c);
+  }
+  .fila { display: grid; grid-template-columns: calc(var(--c) * 14) calc(var(--c) * 8) auto; min-height: calc(var(--c) * 3); align-items: start; }
+  h3, .docs { margin: 0; font: 650 1.0625rem/calc(var(--c) * 2) var(--ui); }
+  h3 { white-space: nowrap; }
+  h3 a { color: var(--tinta); text-decoration: none; background: var(--papel); padding: 0.2rem 0.35rem 0.2rem 0; }
+  h3 a:hover { color: var(--boli); text-decoration: underline; }
+  .docs { font-weight: 500; word-spacing: 0; }
+  .docs a { background: var(--papel); padding: 0.2rem 0.35rem; }
+  .docs a:first-child { margin-left: -0.35rem; }
+  .docs a + a { margin-left: 0.4rem; }
+  ol { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0 1px 1px 0; }
+  li { width: calc(var(--c) * 2); height: calc(var(--c) * 2); }
+  li a {
+    display: grid; place-items: center; width: calc(100% + 1px); height: calc(100% + 1px); margin: -1px 0 0 -1px;
+    border: 1.5px solid var(--boli); color: var(--boli); font: 650 1.0625rem/1 var(--ui); font-variant-numeric: tabular-nums; text-decoration: none;
+    background: linear-gradient(var(--relleno, transparent), var(--relleno, transparent)) bottom / 100% calc(var(--f, 0) * 100%) no-repeat, var(--papel);
+    --relleno: var(--amarillo);
+  }
+  li a.visto { --relleno: var(--boli); color: var(--sobre-boli); box-shadow: inset 0 0 0 1.5px var(--papel); }
+  li a:hover, li a:focus-visible { position: relative; outline: 3px solid var(--boli); outline-offset: 0; }
+  .leyenda { margin: 0; font: 500 1rem/var(--c) var(--ui); color: var(--tinta-2); min-height: var(--c); width: fit-content; background: var(--papel); }
+  @media (max-width: 76rem) { .fila { grid-template-columns: calc(var(--c) * 14) 1fr; padding-bottom: var(--c); } ol { grid-column: 1 / -1; } }
+  @media (max-width: 40rem) {
+    .cuadricula { margin-inline: -1rem; border-inline: 0; padding: var(--c) 1rem; }
+    .fila { grid-template-columns: 1fr; }
+    h3 { white-space: normal; line-height: var(--c); }
+  }
+</style>
+
+<script>
+  import { leer } from '../lib/progreso';
+  for (const caja of document.querySelectorAll<HTMLElement>('.cuadricula')) {
+    const avance = leer(caja.dataset.asignatura!);
+    const leyenda = caja.querySelector('.leyenda')!;
+    const inicial = leyenda.textContent;
+    for (const casilla of caja.querySelectorAll<HTMLElement>('[data-clase]')) {
+      const f = avance[casilla.dataset.clase!]?.f ?? 0;
+      casilla.style.setProperty('--f', String(f >= 0.95 ? 1 : f));
+      casilla.classList.toggle('visto', f >= 0.95);
+      const nombrar = () => (leyenda.textContent = casilla.dataset.titulo!);
+      const callar = () => (leyenda.textContent = inicial);
+      casilla.addEventListener('mouseenter', nombrar);
+      casilla.addEventListener('focus', nombrar);
+      casilla.addEventListener('mouseleave', callar);
+      casilla.addEventListener('blur', callar);
+    }
+  }
+</script>

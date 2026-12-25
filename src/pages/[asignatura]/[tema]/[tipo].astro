@@ -1,0 +1,86 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { asignaturas, documento, url } from '../../../lib/asignaturas';
+const TIPOS = { teoria: 'Teoría', ejercicios: 'Ejercicios' } as const;
+export const getStaticPaths = () => asignaturas.flatMap((a) => a.temas.flatMap((t) =>
+  (['teoria', 'ejercicios'] as const).filter((tipo) => documento(a, t, tipo)).map((tipo) => ({
+    params: { asignatura: a.id, tema: `tema-${t.n}`, tipo }, props: { a, t, tipo },
+  }))));
+const { a, t, tipo } = Astro.props;
+const doc = documento(a, t, tipo);
+const { Content } = doc;
+const titulos = doc.getHeadings().filter((h: any) => h.depth === 2 || (tipo === 'ejercicios' && h.depth === 3));
+const sig = tipo === 'teoria' && documento(a, t, 'ejercicios')
+  ? { href: url(`${a.id}/tema-${t.n}/ejercicios/`), texto: `Ejercicios del tema ${t.n}` }
+  : a.temas.filter((x) => x.n === t.n + 1).map((x) => ({ href: url(`${a.id}/tema-${x.n}/teoria/`), texto: `Tema ${x.n}. ${x.titulo}` }))[0];
+---
+<Base titulo={`${TIPOS[tipo]}: ${t.titulo}`} asignatura={a.id}>
+  <div class="pagina lectura">
+    <aside class="indice">
+      <details open>
+        <summary>En esta página</summary>
+        <nav aria-label="En esta página"><ul>
+          {titulos.map((h: any) => <li class:list={{ parte: /^(Parte|Bloque) /.test(h.text) }}><a href={`#${h.slug}`}>{h.text.replace(/^Ejercicio (\d+)/, '$1').replace(/ \([^)]*\)$/, '')}</a></li>)}
+        </ul></nav>
+      </details>
+    </aside>
+    <header data-pagefind-body>
+      <h1>{TIPOS[tipo]}: {t.titulo.replace(/^./, (l) => (t.titulo.startsWith('Python') ? l : l.toLowerCase()))}</h1>
+      <div class="pestanas" data-pagefind-ignore>
+        {(['teoria', 'ejercicios'] as const).filter((x) => documento(a, t, x)).map((x) => <a class="boton" aria-current={x === tipo ? 'page' : undefined} href={url(`${a.id}/tema-${t.n}/${x}/`)}>{TIPOS[x]}</a>)}
+        <a class="boton" href={url(`${a.id}/#tema-${t.n}`)}>Vídeos</a>
+        {tipo === 'ejercicios' && <button class="boton" id="todas" type="button">Mostrar todas las soluciones</button>}
+      </div>
+    </header>
+    <article class="apuntes" data-pagefind-body data-documento={`${a.id}/tema-${t.n}/${tipo}`}><Content /></article>
+    {sig && <p class="siguiente"><span>Siguiente</span><a href={sig.href}>{sig.texto}</a></p>}
+  </div>
+</Base>
+
+<script>
+  const indice = document.querySelector<HTMLDetailsElement>('.indice details')!;
+  if (matchMedia('(max-width: 60rem)').matches) indice.open = false;
+
+  // Marca en el índice el apartado que se está leyendo.
+  const enlaces = new Map([...document.querySelectorAll<HTMLAnchorElement>('.indice a')].map((e) => [decodeURIComponent(e.hash.slice(1)), e]));
+  const apartados = [...enlaces.keys()].map((id) => document.getElementById(id)!).filter(Boolean);
+  let actual: HTMLAnchorElement | undefined;
+  const marcar = () => {
+    const nuevo = enlaces.get((apartados.filter((e) => e.getBoundingClientRect().top < 140).at(-1) ?? apartados[0])?.id);
+    if (nuevo === actual) return;
+    actual?.removeAttribute('aria-current');
+    nuevo?.setAttribute('aria-current', 'true');
+    actual = nuevo;
+    const caja = document.querySelector<HTMLElement>('.indice')!;
+    if (nuevo && caja.scrollHeight > caja.clientHeight) caja.scrollTop = nuevo.offsetTop - caja.clientHeight / 2;
+  };
+  addEventListener('scroll', marcar, { passive: true });
+  marcar();
+
+  const soluciones = [...document.querySelectorAll<HTMLDetailsElement>('.solucion')];
+  const todas = document.getElementById('todas');
+  todas?.addEventListener('click', () => {
+    const abrir = soluciones.some((s) => !s.open);
+    soluciones.forEach((s) => (s.open = abrir));
+    todas.textContent = abrir ? 'Ocultar todas las soluciones' : 'Mostrar todas las soluciones';
+  });
+  // Al imprimir o guardar como PDF salen todas las soluciones.
+  let cerradas: HTMLDetailsElement[] = [];
+  addEventListener('beforeprint', () => { cerradas = soluciones.filter((s) => !s.open); cerradas.forEach((s) => (s.open = true)); });
+  addEventListener('afterprint', () => cerradas.forEach((s) => (s.open = false)));
+
+  // Listas de repaso: las casillas se pueden marcar y se recuerdan en este navegador.
+  const documento = document.querySelector<HTMLElement>('[data-documento]')!.dataset.documento!;
+  const clave = `repaso:${documento}`;
+  const marcadas = new Set<string>(JSON.parse(localStorage.getItem(clave) || '[]'));
+  for (const casilla of document.querySelectorAll<HTMLInputElement>('.task-list-item input')) {
+    const texto = casilla.parentElement!.textContent!.trim();
+    casilla.disabled = false;
+    casilla.checked = marcadas.has(texto);
+    casilla.setAttribute('aria-label', texto);
+    casilla.addEventListener('change', () => {
+      casilla.checked ? marcadas.add(texto) : marcadas.delete(texto);
+      localStorage.setItem(clave, JSON.stringify([...marcadas]));
+    });
+  }
+</script>

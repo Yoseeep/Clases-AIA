@@ -1,0 +1,1822 @@
+{
+ "1": {
+  "segundos": 723,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 25,
+    "titulo": "Qué vamos a aprender"
+   },
+   {
+    "inicio": 72,
+    "titulo": "¿Por qué no usar listas?"
+   },
+   {
+    "inicio": 152,
+    "titulo": "La forma de un array"
+   },
+   {
+    "inicio": 238,
+    "titulo": "Las cuatro preguntas de un array"
+   },
+   {
+    "inicio": 289,
+    "titulo": "Crear arrays"
+   },
+   {
+    "inicio": 332,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 367,
+    "titulo": "Operar con arrays"
+   },
+   {
+    "inicio": 450,
+    "titulo": "El producto matricial, bien entendido"
+   },
+   {
+    "inicio": 507,
+    "titulo": "Los ejes"
+   },
+   {
+    "inicio": 573,
+    "titulo": "Ejes con un caso real"
+   },
+   {
+    "inicio": 624,
+    "titulo": "Ejercicio 1 del boletín: escalar entre 0 y 1"
+   },
+   {
+    "inicio": 686,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "2": {
+  "segundos": 714,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 23,
+    "titulo": "Indexar y cortar"
+   },
+   {
+    "inicio": 87,
+    "titulo": "Vistas y copias: por qué importa"
+   },
+   {
+    "inicio": 141,
+    "titulo": "Máscaras booleanas"
+   },
+   {
+    "inicio": 206,
+    "titulo": "Máscaras para modificar"
+   },
+   {
+    "inicio": 263,
+    "titulo": "Broadcasting"
+   },
+   {
+    "inicio": 347,
+    "titulo": "Broadcasting en las dos direcciones"
+   },
+   {
+    "inicio": 399,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 432,
+    "titulo": "Ejercicio: estandarizar por columnas"
+   },
+   {
+    "inicio": 495,
+    "titulo": "Ejercicio 5: unos en el borde"
+   },
+   {
+    "inicio": 533,
+    "titulo": "Ejercicio 8: el tablero de ajedrez"
+   },
+   {
+    "inicio": 570,
+    "titulo": "Ejercicio: el punto más cercano"
+   },
+   {
+    "inicio": 620,
+    "titulo": "Ejercicio 12: ordenar unos datos según otros"
+   },
+   {
+    "inicio": 678,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "3": {
+  "segundos": 536,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 21,
+    "titulo": "El DataFrame"
+   },
+   {
+    "inicio": 90,
+    "titulo": "Primer vistazo a los datos"
+   },
+   {
+    "inicio": 129,
+    "titulo": "loc e iloc"
+   },
+   {
+    "inicio": 177,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 206,
+    "titulo": "Filtrar y crear columnas"
+   },
+   {
+    "inicio": 235,
+    "titulo": "Ejercicio 3 del boletín: la nota final"
+   },
+   {
+    "inicio": 300,
+    "titulo": "Valores que faltan"
+   },
+   {
+    "inicio": 352,
+    "titulo": "Agrupar: groupby"
+   },
+   {
+    "inicio": 410,
+    "titulo": "Más allá de la media"
+   },
+   {
+    "inicio": 460,
+    "titulo": "Unir dos tablas: merge"
+   },
+   {
+    "inicio": 507,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "4": {
+  "segundos": 535,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 22,
+    "titulo": "Los datos: tres tipos de iris"
+   },
+   {
+    "inicio": 74,
+    "titulo": "Una gráfica vale más"
+   },
+   {
+    "inicio": 109,
+    "titulo": "¿Qué se ve en el iris?"
+   },
+   {
+    "inicio": 153,
+    "titulo": "scikit-learn: siempre lo mismo"
+   },
+   {
+    "inicio": 225,
+    "titulo": "Entrenar y evaluar por separado"
+   },
+   {
+    "inicio": 309,
+    "titulo": "Escalar sin hacer trampas"
+   },
+   {
+    "inicio": 364,
+    "titulo": "El iris, paso a paso"
+   },
+   {
+    "inicio": 417,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 455,
+    "titulo": "Pipelines y búsqueda"
+   },
+   {
+    "inicio": 505,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "5": {
+  "segundos": 745,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 25,
+    "titulo": "Aprendizaje supervisado"
+   },
+   {
+    "inicio": 86,
+    "titulo": "El problema"
+   },
+   {
+    "inicio": 131,
+    "titulo": "El modelo: una recta"
+   },
+   {
+    "inicio": 196,
+    "titulo": "De una variable a muchas"
+   },
+   {
+    "inicio": 274,
+    "titulo": "Medir el error"
+   },
+   {
+    "inicio": 344,
+    "titulo": "Calculemos un error a mano"
+   },
+   {
+    "inicio": 428,
+    "titulo": "La pérdida es una superficie"
+   },
+   {
+    "inicio": 485,
+    "titulo": "Deducimos las fórmulas"
+   },
+   {
+    "inicio": 536,
+    "titulo": "La solución exacta"
+   },
+   {
+    "inicio": 598,
+    "titulo": "Comprobar que está bien"
+   },
+   {
+    "inicio": 652,
+    "titulo": "¿Y con muchas variables?"
+   },
+   {
+    "inicio": 712,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "6": {
+  "segundos": 841,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 29,
+    "titulo": "La idea: bajar la montaña a ciegas"
+   },
+   {
+    "inicio": 78,
+    "titulo": "Un solo peso, con números"
+   },
+   {
+    "inicio": 164,
+    "titulo": "La tasa de aprendizaje"
+   },
+   {
+    "inicio": 239,
+    "titulo": "La regla de actualización"
+   },
+   {
+    "inicio": 295,
+    "titulo": "Con los datos de las temperaturas"
+   },
+   {
+    "inicio": 390,
+    "titulo": "Por qué hay que escalar"
+   },
+   {
+    "inicio": 447,
+    "titulo": "Batch, estocástico y mini-batch"
+   },
+   {
+    "inicio": 541,
+    "titulo": "Ejercicio: una época de SGD"
+   },
+   {
+    "inicio": 647,
+    "titulo": "El mismo ejercicio, con mini-batch"
+   },
+   {
+    "inicio": 756,
+    "titulo": "¿Cuándo parar?"
+   },
+   {
+    "inicio": 810,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "7": {
+  "segundos": 646,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 22,
+    "titulo": "Un modelo cada vez más flexible"
+   },
+   {
+    "inicio": 97,
+    "titulo": "La curva que hay que saber dibujar"
+   },
+   {
+    "inicio": 166,
+    "titulo": "Sesgo y varianza"
+   },
+   {
+    "inicio": 218,
+    "titulo": "La pista: pesos enormes"
+   },
+   {
+    "inicio": 277,
+    "titulo": "L2 y L1"
+   },
+   {
+    "inicio": 342,
+    "titulo": "Por qué lasso pone pesos a cero"
+   },
+   {
+    "inicio": 423,
+    "titulo": "La imagen del rombo"
+   },
+   {
+    "inicio": 482,
+    "titulo": "Cómo se elige lambda"
+   },
+   {
+    "inicio": 547,
+    "titulo": "En la práctica"
+   },
+   {
+    "inicio": 584,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 620,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "8": {
+  "segundos": 564,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 29,
+    "titulo": "Clasificar es trazar una frontera"
+   },
+   {
+    "inicio": 79,
+    "titulo": "Leer una frontera, con números"
+   },
+   {
+    "inicio": 147,
+    "titulo": "El perceptrón"
+   },
+   {
+    "inicio": 218,
+    "titulo": "Un entrenamiento completo"
+   },
+   {
+    "inicio": 301,
+    "titulo": "Hasta que no falle ninguno"
+   },
+   {
+    "inicio": 358,
+    "titulo": "El perceptrón en marcha"
+   },
+   {
+    "inicio": 405,
+    "titulo": "Lo que no puede aprender: XOR"
+   },
+   {
+    "inicio": 482,
+    "titulo": "Decisiones que hay que tomar"
+   },
+   {
+    "inicio": 533,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "9": {
+  "segundos": 732,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 25,
+    "titulo": "Por qué queremos probabilidades"
+   },
+   {
+    "inicio": 77,
+    "titulo": "La sigmoide"
+   },
+   {
+    "inicio": 129,
+    "titulo": "¿Qué significan los pesos?"
+   },
+   {
+    "inicio": 191,
+    "titulo": "Medir el error: la entropía cruzada"
+   },
+   {
+    "inicio": 248,
+    "titulo": "De dónde sale esa fórmula"
+   },
+   {
+    "inicio": 315,
+    "titulo": "La regla de actualización"
+   },
+   {
+    "inicio": 363,
+    "titulo": "Ejercicio de examen (2023)"
+   },
+   {
+    "inicio": 477,
+    "titulo": "Repaso del ejercicio: dónde se falla"
+   },
+   {
+    "inicio": 551,
+    "titulo": "Más de dos clases: softmax"
+   },
+   {
+    "inicio": 602,
+    "titulo": "La pérdida con softmax"
+   },
+   {
+    "inicio": 671,
+    "titulo": "En scikit-learn"
+   },
+   {
+    "inicio": 697,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "10": {
+  "segundos": 533,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 26,
+    "titulo": "k vecinos más cercanos"
+   },
+   {
+    "inicio": 86,
+    "titulo": "Un ejemplo a mano"
+   },
+   {
+    "inicio": 149,
+    "titulo": "Votar con peso"
+   },
+   {
+    "inicio": 193,
+    "titulo": "Las distancias y su trampa"
+   },
+   {
+    "inicio": 247,
+    "titulo": "El mismo caso, escalado"
+   },
+   {
+    "inicio": 298,
+    "titulo": "La frontera de k vecinos"
+   },
+   {
+    "inicio": 358,
+    "titulo": "Elegir k"
+   },
+   {
+    "inicio": 394,
+    "titulo": "También sirve para regresión"
+   },
+   {
+    "inicio": 427,
+    "titulo": "Ventajas, inconvenientes y dimensión"
+   },
+   {
+    "inicio": 473,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 506,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "11": {
+  "segundos": 658,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 22,
+    "titulo": "Árboles de decisión"
+   },
+   {
+    "inicio": 58,
+    "titulo": "¿Cómo se elige la pregunta?"
+   },
+   {
+    "inicio": 136,
+    "titulo": "Crecer hasta memorizar"
+   },
+   {
+    "inicio": 209,
+    "titulo": "La sabiduría de la multitud"
+   },
+   {
+    "inicio": 243,
+    "titulo": "La cuenta, con tres modelos"
+   },
+   {
+    "inicio": 311,
+    "titulo": "Bagging y Random Forest"
+   },
+   {
+    "inicio": 362,
+    "titulo": "Boletín 7: votar en un bosque"
+   },
+   {
+    "inicio": 446,
+    "titulo": "Los mandos de un Random Forest"
+   },
+   {
+    "inicio": 487,
+    "titulo": "Boosting"
+   },
+   {
+    "inicio": 535,
+    "titulo": "Boosting con números"
+   },
+   {
+    "inicio": 592,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 623,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "12": {
+  "segundos": 535,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 26,
+    "titulo": "Máquinas de vectores soporte"
+   },
+   {
+    "inicio": 90,
+    "titulo": "Las cuentas del margen"
+   },
+   {
+    "inicio": 154,
+    "titulo": "Cuando hay puntos mezclados"
+   },
+   {
+    "inicio": 211,
+    "titulo": "El mando C, en imágenes"
+   },
+   {
+    "inicio": 251,
+    "titulo": "El truco del kernel"
+   },
+   {
+    "inicio": 359,
+    "titulo": "Gamma: hasta dónde llega un punto"
+   },
+   {
+    "inicio": 424,
+    "titulo": "Qué kernel usar"
+   },
+   {
+    "inicio": 470,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 501,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "13": {
+  "segundos": 638,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 23,
+    "titulo": "La bolsa de palabras"
+   },
+   {
+    "inicio": 76,
+    "titulo": "Construir los vectores paso a paso"
+   },
+   {
+    "inicio": 149,
+    "titulo": "No todas las palabras valen igual"
+   },
+   {
+    "inicio": 212,
+    "titulo": "El idf de los animales"
+   },
+   {
+    "inicio": 281,
+    "titulo": "Boletín 8: k vecinos con textos"
+   },
+   {
+    "inicio": 361,
+    "titulo": "Un buscador: tres documentos y una consulta"
+   },
+   {
+    "inicio": 419,
+    "titulo": "La similitud del coseno"
+   },
+   {
+    "inicio": 504,
+    "titulo": "Por qué el coseno, y no la distancia"
+   },
+   {
+    "inicio": 558,
+    "titulo": "Mejoras y límites"
+   },
+   {
+    "inicio": 607,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "14": {
+  "segundos": 615,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 23,
+    "titulo": "El teorema de Bayes, sin fórmulas"
+   },
+   {
+    "inicio": 70,
+    "titulo": "El ejemplo que engaña a todos"
+   },
+   {
+    "inicio": 136,
+    "titulo": "De ahí, a clasificar"
+   },
+   {
+    "inicio": 207,
+    "titulo": "Naive Bayes: la suposición ingenua"
+   },
+   {
+    "inicio": 290,
+    "titulo": "Ejercicio 9 del boletín"
+   },
+   {
+    "inicio": 375,
+    "titulo": "¿Y la probabilidad exacta?"
+   },
+   {
+    "inicio": 416,
+    "titulo": "Ejercicio 8 del boletín"
+   },
+   {
+    "inicio": 489,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 515,
+    "titulo": "Un truco práctico: logaritmos"
+   },
+   {
+    "inicio": 545,
+    "titulo": "Cuándo usarlo"
+   },
+   {
+    "inicio": 582,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "15": {
+  "segundos": 717,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 23,
+    "titulo": "Dónde estamos"
+   },
+   {
+    "inicio": 59,
+    "titulo": "Los datos reales están sucios"
+   },
+   {
+    "inicio": 85,
+    "titulo": "Problema 1: valores ausentes"
+   },
+   {
+    "inicio": 119,
+    "titulo": "Ejercicio 1 del boletín"
+   },
+   {
+    "inicio": 196,
+    "titulo": "Rellenar tiene un precio"
+   },
+   {
+    "inicio": 254,
+    "titulo": "Problema 2: valores atípicos"
+   },
+   {
+    "inicio": 322,
+    "titulo": "Problema 3: las escalas"
+   },
+   {
+    "inicio": 400,
+    "titulo": "Ejercicio 2: ahora el peso"
+   },
+   {
+    "inicio": 503,
+    "titulo": "Escalar sin hacer trampa"
+   },
+   {
+    "inicio": 563,
+    "titulo": "Problema 4: las categorías"
+   },
+   {
+    "inicio": 615,
+    "titulo": "Todo junto, en orden"
+   },
+   {
+    "inicio": 660,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 687,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "16": {
+  "segundos": 820,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 23,
+    "titulo": "La maldición de la dimensión"
+   },
+   {
+    "inicio": 53,
+    "titulo": "Variables que dicen lo mismo"
+   },
+   {
+    "inicio": 94,
+    "titulo": "PCA: la idea"
+   },
+   {
+    "inicio": 143,
+    "titulo": "¿Por qué la varianza?"
+   },
+   {
+    "inicio": 195,
+    "titulo": "PCA paso a paso"
+   },
+   {
+    "inicio": 245,
+    "titulo": "¿De dónde salen los autovectores?"
+   },
+   {
+    "inicio": 287,
+    "titulo": "Ejercicio 3 del boletín"
+   },
+   {
+    "inicio": 380,
+    "titulo": "Y el segundo vector"
+   },
+   {
+    "inicio": 440,
+    "titulo": "Ida y vuelta: ¿cuánto se pierde?"
+   },
+   {
+    "inicio": 486,
+    "titulo": "Un ejemplo completo"
+   },
+   {
+    "inicio": 596,
+    "titulo": "¿Cuántas componentes?"
+   },
+   {
+    "inicio": 635,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 669,
+    "titulo": "Cuándo usar PCA y cuándo no"
+   },
+   {
+    "inicio": 733,
+    "titulo": "Dos preguntas de examen"
+   },
+   {
+    "inicio": 787,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "17": {
+  "segundos": 790,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 24,
+    "titulo": "El examen con las preguntas repetidas"
+   },
+   {
+    "inicio": 78,
+    "titulo": "El método holdout"
+   },
+   {
+    "inicio": 136,
+    "titulo": "¿Por qué hace falta un tercer conjunto?"
+   },
+   {
+    "inicio": 210,
+    "titulo": "Entrenamiento, validación y prueba"
+   },
+   {
+    "inicio": 268,
+    "titulo": "La curva que hay que saber leer"
+   },
+   {
+    "inicio": 318,
+    "titulo": "Validación cruzada"
+   },
+   {
+    "inicio": 384,
+    "titulo": "Ejercicio 5 del boletín"
+   },
+   {
+    "inicio": 463,
+    "titulo": "Ejercicio 6: ¿holdout o cruzada?"
+   },
+   {
+    "inicio": 545,
+    "titulo": "No es un método para aprender"
+   },
+   {
+    "inicio": 588,
+    "titulo": "Todo junto: búsqueda en rejilla"
+   },
+   {
+    "inicio": 652,
+    "titulo": "Variantes: dejar uno fuera y bootstrap"
+   },
+   {
+    "inicio": 722,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 754,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "18": {
+  "segundos": 631,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 24,
+    "titulo": "Un 99 % que no sirve para nada"
+   },
+   {
+    "inicio": 70,
+    "titulo": "Los cuatro casos posibles"
+   },
+   {
+    "inicio": 133,
+    "titulo": "La matriz de confusión"
+   },
+   {
+    "inicio": 186,
+    "titulo": "Precisión y recall"
+   },
+   {
+    "inicio": 236,
+    "titulo": "No se puede tener todo"
+   },
+   {
+    "inicio": 295,
+    "titulo": "La medida F1"
+   },
+   {
+    "inicio": 366,
+    "titulo": "Ejercicio 7 del boletín"
+   },
+   {
+    "inicio": 416,
+    "titulo": "Ejercicio 9: contar bien"
+   },
+   {
+    "inicio": 462,
+    "titulo": "Ejercicio 10: dos clasificadores"
+   },
+   {
+    "inicio": 552,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 604,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "19": {
+  "segundos": 660,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 21,
+    "titulo": "El umbral de decisión"
+   },
+   {
+    "inicio": 107,
+    "titulo": "Ejercicio 8 del boletín"
+   },
+   {
+    "inicio": 164,
+    "titulo": "La curva ROC, punto a punto"
+   },
+   {
+    "inicio": 276,
+    "titulo": "¿Y si hay pocos positivos?"
+   },
+   {
+    "inicio": 329,
+    "titulo": "Más de dos clases"
+   },
+   {
+    "inicio": 423,
+    "titulo": "Promediar las clases"
+   },
+   {
+    "inicio": 481,
+    "titulo": "Ejercicio 11: cuatro clases"
+   },
+   {
+    "inicio": 582,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 627,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "20": {
+  "segundos": 767,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 27,
+    "titulo": "Aprender a base de premios"
+   },
+   {
+    "inicio": 71,
+    "titulo": "En qué se diferencia de lo anterior"
+   },
+   {
+    "inicio": 126,
+    "titulo": "El robot en la cuadrícula"
+   },
+   {
+    "inicio": 201,
+    "titulo": "Un MDP: los cuatro ingredientes"
+   },
+   {
+    "inicio": 259,
+    "titulo": "La propiedad de Markov"
+   },
+   {
+    "inicio": 302,
+    "titulo": "Un plan no basta: políticas"
+   },
+   {
+    "inicio": 368,
+    "titulo": "El retorno: cuánto vale una partida"
+   },
+   {
+    "inicio": 451,
+    "titulo": "Qué hace el descuento"
+   },
+   {
+    "inicio": 503,
+    "titulo": "El valor de un estado"
+   },
+   {
+    "inicio": 570,
+    "titulo": "El valor de una acción: Q"
+   },
+   {
+    "inicio": 606,
+    "titulo": "La política óptima"
+   },
+   {
+    "inicio": 643,
+    "titulo": "La recompensa decide el carácter"
+   },
+   {
+    "inicio": 702,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 734,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "21": {
+  "segundos": 737,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 26,
+    "titulo": "La idea, con un pasillo"
+   },
+   {
+    "inicio": 84,
+    "titulo": "La ecuación de Bellman para una política"
+   },
+   {
+    "inicio": 142,
+    "titulo": "Problema 4 del boletín: valorar una política"
+   },
+   {
+    "inicio": 225,
+    "titulo": "Resolver el sistema"
+   },
+   {
+    "inicio": 288,
+    "titulo": "Las ecuaciones óptimas"
+   },
+   {
+    "inicio": 329,
+    "titulo": "El algoritmo de iteración de valores"
+   },
+   {
+    "inicio": 372,
+    "titulo": "Problema 5: políticas y ecuaciones"
+   },
+   {
+    "inicio": 421,
+    "titulo": "Problema 5: dos iteraciones"
+   },
+   {
+    "inicio": 498,
+    "titulo": "Verlo en la cuadrícula"
+   },
+   {
+    "inicio": 560,
+    "titulo": "De los valores a la política"
+   },
+   {
+    "inicio": 661,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 703,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "22": {
+  "segundos": 706,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 24,
+    "titulo": "La idea"
+   },
+   {
+    "inicio": 81,
+    "titulo": "El paso de mejora"
+   },
+   {
+    "inicio": 142,
+    "titulo": "Problema 6: evaluar"
+   },
+   {
+    "inicio": 213,
+    "titulo": "Problema 6: mejorar"
+   },
+   {
+    "inicio": 275,
+    "titulo": "El ejercicio de examen: leer bien"
+   },
+   {
+    "inicio": 326,
+    "titulo": "Examen: evaluar la política"
+   },
+   {
+    "inicio": 377,
+    "titulo": "Examen: mejorar la política"
+   },
+   {
+    "inicio": 435,
+    "titulo": "¿Y qué pasaría después?"
+   },
+   {
+    "inicio": 473,
+    "titulo": "Problema 3: la empresa y la publicidad"
+   },
+   {
+    "inicio": 584,
+    "titulo": "Valores contra políticas"
+   },
+   {
+    "inicio": 645,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 679,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "23": {
+  "segundos": 650,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 25,
+    "titulo": "Qué hemos perdido"
+   },
+   {
+    "inicio": 73,
+    "titulo": "Monte Carlo: jugar y hacer la media"
+   },
+   {
+    "inicio": 110,
+    "titulo": "Tres partidas del robot"
+   },
+   {
+    "inicio": 237,
+    "titulo": "El truco de ir hacia atrás"
+   },
+   {
+    "inicio": 285,
+    "titulo": "La media sobre la marcha"
+   },
+   {
+    "inicio": 361,
+    "titulo": "El problema de esperar al final"
+   },
+   {
+    "inicio": 405,
+    "titulo": "Diferencias temporales: TD"
+   },
+   {
+    "inicio": 468,
+    "titulo": "Ver cómo viaja el valor"
+   },
+   {
+    "inicio": 539,
+    "titulo": "Tres métodos frente a frente"
+   },
+   {
+    "inicio": 588,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 620,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "24": {
+  "segundos": 630,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 24,
+    "titulo": "Por qué ahora necesitamos Q"
+   },
+   {
+    "inicio": 64,
+    "titulo": "Explorar o explotar"
+   },
+   {
+    "inicio": 114,
+    "titulo": "La política épsilon voraz"
+   },
+   {
+    "inicio": 191,
+    "titulo": "SARSA"
+   },
+   {
+    "inicio": 247,
+    "titulo": "Q-learning"
+   },
+   {
+    "inicio": 297,
+    "titulo": "El mismo paso, dos respuestas"
+   },
+   {
+    "inicio": 359,
+    "titulo": "El acantilado"
+   },
+   {
+    "inicio": 422,
+    "titulo": "Q-learning desde cero, a mano"
+   },
+   {
+    "inicio": 500,
+    "titulo": "El código completo"
+   },
+   {
+    "inicio": 535,
+    "titulo": "¿Siempre funciona?"
+   },
+   {
+    "inicio": 576,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 605,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "25": {
+  "segundos": 706,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 24,
+    "titulo": "El problema de la tabla"
+   },
+   {
+    "inicio": 68,
+    "titulo": "Sustituir la tabla por una función"
+   },
+   {
+    "inicio": 123,
+    "titulo": "La regla de actualización"
+   },
+   {
+    "inicio": 166,
+    "titulo": "Un paso con números"
+   },
+   {
+    "inicio": 238,
+    "titulo": "DQN: una red que mira la pantalla"
+   },
+   {
+    "inicio": 299,
+    "titulo": "Truco 1: memoria de experiencias"
+   },
+   {
+    "inicio": 352,
+    "titulo": "Truco 2: la red objetivo"
+   },
+   {
+    "inicio": 404,
+    "titulo": "Otra familia: ajustar la política"
+   },
+   {
+    "inicio": 453,
+    "titulo": "REINFORCE"
+   },
+   {
+    "inicio": 542,
+    "titulo": "Ventajas, problemas y Actor-Critic"
+   },
+   {
+    "inicio": 608,
+    "titulo": "El mapa del tema"
+   },
+   {
+    "inicio": 642,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 670,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "26": {
+  "segundos": 620,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 22,
+    "titulo": "Por qué hace falta algo nuevo"
+   },
+   {
+    "inicio": 87,
+    "titulo": "Una neurona"
+   },
+   {
+    "inicio": 133,
+    "titulo": "La neurona como puerta lógica"
+   },
+   {
+    "inicio": 203,
+    "titulo": "Resolver XOR con dos capas"
+   },
+   {
+    "inicio": 272,
+    "titulo": "Qué hace la capa oculta"
+   },
+   {
+    "inicio": 320,
+    "titulo": "El perceptrón multicapa"
+   },
+   {
+    "inicio": 369,
+    "titulo": "Contar parámetros"
+   },
+   {
+    "inicio": 419,
+    "titulo": "Sin activación no hay red"
+   },
+   {
+    "inicio": 459,
+    "titulo": "La capa de salida depende del problema"
+   },
+   {
+    "inicio": 506,
+    "titulo": "Cuántas capas, cuántas neuronas"
+   },
+   {
+    "inicio": 555,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 586,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "27": {
+  "segundos": 668,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 22,
+    "titulo": "El problema: repartir la culpa"
+   },
+   {
+    "inicio": 73,
+    "titulo": "La regla de la cadena"
+   },
+   {
+    "inicio": 131,
+    "titulo": "Nuestra red de ejemplo"
+   },
+   {
+    "inicio": 173,
+    "titulo": "Paso 1: hacia delante"
+   },
+   {
+    "inicio": 221,
+    "titulo": "Paso 2: la pérdida"
+   },
+   {
+    "inicio": 247,
+    "titulo": "Paso 3a: el error de la salida"
+   },
+   {
+    "inicio": 318,
+    "titulo": "Paso 3b: el error viaja hacia atrás"
+   },
+   {
+    "inicio": 388,
+    "titulo": "Paso 3c: los gradientes de la primera capa"
+   },
+   {
+    "inicio": 427,
+    "titulo": "Paso 4: corregir"
+   },
+   {
+    "inicio": 501,
+    "titulo": "Repetir y repetir"
+   },
+   {
+    "inicio": 538,
+    "titulo": "El peligro: gradientes que se desvanecen"
+   },
+   {
+    "inicio": 604,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 633,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "28": {
+  "segundos": 661,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 23,
+    "titulo": "Cuántos ejemplos por paso"
+   },
+   {
+    "inicio": 76,
+    "titulo": "La tasa de aprendizaje"
+   },
+   {
+    "inicio": 104,
+    "titulo": "Momento: la bola que coge velocidad"
+   },
+   {
+    "inicio": 153,
+    "titulo": "Un ejemplo con momento"
+   },
+   {
+    "inicio": 210,
+    "titulo": "Un paso distinto para cada parámetro: Adam"
+   },
+   {
+    "inicio": 255,
+    "titulo": "Cómo empezar: la inicialización"
+   },
+   {
+    "inicio": 311,
+    "titulo": "Escalar y normalizar"
+   },
+   {
+    "inicio": 355,
+    "titulo": "Sobreajuste y parada temprana"
+   },
+   {
+    "inicio": 398,
+    "titulo": "Dropout: apagar neuronas"
+   },
+   {
+    "inicio": 451,
+    "titulo": "Más herramientas contra el sobreajuste"
+   },
+   {
+    "inicio": 504,
+    "titulo": "El código en Keras"
+   },
+   {
+    "inicio": 550,
+    "titulo": "Clásico o profundo: preguntas de examen"
+   },
+   {
+    "inicio": 605,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 636,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "29": {
+  "segundos": 628,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 22,
+    "titulo": "Por qué no vale una red normal"
+   },
+   {
+    "inicio": 88,
+    "titulo": "La convolución"
+   },
+   {
+    "inicio": 163,
+    "titulo": "Distintos filtros, distintas cosas"
+   },
+   {
+    "inicio": 201,
+    "titulo": "Por qué funciona tan bien"
+   },
+   {
+    "inicio": 253,
+    "titulo": "Relleno y paso"
+   },
+   {
+    "inicio": 309,
+    "titulo": "Practicar la fórmula"
+   },
+   {
+    "inicio": 351,
+    "titulo": "Canales y varios filtros"
+   },
+   {
+    "inicio": 399,
+    "titulo": "Contar los parámetros"
+   },
+   {
+    "inicio": 450,
+    "titulo": "Agrupación (pooling)"
+   },
+   {
+    "inicio": 510,
+    "titulo": "El ejercicio del examen"
+   },
+   {
+    "inicio": 563,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 599,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "30": {
+  "segundos": 627,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 22,
+    "titulo": "La estructura típica"
+   },
+   {
+    "inicio": 77,
+    "titulo": "El ejercicio de las ballenas"
+   },
+   {
+    "inicio": 124,
+    "titulo": "Las formas"
+   },
+   {
+    "inicio": 191,
+    "titulo": "Los parámetros"
+   },
+   {
+    "inicio": 262,
+    "titulo": "Activación e inicialización"
+   },
+   {
+    "inicio": 306,
+    "titulo": "La red de la práctica"
+   },
+   {
+    "inicio": 381,
+    "titulo": "El mismo modelo en Keras"
+   },
+   {
+    "inicio": 404,
+    "titulo": "La carrera de ImageNet"
+   },
+   {
+    "inicio": 469,
+    "titulo": "El truco de ResNet"
+   },
+   {
+    "inicio": 507,
+    "titulo": "Transferencia de aprendizaje"
+   },
+   {
+    "inicio": 559,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 597,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "31": {
+  "segundos": 504,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 20,
+    "titulo": "Cuando el orden importa"
+   },
+   {
+    "inicio": 64,
+    "titulo": "La neurona con memoria"
+   },
+   {
+    "inicio": 107,
+    "titulo": "Desplegar la red"
+   },
+   {
+    "inicio": 148,
+    "titulo": "Un ejemplo con números"
+   },
+   {
+    "inicio": 216,
+    "titulo": "Contar los parámetros"
+   },
+   {
+    "inicio": 258,
+    "titulo": "Los cuatro tipos"
+   },
+   {
+    "inicio": 346,
+    "titulo": "Entrenar a través del tiempo"
+   },
+   {
+    "inicio": 395,
+    "titulo": "El problema de la memoria corta"
+   },
+   {
+    "inicio": 445,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 474,
+    "titulo": "Resumen"
+   }
+  ]
+ },
+ "32": {
+  "segundos": 644,
+  "subtitulos": true,
+  "capitulos": [
+   {
+    "inicio": 0,
+    "titulo": "Presentación"
+   },
+   {
+    "inicio": 21,
+    "titulo": "La idea: una libreta"
+   },
+   {
+    "inicio": 78,
+    "titulo": "La LSTM, puerta a puerta"
+   },
+   {
+    "inicio": 130,
+    "titulo": "Una LSTM con números"
+   },
+   {
+    "inicio": 174,
+    "titulo": "La GRU"
+   },
+   {
+    "inicio": 237,
+    "titulo": "Contar parámetros"
+   },
+   {
+    "inicio": 281,
+    "titulo": "De texto a números: el diccionario"
+   },
+   {
+    "inicio": 344,
+    "titulo": "Embeddings: palabras con significado"
+   },
+   {
+    "inicio": 411,
+    "titulo": "Redes bidireccionales"
+   },
+   {
+    "inicio": 456,
+    "titulo": "Apilar capas, y el código"
+   },
+   {
+    "inicio": 496,
+    "titulo": "Las preguntas del examen"
+   },
+   {
+    "inicio": 539,
+    "titulo": "Más allá, y el final del curso"
+   },
+   {
+    "inicio": 589,
+    "titulo": "Para y piensa"
+   },
+   {
+    "inicio": 618,
+    "titulo": "Resumen"
+   }
+  ]
+ }
+}
