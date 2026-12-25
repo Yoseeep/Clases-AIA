@@ -1,0 +1,421 @@
+WEBVTT
+
+00:00.120 --> 00:04.945
+Hola a todos. Hasta ahora hemos perseguido el error más pequeño posible.
+
+00:04.945 --> 00:09.166
+Hoy vamos a descubrir que eso, llevado al extremo, es un error.
+
+00:09.166 --> 00:14.527
+Es la clase más conceptual del tema, y quizá la más importante de la asignatura,
+
+00:14.527 --> 00:19.955
+porque el sobreajuste aparece en todos los modelos que veremos, desde los árboles
+
+00:19.955 --> 00:21.027
+hasta las redes.
+
+00:22.353 --> 00:28.206
+Tengo diez puntos. Por debajo hay una tendencia real, pero cada medida lleva un poco
+
+00:28.206 --> 00:31.620
+de ruido, como pasa siempre con los datos reales.
+
+00:32.220 --> 00:35.464
+Probemos con una recta, un polinomio de grado uno.
+
+00:35.464 --> 00:40.785
+Se queda claramente corta. No puede doblarse, y los datos suben, bajan y vuelven a
+
+00:40.785 --> 00:44.353
+subir. Comete errores grandes en casi todos los puntos.
+
+00:44.953 --> 00:50.460
+Subamos a grado tres. Ahora la curva puede girar dos veces, y sigue muy bien la
+
+00:50.460 --> 00:56.036
+forma de los datos. No pasa exactamente por los puntos, pero capta la tendencia.
+
+00:56.636 --> 01:02.044
+¿Y si seguimos? Con grado nueve tenemos diez coeficientes para diez puntos.
+
+01:02.044 --> 01:05.937
+Podemos pasar exactamente por todos. El error es cero.
+
+01:05.937 --> 01:07.163
+¡Perfecto! ¿O no?
+
+01:07.763 --> 01:10.974
+Mirad cómo se retuerce, sobre todo en los extremos.
+
+01:10.974 --> 01:14.499
+Entre un punto y el siguiente hace excursiones absurdas.
+
+01:14.499 --> 01:19.221
+No ha entendido la tendencia. Ha memorizado los puntos, con ruido incluido.
+
+01:19.821 --> 01:25.994
+Y ahora, la prueba de fuego: datos nuevos, del mismo fenómeno, que ningún modelo ha
+
+01:25.994 --> 01:30.456
+visto. En verde, el error del grado tres con ellos es 0,083.
+
+01:30.456 --> 01:36.629
+El del grado nueve, 0,23. Casi el triple. El modelo perfecto es el peor de los dos.
+
+01:37.953 --> 01:42.918
+Hagámoslo con todos los grados, del cero al nueve, y dibujemos dos curvas.
+
+01:42.918 --> 01:46.205
+En azul, el error con los datos de entrenamiento.
+
+01:46.205 --> 01:51.439
+Baja siempre. Cuanto más flexible es el modelo, mejor se ajusta a lo que ya ha
+
+01:51.439 --> 01:51.841
+visto.
+
+01:52.441 --> 01:57.577
+En rojo, el error con datos nuevos. Al principio baja también, porque el modelo va
+
+01:57.577 --> 02:00.771
+captando la tendencia. Toca fondo en el grado tres.
+
+02:00.771 --> 02:02.900
+Y a partir de ahí, vuelve a subir.
+
+02:03.500 --> 02:08.462
+A la izquierda, los dos errores son altos: el modelo es demasiado simple.
+
+02:08.462 --> 02:14.103
+Es el subajuste. A la derecha, el de entrenamiento es bajo, pero el de datos nuevos
+
+02:14.103 --> 02:17.569
+es alto, y la distancia entre las dos curvas crece.
+
+02:17.569 --> 02:18.792
+Es el sobreajuste.
+
+02:19.392 --> 02:23.119
+Esta gráfica cae en todos los exámenes, de una forma u otra.
+
+02:23.119 --> 02:27.033
+Y nos da el método de diagnóstico: no basta con mirar un error.
+
+02:27.033 --> 02:29.332
+Hay que mirar los dos, y compararlos.
+
+02:29.932 --> 02:35.514
+¿Y cómo se arregla cada uno? Si hay subajuste, necesitamos un modelo más flexible, o
+
+02:35.514 --> 02:40.896
+mejores características. Si hay sobreajuste, tenemos tres remedios: más datos, un
+
+02:40.896 --> 02:45.083
+modelo más simple, o regularización, que es lo que vamos a ver.
+
+02:46.387 --> 02:52.095
+Hay otra forma de contarlo, con dos palabras que veréis en todas partes: sesgo y
+
+02:52.095 --> 02:57.945
+varianza. Imaginad una diana. El centro es la respuesta correcta, y cada flecha es
+
+02:57.945 --> 03:03.296
+el modelo que saldría si lo entrenáramos con un conjunto de datos distinto.
+
+03:03.896 --> 03:09.145
+Un modelo demasiado simple da siempre respuestas parecidas, pero desviadas del
+
+03:09.145 --> 03:12.375
+centro. Es estable, y se equivoca siempre igual.
+
+03:12.375 --> 03:13.788
+Eso es un sesgo alto.
+
+03:14.388 --> 03:19.786
+Un modelo demasiado flexible, en cambio, acierta de media, pero cada vez sale una
+
+03:19.786 --> 03:25.184
+cosa completamente distinta. Basta con cambiar unos pocos datos para que la curva
+
+03:25.184 --> 03:27.517
+sea otra. Eso es una varianza alta.
+
+03:28.117 --> 03:33.555
+El arte consiste en encontrar el equilibrio. Regularizar es aceptar un poco de sesgo
+
+03:33.555 --> 03:37.764
+a cambio de quitar mucha varianza. Suele ser un muy buen negocio.
+
+03:39.087 --> 03:42.498
+¿Cómo sabe un modelo que se está sobreajustando?
+
+03:42.498 --> 03:47.756
+Miremos los coeficientes que han salido. En el polinomio de grado tres son
+
+03:47.756 --> 03:49.746
+moderados: 24, menos 34, 10.
+
+03:50.346 --> 03:54.047
+En el de grado nueve hay coeficientes de más de cien mil.
+
+03:54.047 --> 03:57.619
+Unos positivos y otros negativos, que casi se cancelan.
+
+03:57.619 --> 04:02.748
+Para poder dar esos bandazos entre punto y punto, necesita números gigantescos.
+
+04:03.348 --> 04:08.758
+Y esto es general. Un peso grande significa que un cambio minúsculo en la entrada
+
+04:08.758 --> 04:12.832
+provoca un cambio enorme en la salida. Es un modelo nervioso.
+
+04:13.432 --> 04:18.623
+Así que la idea surge sola: ¿y si le cobramos al modelo por usar pesos grandes?
+
+04:18.623 --> 04:22.435
+Seguirá pudiendo usarlos, pero solo si de verdad compensa.
+
+04:22.435 --> 04:25.129
+Añadimos a la pérdida un segundo término.
+
+04:25.729 --> 04:31.182
+Lambda es el precio. Con lambda cero, los pesos son gratis, y volvemos al modelo
+
+04:31.182 --> 04:36.499
+original. Con lambda muy grande, son tan caros que todos acaban cerca de cero.
+
+04:37.820 --> 04:41.825
+Hay dos formas clásicas de medir el tamaño de los pesos.
+
+04:41.825 --> 04:47.833
+Sumar sus cuadrados: es la regularización L2, y con regresión lineal se llama ridge.
+
+04:48.433 --> 04:53.962
+O sumar sus valores absolutos: la regularización L1, que con regresión lineal se
+
+04:53.962 --> 04:54.791
+llama lasso.
+
+04:55.391 --> 05:01.398
+Calculemos un coste, como en el boletín. En el ejercicio de la clase pasada, los
+
+05:01.398 --> 05:07.179
+pesos iniciales eran uno, menos uno y dos, y el error cuadrático medio, 35,5.
+
+05:07.179 --> 05:10.633
+¿Cuál es el coste con L1 y lambda igual a uno?
+
+05:11.233 --> 05:16.087
+Sumamos los valores absolutos: uno, más uno, más dos, cuatro.
+
+05:16.087 --> 05:19.669
+Por lambda, cuatro. Y el coste total es 39,5.
+
+05:20.269 --> 05:24.697
+Con L2 serían los cuadrados: uno, uno y cuatro.
+
+05:24.697 --> 05:26.676
+Seis. En total, 41,5.
+
+05:27.276 --> 05:33.688
+Un matiz: muchas veces w₀ no se penaliza, porque solo sube o baja la recta entera, y
+
+05:33.688 --> 05:37.275
+no causa sobreajuste. En el boletín se incluye.
+
+05:37.275 --> 05:41.550
+Si el enunciado no lo aclara, decid qué criterio seguís.
+
+05:42.853 --> 05:47.615
+La gran diferencia entre las dos es que lasso anula pesos, y ridge no.
+
+05:47.615 --> 05:52.240
+Se suele decir de memoria, pero vamos a entenderlo con un solo peso.
+
+05:52.240 --> 05:56.662
+Queremos minimizar w menos tres al cuadrado, más la penalización.
+
+05:57.262 --> 06:03.763
+Con L2, derivamos: dos por w menos tres, más dos lambda w, igual a cero.
+
+06:03.763 --> 06:07.646
+Despejando, w es tres entre uno más lambda.
+
+06:08.246 --> 06:13.212
+Con lambda uno, 1,5. Con lambda dos, uno. Con lambda cien, 0,03.
+
+06:13.212 --> 06:17.402
+Se hace cada vez más pequeño, pero nunca llega a cero.
+
+06:17.402 --> 06:20.584
+Dividir tres entre algo no da cero jamás.
+
+06:21.184 --> 06:27.062
+Con L1, la derivada del valor absoluto es uno, mientras el peso sea positivo.
+
+06:27.062 --> 06:30.650
+Dos por w menos tres, más lambda, igual a cero.
+
+06:30.650 --> 06:33.703
+Sale w igual a tres menos lambda medios.
+
+06:34.303 --> 06:37.750
+Ahora no dividimos: restamos. Con lambda dos, dos.
+
+06:37.750 --> 06:41.059
+Con lambda cuatro, uno. Y con lambda seis, cero.
+
+06:41.059 --> 06:46.159
+A partir de ahí se queda en cero, porque pasarse al otro lado no compensa.
+
+06:46.759 --> 06:52.734
+Esa es la clave. L2 tira de los pesos con una fuerza proporcional a su tamaño, así
+
+06:52.734 --> 06:58.490
+que cuando son pequeños, casi no tira. L1 tira siempre con la misma fuerza, por
+
+06:58.490 --> 07:02.207
+pequeño que sea el peso, hasta que lo lleva a cero.
+
+07:03.520 --> 07:07.914
+La misma idea, con dos pesos y en dibujo. Es una figura clásica.
+
+07:07.914 --> 07:13.613
+Las elipses son las curvas de nivel del error, y su centro es la mejor solución sin
+
+07:13.613 --> 07:14.437
+regularizar.
+
+07:15.037 --> 07:20.348
+La zona de color es el presupuesto de pesos que permite la penalización.
+
+07:20.348 --> 07:25.511
+Con L2 es un círculo. Con L1, un rombo, con las puntas sobre los ejes.
+
+07:26.111 --> 07:30.593
+La solución está donde las elipses tocan por primera vez esa zona.
+
+07:30.593 --> 07:35.958
+En el círculo, el contacto suele caer en un punto cualquiera, con los dos pesos
+
+07:35.958 --> 07:37.181
+distintos de cero.
+
+07:37.781 --> 07:43.022
+En el rombo, las puntas sobresalen, así que es muy fácil que el contacto sea justo
+
+07:43.022 --> 07:46.665
+en una punta. Y en una punta, uno de los pesos vale cero.
+
+07:47.265 --> 07:51.396
+Consecuencia práctica: lasso hace selección de características.
+
+07:51.396 --> 07:56.708
+Si tenemos quinientas variables y sospechamos que solo importan veinte, lasso nos
+
+07:56.708 --> 08:00.840
+dirá cuáles. Si creemos que todas aportan un poco, mejor ridge.
+
+08:02.153 --> 08:05.725
+Volvamos al polinomio de grado nueve, y añadamos ridge.
+
+08:05.725 --> 08:10.531
+El mismo modelo, los mismos diez puntos, solo que ahora los pesos cuestan.
+
+08:11.131 --> 08:15.873
+Con una lambda pequeñita, de una diezmilésima, la curva se calma.
+
+08:15.873 --> 08:21.782
+Ya no da bandazos, y sigue la tendencia. El error con datos nuevos baja de 0,23 a
+
+08:21.782 --> 08:26.743
+menos de 0,1. No hemos cambiado de modelo. Le hemos puesto un freno.
+
+08:27.343 --> 08:31.425
+Pero si nos pasamos, con lambda diez, la curva queda casi plana.
+
+08:31.425 --> 08:35.124
+Los pesos son tan caros que el modelo renuncia a aprender.
+
+08:35.124 --> 08:38.122
+Hemos cambiado un sobreajuste por un subajuste.
+
+08:38.722 --> 08:43.891
+¿Cómo se acierta? Lambda es un hiperparámetro: no lo aprende el algoritmo, lo
+
+08:43.891 --> 08:49.395
+elegimos nosotros. Se prueban varios valores, separados por factores de diez, y se
+
+08:49.395 --> 08:53.154
+elige el que da menos error en unos datos de validación.
+
+08:53.754 --> 08:58.230
+Nunca con los de entrenamiento, porque ahí siempre ganaría lambda cero.
+
+08:58.230 --> 09:02.328
+Y nunca con los de test, porque dejarían de ser una prueba justa.
+
+09:02.328 --> 09:05.795
+En el tema tres veremos la validación con todo detalle.
+
+09:07.120 --> 09:11.556
+En scikit-learn hay un modelo para cada caso. Ojo, porque lambda se llama alpha.
+
+09:12.156 --> 09:17.907
+Y en los clasificadores, como la regresión logística o las máquinas de vectores
+
+09:17.907 --> 09:21.911
+soporte, aparece un parámetro C, que funciona al revés.
+
+09:21.911 --> 09:27.153
+C es la inversa de lambda: una C pequeña significa mucha regularización.
+
+09:27.753 --> 09:32.446
+Y un requisito que se olvida: antes de regularizar, hay que escalar.
+
+09:32.446 --> 09:37.899
+Si una variable va en metros y otra en milímetros, sus pesos tienen tamaños muy
+
+09:37.899 --> 09:43.283
+distintos, y la penalización castigaría a una mucho más que a otra, sin ningún
+
+09:43.283 --> 09:43.766
+motivo.
+
+09:45.087 --> 09:52.064
+Comprobemos si se ha entendido. Un modelo acierta el 99 % en entrenamiento y el 72 %
+
+09:52.064 --> 09:56.549
+en validación. ¿Qué le pasa, y qué haríais con lambda?
+
+10:01.149 --> 10:06.228
+Le pasa que está sobreajustado: hay una distancia enorme entre los dos resultados.
+
+10:06.228 --> 10:08.892
+Habría que subir lambda, para frenarlo más.
+
+10:09.492 --> 10:14.630
+Y si fueran 73 y 72, sería subajuste: los dos son bajos y parecidos.
+
+10:14.630 --> 10:19.088
+Ahí habría que bajar lambda, o usar un modelo más flexible.
+
+10:20.420 --> 10:24.706
+En resumen. Un error de entrenamiento muy bajo no garantiza nada.
+
+10:25.306 --> 10:30.085
+Subajuste, los dos errores altos. Sobreajuste, mucha distancia entre ellos.
+
+10:30.685 --> 10:33.485
+La regularización cobra por los pesos grandes.
+
+10:34.085 --> 10:36.590
+Ridge encoge, y lasso además selecciona.
+
+10:37.190 --> 10:39.021
+Y lambda se elige con validación.
+
+10:39.621 --> 10:44.606
+En la próxima clase dejamos de predecir números, y empezamos a clasificar.

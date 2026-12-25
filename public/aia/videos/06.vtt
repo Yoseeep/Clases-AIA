@@ -1,0 +1,517 @@
+WEBVTT
+
+00:00.120 --> 00:05.548
+Bienvenidos. En la clase anterior encontramos la mejor recta con una fórmula.
+
+00:05.548 --> 00:10.905
+Hoy veremos el método que se usa cuando no hay fórmula, que es casi siempre.
+
+00:10.905 --> 00:16.685
+Se llama descenso por el gradiente, y es, sin exagerar, el algoritmo con el que se
+
+00:16.685 --> 00:19.927
+entrenan todas las redes neuronales del mundo.
+
+00:19.927 --> 00:25.708
+Lo haremos despacio: primero la idea, después un caso con un solo peso, y al final
+
+00:25.708 --> 00:27.963
+dos ejercicios completos a mano.
+
+00:29.287 --> 00:34.983
+Imaginad que estáis en una montaña con una niebla tan espesa que solo veis vuestros
+
+00:34.983 --> 00:38.139
+pies, y queréis llegar al valle. ¿Qué haríais?
+
+00:38.139 --> 00:43.012
+Tantear el suelo, ver hacia dónde baja, y dar un paso en esa dirección.
+
+00:43.012 --> 00:43.698
+Y repetir.
+
+00:44.898 --> 00:48.290
+Eso es exactamente el descenso por el gradiente.
+
+00:48.290 --> 00:53.872
+La montaña es la función de pérdida, nuestra posición es el valor actual de los
+
+00:53.872 --> 00:58.253
+pesos, y la inclinación del suelo es la derivada, o gradiente.
+
+00:58.853 --> 01:02.761
+El gradiente apunta hacia donde la pérdida crece más rápido.
+
+01:02.761 --> 01:08.103
+Como queremos bajar, avanzamos en sentido contrario, y de ahí sale el signo menos.
+
+01:08.703 --> 01:12.551
+La letra eta es la tasa de aprendizaje, el tamaño del paso.
+
+01:12.551 --> 01:16.856
+Es un número que elegimos nosotros, y elegirlo bien importa mucho.
+
+01:18.187 --> 01:23.708
+Antes de meternos con datos, hagámoslo con el caso más pequeño posible: un solo
+
+01:23.708 --> 01:27.901
+peso, y una pérdida muy sencilla, w menos tres, al cuadrado.
+
+01:27.901 --> 01:32.653
+Ya sabemos que el mínimo está en tres, pero el algoritmo no lo sabe.
+
+01:33.253 --> 01:38.818
+La derivada es dos por w menos tres. Nos dice cómo de inclinado está el suelo en
+
+01:38.818 --> 01:39.583
+cada punto.
+
+01:40.183 --> 01:44.014
+Empezamos en w igual a cero, con una tasa de 0,1.
+
+01:44.014 --> 01:47.923
+La derivada ahí es dos por menos tres, menos seis.
+
+01:47.923 --> 01:51.363
+Es negativa: el suelo baja hacia la derecha.
+
+01:51.963 --> 01:56.214
+Aplicamos la regla: peso viejo, menos tasa por derivada.
+
+01:56.214 --> 02:01.149
+Cero menos 0,1 por menos seis: más 0,6. Fijaos en el doble signo.
+
+02:01.149 --> 02:06.464
+Como la derivada era negativa, al restarla avanzamos hacia la derecha.
+
+02:06.464 --> 02:09.045
+La regla sabe sola hacia dónde ir.
+
+02:09.645 --> 02:18.386
+Repetimos desde 0,6. La derivada es menos 4,8, y el peso pasa a 1,08.
+
+02:18.386 --> 02:23.580
+Otra vez: menos 3,84, y llegamos a 1,464.
+
+02:24.180 --> 02:29.434
+Observad algo muy importante: los pasos son cada vez más cortos.
+
+02:29.434 --> 02:36.248
+0,6, 0,48, 0,38. Y no hemos cambiado la tasa. Es porque, al acercarnos al fondo, el
+
+02:36.248 --> 02:41.502
+suelo se aplana, la derivada se hace pequeña, y el paso también.
+
+02:41.502 --> 02:43.472
+El algoritmo frena solo.
+
+02:44.787 --> 02:50.073
+Comparemos tres casos. A la izquierda, una tasa demasiado pequeña: vamos bien
+
+02:50.073 --> 02:54.261
+encaminados, pero tan despacio que tardaríamos una eternidad.
+
+02:54.861 --> 02:59.936
+En el centro, una tasa adecuada: en unos pocos pasos estamos prácticamente en el
+
+02:59.936 --> 03:00.380
+mínimo.
+
+03:00.980 --> 03:06.390
+Y a la derecha, una tasa demasiado grande. Nos pasamos de largo, aterrizamos más
+
+03:06.390 --> 03:10.380
+arriba de donde estábamos, y cada paso empeora el anterior.
+
+03:10.380 --> 03:11.800
+El algoritmo diverge.
+
+03:12.400 --> 03:18.487
+Con nuestro ejemplo se ve bien. Si la tasa fuera 0,5, desde cero saltaríamos
+
+03:18.487 --> 03:25.053
+exactamente a tres, en un solo paso. Si fuera 1,1, saltaríamos a 6,6, que está más
+
+03:25.053 --> 03:30.819
+lejos del mínimo que donde empezamos. Y el siguiente paso, a menos 1,32.
+
+03:30.819 --> 03:32.341
+Cada vez más lejos.
+
+03:32.941 --> 03:38.115
+Si al entrenar un modelo veis que la pérdida sube, o da saltos, la primera
+
+03:38.115 --> 03:41.261
+sospechosa es siempre la tasa de aprendizaje.
+
+03:41.861 --> 03:48.738
+¿Y cómo se elige? Probando. Se empieza con valores separados por un factor de diez:
+
+03:48.738 --> 03:55.615
+0,1, 0,01, 0,001. Se mira la curva de la pérdida con cada uno, y se escoge la mayor
+
+03:55.615 --> 03:58.183
+tasa que baja de forma estable.
+
+03:59.487 --> 04:04.937
+Apliquemos la idea a la regresión lineal. Primero, un truco de notación: a cada
+
+04:04.937 --> 04:08.525
+ejemplo le añadimos delante un uno, que llamamos x₀.
+
+04:08.525 --> 04:11.630
+Así, el modelo entero es un producto escalar.
+
+04:12.230 --> 04:17.561
+Ahora derivamos el error al cuadrado de un ejemplo respecto al peso wᵢ.
+
+04:17.561 --> 04:21.915
+Por la regla de la cadena baja el dos, y aparece menos xᵢ.
+
+04:22.515 --> 04:27.892
+Lo metemos en la fórmula del descenso. Menos por menos es más, y el dos, como es una
+
+04:27.892 --> 04:33.140
+constante, lo absorbemos dentro de eta. Queda la regla más importante de la clase.
+
+04:33.740 --> 04:39.477
+En palabras: peso nuevo, igual a peso viejo, más tasa, por error, por entrada.
+
+04:40.077 --> 04:45.377
+Y tiene todo el sentido. Si el modelo se queda corto, el error es positivo y los
+
+04:45.377 --> 04:48.954
+pesos suben. Si se pasa, el error es negativo y bajan.
+
+04:48.954 --> 04:54.054
+Y cuanto mayor es la entrada, más responsable es ese peso del fallo, y más se
+
+04:54.054 --> 04:54.584
+corrige.
+
+04:55.887 --> 05:00.631
+Probemos la regla con los datos de la clase anterior, las temperaturas, y
+
+05:00.631 --> 05:04.010
+comprobemos que llega al mismo sitio que la fórmula.
+
+05:04.010 --> 05:06.284
+Empezamos con los dos pesos a cero.
+
+05:06.884 --> 05:13.960
+Con pesos cero, la predicción es siempre cero, así que el error de cada ejemplo es,
+
+05:13.960 --> 05:17.881
+directamente, la y: dos, cuatro, siete y doce.
+
+05:17.881 --> 05:21.546
+El error cuadrático medio inicial es 53,25.
+
+05:22.146 --> 05:29.047
+Para w₀, promediamos los errores por su entrada, que es uno: veinticinco entre
+
+05:29.047 --> 05:30.197
+cuatro, 6,25.
+
+05:30.797 --> 05:38.709
+Para w₁, promediamos cada error por su x: dos por menos uno, cuatro por tres, siete
+
+05:38.709 --> 05:44.523
+por siete y doce por nueve. Suman 167, y entre cuatro, 41,75.
+
+05:45.123 --> 06:00.537
+Actualizamos: w₀ es 0,02 por 6,25, 0,125. w₁, 0,02 por 41,75, 0,835.
+
+06:01.137 --> 06:06.552
+Con un solo paso, el error ha bajado de 53,25 a 7,32.
+
+06:06.552 --> 06:11.355
+Con el segundo, a 3,48. Con el tercero, a 3,14.
+
+06:11.355 --> 06:18.508
+Y si seguimos, llega a 1,60, con los mismos pesos que daba la fórmula.
+
+06:19.108 --> 06:24.005
+Fijaos en que los primeros pasos bajan muchísimo, y los últimos casi nada.
+
+06:24.005 --> 06:29.167
+Es el comportamiento típico, y lo veréis en todas las curvas de entrenamiento.
+
+06:30.487 --> 06:34.956
+En el ejemplo anterior hay una pista escondida.
+
+06:34.956 --> 06:39.425
+El gradiente de w₁ era 41,75, y el de w₀, 6,25.
+
+06:39.425 --> 06:46.177
+Casi siete veces mayor, solo porque x toma valores más grandes que uno.
+
+06:46.777 --> 06:52.012
+Cuando las variables tienen escalas distintas, el cuenco no es redondo, sino un
+
+06:52.012 --> 06:57.114
+valle largo y estrecho. Y el gradiente apunta al fondo del valle, no hacia el
+
+06:57.114 --> 07:02.282
+mínimo. El resultado es que rebotamos de una pared a otra, avanzando muy poco.
+
+07:02.882 --> 07:08.523
+Si estandarizamos las variables, el cuenco se vuelve redondo, y el gradiente apunta
+
+07:08.523 --> 07:14.231
+directamente al centro. Llegamos en unos pocos pasos, y podemos usar una tasa mayor.
+
+07:14.831 --> 07:20.048
+Por eso escalar los datos es casi obligatorio en cualquier modelo que se entrene con
+
+07:20.048 --> 07:25.017
+descenso por el gradiente. No cambia lo que el modelo puede aprender, pero sí lo
+
+07:25.017 --> 07:26.383
+rápido que lo aprende.
+
+07:27.687 --> 07:31.846
+¿Cuántos ejemplos miramos antes de cada paso? Hay tres respuestas.
+
+07:31.846 --> 07:34.051
+Vamos a verlas con cuatro ejemplos.
+
+07:34.651 --> 07:40.099
+En la versión batch usamos los cuatro. Calculamos todos los errores con los mismos
+
+07:40.099 --> 07:43.621
+pesos, los sumamos, y hacemos una sola actualización.
+
+07:44.221 --> 07:48.703
+En la estocástica, después de cada ejemplo se actualizan los pesos.
+
+07:48.703 --> 07:51.981
+El segundo ejemplo ya se evalúa con pesos nuevos.
+
+07:51.981 --> 07:54.657
+Cuatro ejemplos, cuatro actualizaciones.
+
+07:55.257 --> 07:59.358
+Y mini-batch es el término medio: grupos pequeños, por ejemplo de dos.
+
+07:59.358 --> 08:01.232
+Es lo que se usa en la práctica.
+
+08:01.832 --> 08:07.281
+¿Qué se gana y qué se pierde? El batch da pasos muy precisos, porque ha consultado a
+
+08:07.281 --> 08:12.600
+todos los datos, pero cada paso es caro. Si tenemos un millón de ejemplos, hay que
+
+08:12.600 --> 08:15.130
+recorrerlos todos para moverse una vez.
+
+08:15.730 --> 08:21.525
+El estocástico da pasos baratísimos, pero ruidosos, porque cada ejemplo opina por su
+
+08:21.525 --> 08:26.837
+cuenta. Su camino es un zigzag. Curiosamente, ese ruido a veces ayuda, porque
+
+08:26.837 --> 08:28.976
+permite salir de mínimos malos.
+
+08:29.576 --> 08:32.729
+Y el mini-batch se queda con lo mejor de los dos.
+
+08:32.729 --> 08:38.135
+La media de treinta y dos ejemplos ya es una buena estimación, y además las tarjetas
+
+08:38.135 --> 08:42.576
+gráficas calculan treinta y dos a la vez casi al mismo coste que uno.
+
+08:43.176 --> 08:48.391
+Cuando hemos pasado una vez por todos los datos decimos que ha terminado una época.
+
+08:48.991 --> 08:54.339
+Cuidado con esto, porque es el error más repetido en los exámenes: en la versión
+
+08:54.339 --> 08:58.886
+estocástica, no calculéis todos los errores con los pesos iniciales.
+
+08:58.886 --> 09:00.490
+Hay que ir actualizando.
+
+09:01.820 --> 09:05.594
+Hagámoslo a mano, con el ejercicio tres del boletín.
+
+09:05.594 --> 09:11.617
+Tenemos cuatro ejemplos con dos características, los pesos iniciales uno, menos uno
+
+09:11.617 --> 09:13.431
+y dos, y una tasa de 0,1.
+
+09:14.031 --> 09:19.783
+Primer ejemplo. Predicción: uno por uno, más menos uno por menos tres, más dos por
+
+09:19.783 --> 09:22.448
+dos. Es uno más tres más cuatro: ocho.
+
+09:23.048 --> 09:28.027
+El valor real era tres, así que el error es tres menos ocho: menos cinco.
+
+09:28.027 --> 09:29.186
+Nos hemos pasado.
+
+09:29.786 --> 09:37.565
+Ahora la actualización: a los pesos les sumamos 0,1 por menos cinco, es decir, menos
+
+09:37.565 --> 09:42.751
+0,5, por el vector de entrada completo, incluido el uno.
+
+09:42.751 --> 09:45.159
+Resultado: 0,5, 0,5 y uno.
+
+09:45.759 --> 09:51.699
+Segundo ejemplo, y aquí está la clave: usamos los pesos nuevos.
+
+09:51.699 --> 09:56.886
+0,5 más 0,5 más uno es dos. El error es cero menos dos.
+
+09:56.886 --> 10:00.563
+Y los pesos pasan a ser 0,3, 0,3 y 0,8.
+
+10:01.163 --> 10:08.113
+Tercer ejemplo: la predicción es menos 0,7, y el error, dos menos menos 0,7, o sea
+
+10:08.113 --> 10:15.233
+2,7. Esta vez nos quedábamos cortos, y los pesos se corrigen al alza en la dirección
+
+10:15.233 --> 10:15.657
+de x.
+
+10:16.257 --> 10:28.591
+Y el cuarto: predicción 1,35, error menos 2,35, y pesos finales 0,335, 0,84 y menos
+
+10:28.591 --> 10:32.454
+0,445. Una época completa.
+
+10:33.054 --> 10:40.103
+¿Ha servido de algo? Con los pesos iniciales el error cuadrático medio era 35,5.
+
+10:40.103 --> 10:45.125
+Después de una sola época, 9,56. Casi cuatro veces menos.
+
+10:47.253 --> 10:52.464
+Repitámoslo con mini-batches de dos ejemplos, para ver bien la diferencia.
+
+10:52.464 --> 10:55.914
+Mismos datos, mismos pesos iniciales, misma tasa.
+
+10:55.914 --> 11:00.914
+En cada grupo, calculamos los errores con los mismos pesos, sumamos las
+
+11:00.914 --> 11:03.519
+correcciones, y actualizamos una vez.
+
+11:04.119 --> 11:09.924
+Primer lote. Con w₁, menos uno, dos: la primera predicción es ocho, error menos
+
+11:09.924 --> 11:13.304
+cinco. La segunda, uno menos uno más dos, dos.
+
+11:13.304 --> 11:14.553
+Error, menos dos.
+
+11:15.153 --> 11:20.381
+Sumamos las dos correcciones: menos cinco por uno, menos tres, dos, más menos dos
+
+11:20.381 --> 11:23.867
+por uno, uno, uno. Da menos siete, trece y menos doce.
+
+11:24.467 --> 11:31.971
+Una actualización: uno menos 0,7, menos uno más 1,3, dos menos 1,2.
+
+11:31.971 --> 11:36.003
+Los pesos nuevos son 0,3, 0,3 y 0,8.
+
+11:36.603 --> 11:42.786
+Segundo lote, ahora sí con los pesos nuevos para los dos ejemplos.
+
+11:42.786 --> 11:48.033
+Predicciones: menos 0,7 y 2,7. Errores: 2,7 y menos 3,7.
+
+11:48.633 --> 11:54.347
+La suma de correcciones: menos uno, 5,4 y menos 16,5.
+
+11:54.947 --> 12:03.544
+Y los pesos finales: 0,2, 0,84 y menos 0,85. Dos actualizaciones en una época, en
+
+12:03.544 --> 12:05.242
+lugar de cuatro.
+
+12:05.842 --> 12:11.355
+El error cuadrático medio queda en 13,41. Con el estocástico era 9,56.
+
+12:11.355 --> 12:17.891
+¿Quiere decir que mini-batch es peor? No. En una sola época, el estocástico ha dado
+
+12:17.891 --> 12:24.348
+cuatro pasos, y este, dos. Con miles de ejemplos, esa diferencia deja de importar.
+
+12:24.948 --> 12:29.901
+Un aviso sobre los enunciados: a veces piden sumar las correcciones, y a veces
+
+12:29.901 --> 12:35.044
+promediarlas. Lo único que cambia es un factor, pero hay que hacer lo que diga el
+
+12:35.044 --> 12:35.679
+enunciado.
+
+12:36.987 --> 12:41.478
+Queda una pregunta práctica. ¿Cuándo paramos? El algoritmo no avisa de que ha
+
+12:41.478 --> 12:41.944
+llegado.
+
+12:42.544 --> 12:47.731
+Una opción es fijar un número de épocas. Es lo más simple, pero podemos quedarnos
+
+12:47.731 --> 12:49.460
+cortos, o malgastar tiempo.
+
+12:50.060 --> 12:55.146
+Otra, parar cuando la pérdida casi no cambia entre una época y la siguiente.
+
+12:55.746 --> 13:01.457
+Y la mejor, vigilar la pérdida en unos datos aparte, de validación, y parar cuando
+
+13:01.457 --> 13:07.308
+empieza a subir. Eso se llama parada temprana, y evita además el sobreajuste, que es
+
+13:07.308 --> 13:10.164
+precisamente el tema de la próxima clase.
+
+13:10.764 --> 13:16.025
+Y una advertencia. En la regresión lineal el cuenco tiene un solo fondo, así que
+
+13:16.025 --> 13:21.219
+siempre llegamos al mejor. En modelos más complejos, como las redes, el terreno
+
+13:21.219 --> 13:25.888
+tiene muchos valles, y podemos acabar en uno que no es el más profundo.
+
+13:25.888 --> 13:29.044
+En la práctica, suele ser suficientemente bueno.
+
+13:30.353 --> 13:36.106
+Repasemos. El gradiente señala hacia arriba, y nosotros vamos en sentido contrario.
+
+13:36.706 --> 13:40.821
+En los modelos lineales queda: peso, más tasa, por error, por entrada.
+
+13:41.421 --> 13:45.452
+La tasa ni muy grande, ni muy pequeña, y los datos, escalados.
+
+13:46.052 --> 13:51.122
+Y en los ejercicios, tened claro con qué pesos se calcula cada error: en batch,
+
+13:51.122 --> 13:54.716
+siempre los mismos; en estocástico, siempre los últimos.
+
+13:55.316 --> 14:00.155
+En la próxima clase veremos qué pasa cuando un modelo aprende demasiado bien.

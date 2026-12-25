@@ -1,0 +1,484 @@
+WEBVTT
+
+00:00.120 --> 00:03.770
+Bienvenidos al tema dos, el corazón de la asignatura.
+
+00:03.770 --> 00:07.145
+Hoy abrimos la primera caja: la regresión lineal.
+
+00:07.145 --> 00:12.793
+Es el modelo más sencillo que existe, y precisamente por eso lo vamos a estudiar a
+
+00:12.793 --> 00:18.097
+fondo. Todo lo que aprendamos hoy, qué es un parámetro, qué es una función de
+
+00:18.097 --> 00:23.400
+pérdida, qué significa entrenar, volverá a aparecer, casi igual, en las redes
+
+00:23.400 --> 00:24.158
+neuronales.
+
+00:25.487 --> 00:31.146
+Primero, el marco. En aprendizaje supervisado tenemos ejemplos resueltos: entradas,
+
+00:31.146 --> 00:36.464
+y la respuesta correcta para cada una. A partir de ellos queremos aprender una
+
+00:36.464 --> 00:39.668
+función que responda bien ante entradas nuevas.
+
+00:40.268 --> 00:45.695
+Si la respuesta es un número, como una temperatura o un precio, hablamos de
+
+00:45.695 --> 00:51.411
+regresión. Si es una categoría, como spam o no spam, hablamos de clasificación.
+
+00:52.011 --> 00:56.998
+Y todo método de aprendizaje supervisado tiene los mismos tres ingredientes.
+
+00:56.998 --> 01:01.066
+Uno, un modelo, una familia de funciones entre las que elegir.
+
+01:01.666 --> 01:06.543
+Dos, una función de pérdida, que dice cómo de mal lo hace cada una de esas
+
+01:06.543 --> 01:07.202
+funciones.
+
+01:07.802 --> 01:12.578
+Y tres, un método de optimización, que busca la función con menor pérdida.
+
+01:13.178 --> 01:18.327
+Modelo, pérdida y optimización. Hoy veremos los dos primeros con detalle, y una
+
+01:18.327 --> 01:23.801
+forma directa de resolver el tercero. Tenedlos presentes, porque son el esqueleto de
+
+01:23.801 --> 01:25.040
+toda la asignatura.
+
+01:26.353 --> 01:31.711
+Empezamos con un ejemplo. Durante cuatro días de invierno hemos apuntado la
+
+01:31.711 --> 01:34.211
+temperatura en dos ciudades, A y B.
+
+01:34.811 --> 01:40.756
+Cada fila es un ejemplo. Lo que conocemos, la temperatura en A, es la entrada, y la
+
+01:40.756 --> 01:46.272
+llamamos x. Lo que queremos predecir, la temperatura en B, es la salida, y la
+
+01:46.272 --> 01:47.060
+llamamos y.
+
+01:47.660 --> 01:53.382
+Vamos a dibujarlo. En horizontal ponemos la ciudad A, en vertical la ciudad B, y
+
+01:53.382 --> 01:55.814
+cada día se convierte en un punto.
+
+01:56.414 --> 02:01.714
+Se ve una tendencia clara: cuando sube la temperatura en A, también sube en B.
+
+02:02.314 --> 02:07.627
+La pregunta es: si mañana en A hay cero grados, ¿qué temperatura esperamos en B?
+
+02:07.627 --> 02:10.151
+Necesitamos un modelo que nos lo diga.
+
+02:11.453 --> 02:16.259
+El modelo más sencillo que podemos proponer es una recta.
+
+02:16.259 --> 02:20.896
+La predicción, que escribimos h(x), es w₀ más w₁ por x.
+
+02:21.496 --> 02:25.362
+Los números w₀ y w₁ se llaman pesos, o parámetros.
+
+02:25.362 --> 02:28.997
+Son lo único que la máquina tiene que aprender.
+
+02:29.597 --> 02:33.552
+w₀ es la altura a la que la recta corta el eje vertical.
+
+02:33.552 --> 02:37.296
+Si lo cambio, la recta sube o baja entera, sin girar.
+
+02:38.396 --> 02:43.388
+w₁ es la pendiente: cuánto sube la predicción cuando x aumenta en uno.
+
+02:43.388 --> 02:45.385
+Si lo cambio, la recta gira.
+
+02:46.485 --> 02:51.769
+Así que aprender, aquí, significa simplemente encontrar los dos números que dejan la
+
+02:51.769 --> 02:56.864
+recta lo más cerca posible de los puntos. Falta concretar qué quiere decir cerca.
+
+02:57.464 --> 03:01.327
+Podríais preguntar: ¿y por qué una recta, y no una curva?
+
+03:01.327 --> 03:06.818
+Porque es la suposición más sencilla que podemos hacer, y conviene empezar por lo
+
+03:06.818 --> 03:12.445
+sencillo. Si la realidad es más complicada, ya lo notaremos en el error, y entonces
+
+03:12.445 --> 03:15.495
+tendremos un motivo para complicar el modelo.
+
+03:16.820 --> 03:22.208
+Con una sola variable tenemos una recta. Pero la temperatura en B podría depender
+
+03:22.208 --> 03:25.867
+también de la humedad, o del viento. ¿Cómo lo añadimos?
+
+03:25.867 --> 03:29.659
+Sumando un término por cada variable, con su propio peso.
+
+03:30.259 --> 03:33.532
+Cada peso se interpreta igual que la pendiente.
+
+03:33.532 --> 03:39.381
+w₂ es cuánto cambia la predicción cuando x₂ aumenta en uno, y todo lo demás se queda
+
+03:39.381 --> 03:44.394
+quieto. Un peso positivo empuja hacia arriba. Uno negativo, hacia abajo.
+
+03:44.394 --> 03:48.294
+Uno cercano a cero dice que esa variable apenas influye.
+
+03:48.894 --> 03:52.232
+Hay un truco de notación que usaremos siempre.
+
+03:52.232 --> 03:58.329
+w₀ va solo, sin variable, y eso es incómodo. Así que nos inventamos una variable x₀,
+
+03:58.329 --> 04:04.063
+que siempre vale uno. Ahora todos los términos tienen la misma forma, y la suma
+
+04:04.063 --> 04:06.240
+entera es un producto escalar.
+
+04:06.840 --> 04:12.577
+Un ejemplo con números. Si los pesos son uno, menos uno y dos, y la entrada es menos
+
+04:12.577 --> 04:17.971
+tres, dos: añado el uno delante, y calculo uno por uno, más menos uno por menos
+
+04:17.971 --> 04:21.591
+tres, más dos por dos. Uno más tres más cuatro, ocho.
+
+04:22.191 --> 04:26.842
+En los exámenes, olvidar ese uno es de los errores más frecuentes.
+
+04:26.842 --> 04:32.551
+Mi consejo: lo primero, al leer el enunciado, es escribir ese uno delante de cada
+
+04:32.551 --> 04:33.115
+ejemplo.
+
+04:34.420 --> 04:39.217
+Para cada punto comparamos dos cosas: el valor real, y lo que predice la recta.
+
+04:39.217 --> 04:41.707
+La diferencia es el error de ese ejemplo.
+
+04:42.307 --> 04:47.736
+No podemos sumar los errores tal cual, porque los positivos y los negativos se
+
+04:47.736 --> 04:51.425
+cancelarían, y una recta malísima parecería perfecta.
+
+04:51.425 --> 04:53.722
+Por eso los elevamos al cuadrado.
+
+04:54.822 --> 04:58.973
+¿Y por qué no usar el valor absoluto, que también elimina el signo?
+
+04:58.973 --> 05:03.000
+Se puede, y a veces se hace. Pero el cuadrado tiene dos ventajas.
+
+05:03.000 --> 05:08.080
+Es una curva suave, que se puede derivar en todos los puntos, y eso nos vendrá muy
+
+05:08.080 --> 05:11.364
+bien. Y castiga de forma especial los fallos grandes.
+
+05:11.964 --> 05:17.388
+Y fijaos en que esto se puede ver. Elevar al cuadrado es, literalmente, dibujar un
+
+05:17.388 --> 05:22.747
+cuadrado cuyo lado es el error. Si el error se duplica, el área se multiplica por
+
+05:22.747 --> 05:25.591
+cuatro. Los fallos grandes salen muy caros.
+
+05:26.191 --> 05:31.967
+Si hacemos la media de esos cuadrados obtenemos el error cuadrático medio, nuestra
+
+05:31.967 --> 05:33.305
+función de pérdida.
+
+05:33.905 --> 05:37.204
+Al mover la recta, los cuadrados crecen o encogen.
+
+05:37.204 --> 05:40.371
+Buscamos la recta que hace mínima el área total.
+
+05:40.371 --> 05:41.031
+Y es esta.
+
+05:44.153 --> 05:50.177
+Antes de seguir, calculemos un error cuadrático medio entero, para que no sea una
+
+05:50.177 --> 05:56.276
+fórmula abstracta. Probemos con una recta inventada: h(x) igual a cinco más 0,4 x.
+
+05:56.876 --> 06:04.294
+Para el primer día, x vale menos uno. La predicción es cinco menos 0,4: 4,6.
+
+06:04.294 --> 06:10.540
+La temperatura real era dos. El error, dos menos 4,6, menos 2,6.
+
+06:10.540 --> 06:12.492
+Y al cuadrado, 6,76.
+
+06:13.092 --> 06:19.451
+Segundo día: cinco más 1,2, 6,2. Error, menos 2,2.
+
+06:19.451 --> 06:21.741
+Al cuadrado, 4,84.
+
+06:22.341 --> 06:34.086
+Tercero: 7,8, error menos 0,8, cuadrado 0,64. Cuarto: 8,6, error 3,4, cuadrado
+
+06:34.086 --> 06:34.990
+11,56.
+
+06:35.590 --> 06:41.704
+Sumamos los cuadrados: 23,8. Y dividimos entre cuatro ejemplos: 5,95.
+
+06:41.704 --> 06:45.869
+Ese es el error cuadrático medio de esta recta.
+
+06:46.469 --> 06:51.260
+Por sí solo, ese número no dice gran cosa. Sirve para comparar.
+
+06:51.260 --> 06:56.508
+La recta óptima, que ahora vamos a encontrar, tiene un error de 1,60.
+
+06:56.508 --> 07:02.744
+Y para interpretarlo, se suele hacer la raíz: la raíz de 1,60 son unos 1,3 grados,
+
+07:02.744 --> 07:06.850
+que ya está en las mismas unidades que la temperatura.
+
+07:08.153 --> 07:11.090
+Aquí hay un cambio de mirada que es fundamental.
+
+07:11.090 --> 07:14.332
+Hasta ahora pensábamos en la recta como función de x.
+
+07:14.332 --> 07:17.451
+Ahora pensad en el error como función de los pesos.
+
+07:18.051 --> 07:21.626
+Los datos ya están recogidos, no van a cambiar.
+
+07:21.626 --> 07:27.636
+Lo que podemos mover son w₀ y w₁. Cada pareja de pesos es una recta distinta, y
+
+07:27.636 --> 07:29.461
+tiene un error distinto.
+
+07:30.061 --> 07:35.386
+Si dibujamos ese error para todas las parejas, sale una superficie con forma de
+
+07:35.386 --> 07:40.981
+cuenco. Aquí la vemos desde arriba, como un mapa de altitud: cuanto más oscuro, más
+
+07:40.981 --> 07:41.385
+abajo.
+
+07:41.985 --> 07:47.094
+Cada punto de este mapa es una recta entera. Y en el fondo del cuenco hay un único
+
+07:47.094 --> 07:49.648
+punto, el mejor. Entrenar es encontrarlo.
+
+07:50.248 --> 07:55.013
+¿Cómo se reconoce el fondo de un cuenco? Porque el suelo está plano: no hay
+
+07:55.013 --> 08:00.095
+pendiente en ninguna dirección. En lenguaje matemático, las derivadas respecto a
+
+08:00.095 --> 08:04.033
+cada peso valen cero. Y esa es la llave de la solución exacta.
+
+08:05.353 --> 08:10.193
+Vamos a deducir las fórmulas, porque no quiero que parezcan caídas del cielo.
+
+08:10.193 --> 08:13.147
+Partimos de la suma de los errores al cuadrado.
+
+08:13.747 --> 08:19.498
+Derivamos respecto a w₀. El cuadrado baja un dos, y la derivada de lo de dentro es
+
+08:19.498 --> 08:23.356
+menos uno. Igualamos a cero, y el menos dos desaparece.
+
+08:23.956 --> 08:29.679
+Si despejamos w₀, obtenemos la media de y menos w₁ por la media de x.
+
+08:29.679 --> 08:36.398
+Tiene una lectura preciosa: la mejor recta siempre pasa por el punto medio de los
+
+08:36.398 --> 08:36.896
+datos.
+
+08:37.496 --> 08:43.618
+Derivamos ahora respecto a w₁. Es igual, pero la derivada de lo de dentro es menos
+
+08:43.618 --> 08:46.530
+x, así que aparece una x multiplicando.
+
+08:47.130 --> 08:52.542
+Tenemos dos ecuaciones con dos incógnitas. Sustituyendo la primera en la segunda y
+
+08:52.542 --> 08:55.379
+ordenando, sale la fórmula de la pendiente.
+
+08:56.687 --> 09:01.733
+Ya tenemos las dos expresiones. Vamos a aplicarlas a nuestros cuatro días de
+
+09:01.733 --> 09:02.596
+temperaturas.
+
+09:03.196 --> 09:07.756
+Impresionan un poco, pero solo necesitamos cuatro sumas.
+
+09:07.756 --> 09:11.746
+Preparamos una tabla con x, y, su producto, y x².
+
+09:12.946 --> 09:18.151
+Hay cuatro ejemplos, así que ene es cuatro. Sustituimos.
+
+09:18.151 --> 09:25.494
+Arriba, cuatro veces 167 menos 18 veces 25. Abajo, cuatro veces 140 menos 18 al
+
+09:25.494 --> 09:26.330
+cuadrado.
+
+09:26.930 --> 09:34.956
+Queda 218 entre 236, que es 0,924. Esa es la pendiente.
+
+09:35.556 --> 09:44.622
+Y con la pendiente sacamos el otro peso: 25 menos 0,924 por 18, dividido entre
+
+09:44.622 --> 09:46.598
+cuatro, da 2,093.
+
+09:47.198 --> 09:53.201
+Volvemos a la pregunta del principio. Con cero grados en A, el segundo término
+
+09:53.201 --> 09:57.126
+desaparece, y la predicción es w₀: unos 2,1 grados.
+
+09:58.453 --> 10:02.452
+En un examen, conviene saber comprobar el resultado.
+
+10:02.452 --> 10:08.682
+Hay dos pruebas rápidas. La primera: la recta tiene que pasar por el punto medio.
+
+10:08.682 --> 10:14.834
+La media de x es dieciocho entre cuatro, 4,5. La de y, veinticinco entre cuatro,
+
+10:14.834 --> 10:15.219
+6,25.
+
+10:15.819 --> 10:25.640
+Sustituyo: 2,093 más 0,924 por 4,5, da 6,25. Correcto.
+
+10:26.240 --> 10:31.589
+La segunda: en la mejor recta, los errores suman cero.
+
+10:31.589 --> 10:39.217
+Lo que se queda corto en unos puntos se compensa con lo que se pasa en otros.
+
+10:39.217 --> 10:43.773
+Veámoslo: 0,83, menos 0,86, menos 1,56 y 1,59.
+
+10:43.773 --> 10:44.863
+Suman cero.
+
+10:45.463 --> 10:48.896
+Y si algo no cuadra, casi siempre es una suma mal hecha.
+
+10:48.896 --> 10:51.225
+Repasad la tabla antes que la fórmula.
+
+10:52.553 --> 10:58.300
+Con muchas variables, el mismo razonamiento, derivar e igualar a cero, da un sistema
+
+10:58.300 --> 11:02.406
+de ecuaciones que se escribe de forma compacta con matrices.
+
+11:02.406 --> 11:03.911
+Es la ecuación normal.
+
+11:04.511 --> 11:08.568
+Aquí x mayúscula es la matriz de datos, con la columna de unos.
+
+11:08.568 --> 11:12.948
+Con esa fórmula, cualquier regresión lineal se resuelve de un golpe.
+
+11:12.948 --> 11:14.687
+¿Por qué no usarla siempre?
+
+11:15.287 --> 11:20.757
+Primera razón: hay que invertir una matriz con tantas filas como variables, y el
+
+11:20.757 --> 11:25.954
+coste crece con el cubo. Con diez veces más variables, mil veces más tiempo.
+
+11:26.554 --> 11:32.329
+Segunda: si dos variables dicen lo mismo, por ejemplo una altura en metros y en
+
+11:32.329 --> 11:35.546
+centímetros, la matriz no se puede invertir.
+
+11:36.146 --> 11:41.767
+Y tercera, la decisiva: esto solo funciona porque el modelo es lineal y la pérdida
+
+11:41.767 --> 11:47.320
+es cuadrática. En cuanto cambiemos algo, y lo cambiaremos en dos clases, no habrá
+
+11:47.320 --> 11:50.816
+fórmula. Necesitamos un método que sirva para todo.
+
+11:52.120 --> 11:57.801
+Repasemos lo esencial. Un modelo lineal predice con el producto escalar de pesos y
+
+11:57.801 --> 11:59.810
+entradas, con un uno delante.
+
+12:00.410 --> 12:06.074
+La pérdida es la media de los errores al cuadrado, y es una función de los pesos, no
+
+12:06.074 --> 12:06.951
+de los datos.
+
+12:07.551 --> 12:12.142
+Tiene forma de cuenco, con un único mínimo, donde las derivadas son cero.
+
+12:12.742 --> 12:16.631
+Y para una variable, la solución se calcula con cuatro sumas.
+
+12:17.231 --> 12:22.472
+En la próxima clase veremos el método que sirve para todos los modelos: el descenso
+
+12:22.472 --> 12:23.546
+por el gradiente.

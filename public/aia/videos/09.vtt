@@ -1,0 +1,445 @@
+WEBVTT
+
+00:00.120 --> 00:03.728
+Hola a todos. El perceptrón decide, pero no duda.
+
+00:03.728 --> 00:08.955
+Hoy veremos la regresión logística, que en vez de un sí o un no, da una
+
+00:08.955 --> 00:14.698
+probabilidad. A pesar del nombre, es un clasificador, y uno de los más usados.
+
+00:14.698 --> 00:20.809
+Es, además, pregunta fija de examen, así que resolveremos uno entero, el de 2023, y
+
+00:20.809 --> 00:24.049
+al final la ampliaremos a más de dos clases.
+
+00:25.353 --> 00:30.168
+Pensad en un médico con dos pacientes. Del primero, el modelo dice: enfermo.
+
+00:30.168 --> 00:32.639
+Del segundo, también. ¿Los trata igual?
+
+00:33.239 --> 00:38.474
+Ahora imaginad que dice: el primero, con un 98 % de probabilidad.
+
+00:38.474 --> 00:42.905
+El segundo, con un 53. La decisión cambia por completo.
+
+00:42.905 --> 00:45.643
+Al segundo le haremos más pruebas.
+
+00:46.243 --> 00:51.357
+Una probabilidad nos permite, además, elegir dónde poner el corte.
+
+00:51.357 --> 00:56.935
+Para un filtro de spam, quizá exijamos un 90 % antes de tirar un correo.
+
+00:56.935 --> 01:02.668
+Para detectar una enfermedad grave, nos basta con un 20 % para investigar.
+
+01:03.268 --> 01:07.965
+¿Por qué no usar la regresión lineal directamente, y leer su salida como
+
+01:07.965 --> 01:10.966
+probabilidad? Porque puede dar 1,7, o menos 3.
+
+01:10.966 --> 01:15.989
+Necesitamos algo que convierta cualquier número en un valor entre cero y uno.
+
+01:17.320 --> 01:22.046
+La solución es cambiar el escalón por una curva suave: la sigmoide.
+
+01:22.646 --> 01:26.438
+Se define como uno, entre uno más e elevado a menos zeta.
+
+01:26.438 --> 01:32.027
+Sea cual sea la entrada, el resultado siempre está entre cero y uno, así que podemos
+
+01:32.027 --> 01:33.956
+leerlo como una probabilidad.
+
+01:34.556 --> 01:39.460
+Mirad los valores. En cero vale exactamente un medio: el punto está sobre la
+
+01:39.460 --> 01:42.041
+frontera, y el modelo no sabe qué decir.
+
+01:42.641 --> 01:51.055
+En uno, 0,73. En dos, 0,88. En tres, 0,95. Cuanto más lejos de la frontera, más
+
+01:51.055 --> 01:51.801
+seguro.
+
+01:52.401 --> 01:57.161
+Y es simétrica: en menos dos vale 0,12, que es uno menos 0,88.
+
+01:57.161 --> 02:02.612
+Memorizad estos tres valores, porque ahorran mucho tiempo en el examen.
+
+02:03.212 --> 02:07.930
+La frontera sigue siendo una recta. La diferencia es que ahora la transición es
+
+02:07.930 --> 02:08.407
+gradual.
+
+02:09.720 --> 02:15.292
+Los pesos de una regresión logística se pueden interpretar, y es una de las razones
+
+02:15.292 --> 02:20.863
+de su éxito. Para eso necesitamos una idea: las posibilidades, u odds, como se dice
+
+02:20.863 --> 02:26.167
+en las apuestas. Es la probabilidad de que sí, entre la probabilidad de que no.
+
+02:26.767 --> 02:34.146
+Si la probabilidad es 0,8, las posibilidades son 0,8 entre 0,2: cuatro a uno.
+
+02:34.146 --> 02:36.638
+Si es un medio, uno a uno.
+
+02:37.238 --> 02:42.819
+Pues bien, despejando de la sigmoide, resulta que el logaritmo de esas posibilidades
+
+02:42.819 --> 02:47.270
+es justo el producto escalar. Es decir, la parte lineal del modelo.
+
+02:47.870 --> 02:53.143
+¿Qué quiere decir? Que si una variable aumenta en uno, las posibilidades se
+
+02:53.143 --> 02:59.049
+multiplican por e elevado a su peso. Por ejemplo, con un peso de 0,7, se multiplican
+
+02:59.049 --> 02:59.612
+por dos.
+
+03:00.212 --> 03:05.606
+Así, un médico puede leer el modelo: por cada año más de fumador, las posibilidades
+
+03:05.606 --> 03:10.285
+de enfermar se multiplican por tanto. No todos los modelos permiten eso.
+
+03:11.587 --> 03:15.545
+¿Qué pérdida usamos? Los errores al cuadrado no van bien aquí.
+
+03:15.545 --> 03:20.716
+Usamos la entropía cruzada, que castiga según lo sorprendido que queda el modelo.
+
+03:21.316 --> 03:24.860
+Parece complicada, pero solo se usa la mitad cada vez.
+
+03:24.860 --> 03:28.273
+Si la clase real es uno, queda menos logaritmo de p.
+
+03:28.273 --> 03:31.095
+Si es cero, menos logaritmo de uno menos p.
+
+03:31.695 --> 03:38.562
+Dibujemos el primer caso. Si la clase es uno y el modelo dice 0,99, la pérdida es
+
+03:38.562 --> 03:40.258
+casi cero. Muy bien.
+
+03:40.858 --> 03:48.654
+Si dice 0,5, la pérdida es 0,69. Pero si dice 0,01, es decir, está convencidísimo de
+
+03:48.654 --> 03:56.358
+que no, la pérdida se dispara a 4,6. Equivocarse con mucha seguridad sale carísimo.
+
+03:56.958 --> 04:02.698
+Otra ventaja: combinada con la sigmoide, esta pérdida tiene forma de cuenco, con un
+
+04:02.698 --> 04:07.609
+único mínimo. El descenso por el gradiente no se puede quedar atascado.
+
+04:08.920 --> 04:11.862
+La entropía cruzada no es un invento caprichoso.
+
+04:11.862 --> 04:16.642
+Sale de una pregunta muy natural: ¿qué probabilidad le daba el modelo a lo que
+
+04:16.642 --> 04:20.319
+realmente ha pasado? Buscamos los pesos que la hacen máxima.
+
+04:20.319 --> 04:22.158
+Se llama máxima verosimilitud.
+
+04:22.758 --> 04:30.652
+Supongamos tres ejemplos. Los dos primeros son positivos, y el modelo les daba 0,5 y
+
+04:30.652 --> 04:38.452
+0,88. El tercero es negativo, y le daba 0,73 de ser positivo, así que a lo que pasó
+
+04:38.452 --> 04:39.673
+le daba 0,27.
+
+04:40.273 --> 04:45.041
+La probabilidad de los tres a la vez es el producto: 0,12.
+
+04:45.641 --> 04:50.423
+Pero multiplicar miles de números menores que uno da cero en el ordenador.
+
+04:50.423 --> 04:54.559
+El truco es tomar logaritmos, que convierten productos en sumas.
+
+04:54.559 --> 04:59.859
+Y como los logaritmos salen negativos, les cambiamos el signo, para tener algo que
+
+04:59.859 --> 05:00.505
+minimizar.
+
+05:01.105 --> 05:06.559
+Y eso es, exactamente, la entropía cruzada. Minimizarla equivale a hacer lo más
+
+05:06.559 --> 05:12.151
+probable posible lo que hemos observado. Guardad ese 2,13, porque aparecerá en el
+
+05:12.151 --> 05:14.291
+examen de dentro de un momento.
+
+05:15.620 --> 05:21.116
+Ahora viene la sorpresa. Hay que derivar la entropía cruzada de la sigmoide respecto
+
+05:21.116 --> 05:23.864
+a cada peso. Usamos la regla de la cadena.
+
+05:24.464 --> 05:29.161
+El primer factor es p menos y, dividido entre p por uno menos p.
+
+05:29.161 --> 05:34.445
+El segundo, la derivada de la sigmoide, es justamente p por uno menos p.
+
+05:34.445 --> 05:35.692
+Y el tercero, xᵢ.
+
+05:36.292 --> 05:40.701
+Se cancelan. Y lo que queda es limpísimo: p menos y, por xᵢ.
+
+05:41.301 --> 05:44.588
+Al cambiar de signo para bajar, obtenemos la regla.
+
+05:44.588 --> 05:49.939
+¿Os suena? Es idéntica a la de la regresión lineal y a la del perceptrón: tasa, por
+
+05:49.939 --> 05:52.066
+real menos predicho, por entrada.
+
+05:52.666 --> 05:58.155
+Lo único que cambia de un modelo a otro es cómo se calcula lo predicho: el valor tal
+
+05:58.155 --> 06:01.945
+cual, el escalón o la sigmoide. Una fórmula, tres modelos.
+
+06:03.253 --> 06:07.161
+Vamos con un ejercicio real de examen, el de 2023.
+
+06:07.161 --> 06:12.007
+Tres ejemplos: uno, cero, positivo. Cero, menos uno, positivo.
+
+06:12.007 --> 06:14.117
+Y menos uno, uno, negativo.
+
+06:14.717 --> 06:18.632
+Pesos iniciales: uno, menos uno y menos uno. Tasa 0,1.
+
+06:18.632 --> 06:23.996
+Nos piden un paso en modo batch, es decir, con los tres ejemplos a la vez.
+
+06:24.596 --> 06:30.402
+Paso uno: el producto escalar de cada ejemplo, sin olvidar el uno de w₀.
+
+06:30.402 --> 06:32.983
+El primero: uno menos uno, cero.
+
+06:33.583 --> 06:39.681
+El segundo: uno, menos cero, más uno, dos. El tercero: uno, más uno, menos uno, uno.
+
+06:40.281 --> 06:49.058
+Paso dos: la sigmoide. Son justo los valores de la tabla: 0,5, 0,88 y 0,73.
+
+06:49.658 --> 06:53.748
+Paso tres: el error, real menos predicho. 0,5.
+
+06:53.748 --> 07:00.504
+0,12. Y menos 0,73, porque el tercero era negativo y el modelo decía que sí.
+
+07:01.104 --> 07:06.894
+Paso cuatro: multiplicar cada error por su vector de entrada completo, y sumar los
+
+07:06.894 --> 07:07.247
+tres.
+
+07:07.847 --> 07:17.595
+Componente a componente. La primera: 0,5 más 0,12 menos 0,73, menos 0,11.
+
+07:17.595 --> 07:28.011
+La segunda, 0,5 más 0,73, 1,23. La tercera, menos 0,12 menos 0,73, menos 0,85.
+
+07:28.611 --> 07:36.981
+Paso cinco: multiplicamos por la tasa y sumamos a los pesos viejos.
+
+07:36.981 --> 07:42.478
+Resultado: 0,989, menos 0,877 y menos 1,085.
+
+07:43.078 --> 07:50.385
+Comprobación, que siempre da puntos: la entropía cruzada total era 2,133, y con los
+
+07:50.385 --> 07:55.844
+pesos nuevos es 1,915. Ha bajado. Vamos en la buena dirección.
+
+07:57.153 --> 08:02.937
+Es un ejercicio que se repite casi cada año, así que repasemos los fallos típicos.
+
+08:02.937 --> 08:08.649
+El primero, olvidar el uno de w₀. Los datos del enunciado traen dos números, pero
+
+08:08.649 --> 08:10.412
+los vectores tienen tres.
+
+08:11.012 --> 08:15.429
+Segundo, restar al revés. Es real menos predicho, si vamos a sumar.
+
+08:15.429 --> 08:19.581
+Si lo hacéis como predicho menos real, entonces hay que restar.
+
+08:19.581 --> 08:22.613
+Cualquiera de las dos vale, pero no mezcladas.
+
+08:23.213 --> 08:26.462
+Tercero, usar la clase en vez de la probabilidad.
+
+08:26.462 --> 08:31.433
+El error se calcula con la sigmoide, con decimales, no con el cero o el uno
+
+08:31.433 --> 08:33.820
+redondeado. Eso sería el perceptrón.
+
+08:34.420 --> 08:38.249
+Y cuarto, actualizar a mitad de camino cuando piden batch.
+
+08:38.249 --> 08:43.662
+En batch, los tres errores se calculan con los pesos iniciales, y se actualiza una
+
+08:43.662 --> 08:44.257
+sola vez.
+
+08:44.857 --> 08:53.478
+Si además os piden clasificar un ejemplo nuevo con los pesos obtenidos, basta mirar
+
+08:53.478 --> 09:01.789
+el signo. Por ejemplo, el punto uno, uno: 0,989 menos 0,877 menos 1,085 da menos
+
+09:01.789 --> 09:09.995
+0,973. Es negativo, así que clase cero, con una probabilidad de ser positivo de
+
+09:09.995 --> 09:10.514
+0,27.
+
+09:11.820 --> 09:16.590
+¿Y si hay más de dos clases? Una opción es uno contra el resto: entrenamos un
+
+09:16.590 --> 09:19.935
+clasificador por clase, y gana el que esté más seguro.
+
+09:20.535 --> 09:24.669
+La otra es softmax, la generalización natural de la sigmoide.
+
+09:24.669 --> 09:30.090
+Cada clase da una puntuación, y las convertimos en probabilidades que suman uno.
+
+09:30.690 --> 09:38.913
+Un ejemplo, con puntuaciones dos, uno y cero. Primero, exponenciales: 7,39, 2,72 y
+
+09:38.913 --> 09:39.314
+uno.
+
+09:39.914 --> 09:50.643
+Suman 11,11. Dividimos cada una entre la suma: 0,665, 0,245 y 0,090.
+
+09:52.043 --> 09:56.955
+Suman uno, y el orden se conserva. La clase A gana, con un 66 %.
+
+09:56.955 --> 10:01.714
+Volveremos a ver softmax en la salida de las redes neuronales.
+
+10:03.020 --> 10:08.518
+¿Y cómo se mide el error con varias clases? Igual que antes: menos el logaritmo de
+
+10:08.518 --> 10:11.938
+la probabilidad que se le daba a la clase correcta.
+
+10:11.938 --> 10:14.955
+Nada más. Las otras no aparecen directamente.
+
+10:15.555 --> 10:22.852
+En nuestro ejemplo, las probabilidades eran 0,665, 0,245 y 0,090.
+
+10:22.852 --> 10:28.465
+Si la clase correcta era la A, la pérdida es 0,41.
+
+10:28.465 --> 10:36.772
+Si era la C, 2,41. Mucho mayor, porque el modelo casi la había descartado.
+
+10:37.372 --> 10:43.023
+Las clases se escriben como vectores con un uno en su posición, y ceros en el resto.
+
+10:43.023 --> 10:44.839
+Es la codificación one-hot.
+
+10:45.439 --> 10:53.304
+Y el gradiente, otra vez, es predicho menos real, componente a componente.
+
+10:53.304 --> 10:58.830
+Si la correcta es la B: 0,665, menos 0,755, y 0,090.
+
+10:58.830 --> 11:04.356
+Es decir, baja la A, sube la B, y baja un poco la C.
+
+11:04.956 --> 11:09.381
+Y con dos clases, softmax se convierte exactamente en la sigmoide.
+
+11:09.381 --> 11:10.185
+Todo encaja.
+
+11:11.487 --> 11:14.746
+En código es muy breve. Escalamos, y entrenamos.
+
+11:15.346 --> 11:20.931
+Predict devuelve la clase. Predict proba, las probabilidades, con una columna por
+
+11:20.931 --> 11:21.344
+clase.
+
+11:21.944 --> 11:25.367
+Y si queremos otro umbral, lo aplicamos nosotros.
+
+11:25.367 --> 11:29.279
+Aquí, solo decimos sí cuando la probabilidad supera 0,9.
+
+11:29.879 --> 11:34.882
+Recordad que C es la inversa de lambda. Y que scikit-learn regulariza por defecto,
+
+11:34.882 --> 11:36.285
+aunque no se lo pidáis.
+
+11:37.587 --> 11:43.360
+Recapitulemos. La sigmoide convierte el producto escalar en probabilidad: en cero,
+
+11:43.360 --> 11:43.994
+un medio.
+
+11:44.594 --> 11:49.918
+Se entrena minimizando la entropía cruzada, que castiga las equivocaciones seguras.
+
+11:50.518 --> 11:55.758
+La regla de actualización es la de siempre, con la sigmoide en lugar del escalón.
+
+11:56.358 --> 12:01.410
+La frontera sigue siendo una recta: no hemos ganado flexibilidad, sino información.
+
+12:02.010 --> 12:05.234
+Y softmax lo generaliza a cualquier número de clases.
+
+12:05.834 --> 12:11.003
+En la próxima clase nos olvidamos de las rectas, y preguntamos a los vecinos.
