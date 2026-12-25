@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
-import { asignaturas, url } from '../lib/asignaturas';
-interface Props { titulo?: string; descripcion?: string; asignatura?: string }
-const { titulo, descripcion = 'Vídeos, teoría y ejercicios resueltos, ordenados por temas.', asignatura } = Astro.props;
+import { url } from '../lib/curso';
+interface Props { titulo?: string; descripcion?: string }
+const { titulo, descripcion = 'Ampliación de Inteligencia Artificial: vídeos, teoría y ejercicios resueltos, ordenados por temas.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -22,7 +22,7 @@ const { titulo, descripcion = 'Vídeos, teoría y ejercicios resueltos, ordenado
     <header class="cabecera">
       <nav aria-label="Principal">
         <a class="marca" href={url('')}>Apuntes AIA</a>
-        {asignaturas.map((a) => <a href={url(`${a.id}/`)} title={a.nombre} aria-current={asignatura === a.id ? 'true' : undefined}>{asignaturas.length === 1 ? "Temas" : a.siglas}</a>)}
+        <a href={url('#tema-1')}>Temas</a>
         <a class="fin" href={url('buscar/')}>Buscar</a>
         <button type="button" id="cambiar-tema" aria-label="Cambiar entre modo claro y oscuro">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg>

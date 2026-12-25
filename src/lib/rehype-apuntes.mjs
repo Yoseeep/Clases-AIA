@@ -1,6 +1,6 @@
 // Adapta el Markdown de los apuntes:
 //  - da a cada apartado un identificador estable (s2-4 en teoría, ej-7 en ejercicios);
-//  - enlaza cada apartado con la clase en vídeo que lo explica (según asignatura.json);
+//  - enlaza cada apartado con la clase en vídeo que lo explica (según curso.json);
 //  - esconde lo que va detrás de «<!-- solución -->» en un desplegable;
 //  - separa las fórmulas unidas con «, \qquad» para que en el móvil bajen de línea;
 //  - quita el punto a las listas que ya van con a), b), c);
@@ -35,10 +35,10 @@ function separar(tex) {
 export default function rehypeApuntes({ base = '/' } = {}) {
   const raiz = base.replace(/\/$/, '');
   return (arbol, archivo) => {
-    const ruta = archivo.path?.replaceAll('\\', '/').match(/contenido\/([^/]+)\/tema-(\d+)\/(teoria|ejercicios)\.md$/);
+    const ruta = archivo.path?.replaceAll('\\', '/').match(/contenido\/tema-(\d+)\/(teoria|ejercicios)\.md$/);
     if (!ruta) return;
-    const [, asignatura, tema, tipo] = ruta;
-    const ficha = JSON.parse(readFileSync(join(dirname(archivo.path), '..', 'asignatura.json'), 'utf8'));
+    const [, tema, tipo] = ruta;
+    const ficha = JSON.parse(readFileSync(join(dirname(archivo.path), '..', 'curso.json'), 'utf8'));
     const clases = ficha.temas.find((t) => t.n === Number(tema)).clases;
     const pendientes = new Set(clases.flatMap((c) => c[tipo].map(String)));
 
@@ -69,11 +69,11 @@ export default function rehypeApuntes({ base = '/' } = {}) {
       if (suyas.length) {
         salida.push(
           el('p', { className: ['ver-clase'] }, suyas.map((c) =>
-            el('a', { href: `${raiz}/${asignatura}/clases/${c.slug}/` }, [texto(`Clase ${c.n}: ${c.titulo}`)]))),
+            el('a', { href: `${raiz}/clases/${c.slug}/` }, [texto(`Clase ${c.n}: ${c.titulo}`)]))),
         );
       }
     }
-    if (pendientes.size) throw new Error(`${archivo.path}: asignatura.json cita apartados que no existen: ${[...pendientes].join(', ')}`);
+    if (pendientes.size) throw new Error(`${archivo.path}: curso.json cita apartados que no existen: ${[...pendientes].join(', ')}`);
     arbol.children = salida;
 
     visit(arbol, 'element', (nodo, i, padre) => {

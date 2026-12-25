@@ -1,20 +1,20 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import { asignaturas, documento, url } from '../../../lib/asignaturas';
+import Base from '../../layouts/Base.astro';
+import { documento, temas, url } from '../../lib/curso';
 const TIPOS = { teoria: 'Teoría', ejercicios: 'Ejercicios' } as const;
-export const getStaticPaths = () => asignaturas.flatMap((a) => a.temas.flatMap((t) =>
-  (['teoria', 'ejercicios'] as const).filter((tipo) => documento(a, t, tipo)).map((tipo) => ({
-    params: { asignatura: a.id, tema: `tema-${t.n}`, tipo }, props: { a, t, tipo },
-  }))));
-const { a, t, tipo } = Astro.props;
-const doc = documento(a, t, tipo);
+export const getStaticPaths = () => temas.flatMap((t) =>
+  (['teoria', 'ejercicios'] as const).filter((tipo) => documento(t, tipo)).map((tipo) => ({
+    params: { tema: `tema-${t.n}`, tipo }, props: { t, tipo },
+  })));
+const { t, tipo } = Astro.props;
+const doc = documento(t, tipo);
 const { Content } = doc;
 const titulos = doc.getHeadings().filter((h: any) => h.depth === 2 || (tipo === 'ejercicios' && h.depth === 3));
-const sig = tipo === 'teoria' && documento(a, t, 'ejercicios')
-  ? { href: url(`${a.id}/tema-${t.n}/ejercicios/`), texto: `Ejercicios del tema ${t.n}` }
-  : a.temas.filter((x) => x.n === t.n + 1).map((x) => ({ href: url(`${a.id}/tema-${x.n}/teoria/`), texto: `Tema ${x.n}. ${x.titulo}` }))[0];
+const sig = tipo === 'teoria' && documento(t, 'ejercicios')
+  ? { href: url(`tema-${t.n}/ejercicios/`), texto: `Ejercicios del tema ${t.n}` }
+  : temas.filter((x) => x.n === t.n + 1).map((x) => ({ href: url(`tema-${x.n}/teoria/`), texto: `Tema ${x.n}. ${x.titulo}` }))[0];
 ---
-<Base titulo={`${TIPOS[tipo]}: ${t.titulo}`} asignatura={a.id}>
+<Base titulo={`${TIPOS[tipo]}: ${t.titulo}`}>
   <div class="pagina lectura">
     <aside class="indice">
       <details open>
@@ -27,12 +27,12 @@ const sig = tipo === 'teoria' && documento(a, t, 'ejercicios')
     <header data-pagefind-body>
       <h1>{TIPOS[tipo]}: {t.titulo.replace(/^./, (l) => (t.titulo.startsWith('Python') ? l : l.toLowerCase()))}</h1>
       <div class="pestanas" data-pagefind-ignore>
-        {(['teoria', 'ejercicios'] as const).filter((x) => documento(a, t, x)).map((x) => <a class="boton" aria-current={x === tipo ? 'page' : undefined} href={url(`${a.id}/tema-${t.n}/${x}/`)}>{TIPOS[x]}</a>)}
-        <a class="boton" href={url(`${a.id}/#tema-${t.n}`)}>Vídeos</a>
+        {(['teoria', 'ejercicios'] as const).filter((x) => documento(t, x)).map((x) => <a class="boton" aria-current={x === tipo ? 'page' : undefined} href={url(`tema-${t.n}/${x}/`)}>{TIPOS[x]}</a>)}
+        <a class="boton" href={url(`#tema-${t.n}`)}>Vídeos</a>
         {tipo === 'ejercicios' && <button class="boton" id="todas" type="button">Mostrar todas las soluciones</button>}
       </div>
     </header>
-    <article class="apuntes" data-pagefind-body data-documento={`${a.id}/tema-${t.n}/${tipo}`}><Content /></article>
+    <article class="apuntes" data-pagefind-body data-documento={`tema-${t.n}/${tipo}`}><Content /></article>
     {sig && <p class="siguiente"><span>Siguiente</span><a href={sig.href}>{sig.texto}</a></p>}
   </div>
 </Base>
@@ -71,7 +71,7 @@ const sig = tipo === 'teoria' && documento(a, t, 'ejercicios')
 
   // Listas de repaso: las casillas se pueden marcar y se recuerdan en este navegador.
   const documento = document.querySelector<HTMLElement>('[data-documento]')!.dataset.documento!;
-  const clave = `repaso:${documento}`;
+  const clave = `aia:repaso:${documento}`;
   const marcadas = new Set<string>(JSON.parse(localStorage.getItem(clave) || '[]'));
   for (const casilla of document.querySelectorAll<HTMLInputElement>('.task-list-item input')) {
     const texto = casilla.parentElement!.textContent!.trim();

@@ -1,44 +1,94 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cuadricula from '../components/Cuadricula.astro';
-import { asignaturas, url } from '../lib/asignaturas';
+import { documento, dos, minutos, temas, url, videos } from '../lib/curso';
+const primera = temas[0].clases[0];
+const total = Object.values(videos).reduce((s, v) => s + v.segundos, 0);
 ---
 <Base>
   <div class="pagina">
-    <div class="intro">
-      <h1>Apuntes AIA</h1>
-      <p>Clases en vídeo, teoría y ejercicios resueltos paso a paso, en el orden en que conviene estudiarlos.</p>
+    <div class="cab">
+      <div class="intro">
+        <h1>Apuntes AIA</h1>
+        <p>Ampliación de Inteligencia Artificial en {temas.length} temas y {Object.keys(videos).length} clases en vídeo ({Math.floor(total / 3600)}&nbsp;h {Math.round((total % 3600) / 60)}&nbsp;min), con la teoría y los ejercicios resueltos paso a paso.</p>
+      </div>
+      <a class="boton lleno" id="seguir" href={url(`clases/${primera.slug}/`)}>Empezar por la clase 1</a>
     </div>
-    {asignaturas.map((a) => (
-      <section class="asignatura">
-        <div class="cab">
-          <h2><a href={url(`${a.id}/`)}>{a.nombre}</a></h2>
-          <a class="boton lleno" data-seguir={a.id} href={url(`${a.id}/clases/${a.temas[0].clases[0].slug}/`)}>Empezar por la clase 1</a>
+    {temas.map((t) => (
+      <section id={`tema-${t.n}`}>
+        <div class="titulo">
+          <div>
+            <h2>Tema {t.n}. {t.titulo}</h2>
+            <p>{t.resumen}</p>
+          </div>
+          <div class="pestanas">
+            {documento(t, 'teoria') && <a class="boton" href={url(`tema-${t.n}/teoria/`)} aria-label={`Teoría del tema ${t.n}`}>Teoría</a>}
+            {documento(t, 'ejercicios') && <a class="boton" href={url(`tema-${t.n}/ejercicios/`)} aria-label={`Ejercicios del tema ${t.n}`}>Ejercicios</a>}
+          </div>
         </div>
-        <Cuadricula asignatura={a} />
+        <ol>
+          {t.clases.map((c) => (
+            <li><a href={url(`clases/${c.slug}/`)} data-clase={c.slug} data-n={c.n}>
+              <span class="n">{dos(c.n)}</span>
+              <span class="t"><b>{c.titulo}</b><span class="m">{minutos(videos[c.n]?.segundos)}<span class="estado"></span></span></span>
+            </a></li>
+          ))}
+        </ol>
       </section>
     ))}
   </div>
 </Base>
 
 <style>
-  .asignatura { margin-top: 3rem; }
-  .cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 2rem; margin-bottom: 1.25rem; }
-  h2 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); font-weight: 750; letter-spacing: -0.015em; margin: 0; }
-  h2 a { color: inherit; text-decoration: none; }
-  h2 a:hover { text-decoration: underline; text-decoration-color: var(--boli); }
+  .cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; }
+  section { margin-top: 3.25rem; scroll-margin-top: 5.5rem; }
+  .titulo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.75rem 2rem; margin-bottom: 1rem; }
+  h2 { font-size: 1.6rem; font-weight: 750; letter-spacing: -0.015em; margin: 0; }
+  .titulo p { margin: 0.2rem 0 0; color: var(--tinta-2); }
+
+  /* Papel cuadriculado: las casillas miden siempre un número entero de cuadros. */
+  ol {
+    --c: var(--lado);
+    list-style: none; margin: 0; padding: var(--c);
+    display: grid; grid-template-columns: repeat(auto-fill, calc(var(--c) * 16)); grid-auto-rows: minmax(calc(var(--c) * 3), auto); gap: var(--c);
+    background-image: linear-gradient(var(--cuadro) 1px, transparent 1px), linear-gradient(90deg, var(--cuadro) 1px, transparent 1px);
+    background-size: var(--c) var(--c);
+    box-shadow: inset -1px -1px var(--cuadro);
+  }
+  li a { display: grid; grid-template-columns: calc(var(--c) * 3) 1fr; width: calc(100% + 1px); height: calc(100% + 1px); background: var(--papel); border: 1.5px solid var(--boli); color: inherit; font-family: var(--ui); text-decoration: none; }
+  li a:hover, li a:focus-visible { outline: 3px solid var(--boli); outline-offset: 0; }
+  .n {
+    display: grid; place-items: center; border-right: 1.5px solid var(--boli); color: var(--boli); font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums;
+    background: linear-gradient(var(--amarillo), var(--amarillo)) bottom / 100% calc(var(--f, 0) * 100%) no-repeat;
+  }
+  .visto .n { background: var(--boli); color: var(--sobre-boli); }
+  .t { display: flex; flex-direction: column; justify-content: center; padding: 0.3rem 0.75rem; font-size: 1.0625rem; line-height: 1.22; }
+  .t b { font-weight: 650; }
+  .m { margin-top: 0.15rem; font-size: 0.95rem; color: var(--tinta-2); }
+  @media (max-width: 80rem) { ol { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); } }
+  @media (max-width: 34rem) { ol { margin-inline: -1rem; padding-inline: 1rem; grid-template-columns: minmax(0, 1fr); gap: calc(var(--c) / 2); } }
 </style>
 
 <script>
   import { leer } from '../lib/progreso';
-  // El botón lleva a la primera clase que falte por terminar.
-  for (const boton of document.querySelectorAll<HTMLAnchorElement>('[data-seguir]')) {
-    const avance = leer(boton.dataset.seguir!);
-    if (!Object.keys(avance).length) continue;
-    const casillas = [...document.querySelectorAll<HTMLAnchorElement>(`[data-asignatura="${boton.dataset.seguir}"] [data-clase]`)];
-    const falta = casillas.find((c) => (avance[c.dataset.clase!]?.f ?? 0) < 0.95);
-    if (!falta) { boton.hidden = true; boton.style.display = 'none'; continue; }
-    boton.href = falta.href;
-    boton.textContent = `Seguir por la clase ${Number(falta.textContent)}`;
+  // Cada casilla se rellena según lo visto, y el botón lleva a la primera clase sin terminar.
+  const avance = leer();
+  const casillas = [...document.querySelectorAll<HTMLAnchorElement>('[data-clase]')];
+  const visto = (c: HTMLElement) => avance[c.dataset.clase!]?.f ?? 0;
+  for (const c of casillas) {
+    const f = visto(c);
+    if (!f) continue;
+    c.style.setProperty('--f', String(f));
+    c.classList.toggle('visto', f >= 0.95);
+    c.querySelector('.estado')!.textContent = f >= 0.95 ? ', vista' : `, visto el ${Math.round(f * 100)} %`;
+  }
+  if (Object.keys(avance).length) {
+    const boton = document.querySelector<HTMLAnchorElement>('#seguir')!;
+    const falta = casillas.find((c) => visto(c) < 0.95);
+    if (falta) {
+      boton.href = falta.href;
+      boton.textContent = `Seguir por la clase ${falta.dataset.n}`;
+    } else {
+      boton.style.display = 'none';
+    }
   }
 </script>

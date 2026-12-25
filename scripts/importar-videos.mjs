@@ -1,19 +1,19 @@
-// Prepara los vídeos de una asignatura para la web.
-// Uso: node scripts/importar-videos.mjs <asignatura> <carpeta con "NN - título.mp4">
-// Por cada vídeo deja en public/<asignatura>/videos/ NN.mp4, NN.vtt y NN.jpg,
-// y anota la duración y los capítulos en src/contenido/<asignatura>/videos.json.
+// Prepara los vídeos de las clases para la web.
+// Uso: node scripts/importar-videos.mjs <carpeta con "NN - título.mp4">
+// Por cada vídeo deja en public/videos/ NN.mp4, NN.vtt y NN.jpg,
+// y anota la duración y los capítulos en src/contenido/videos.json.
 // Necesita ffmpeg. La imagen se copia sin tocar; la voz pasa a 80 kb/s mono.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [asignatura, carpeta] = process.argv.slice(2);
-if (!asignatura || !carpeta) {
-  console.error('Uso: node scripts/importar-videos.mjs <asignatura> <carpeta>');
+const [carpeta] = process.argv.slice(2);
+if (!carpeta) {
+  console.error('Uso: node scripts/importar-videos.mjs <carpeta>');
   process.exit(1);
 }
-const salida = join('public', asignatura, 'videos');
-const ficha = join('src/contenido', asignatura, 'videos.json');
+const salida = 'public/videos';
+const ficha = 'src/contenido/videos.json';
 mkdirSync(salida, { recursive: true });
 const datos = existsSync(ficha) ? JSON.parse(readFileSync(ficha, 'utf8')) : {};
 const ffmpeg = (...args) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args]);
