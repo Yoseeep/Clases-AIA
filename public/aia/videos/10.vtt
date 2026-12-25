@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00.120 --> 00:03.688
+Bienvenidos. Hoy cambiamos por completo de filosofía.
+
+00:03.688 --> 00:09.007
+Los modelos anteriores resumían los datos en unos pocos pesos, y después podían
+
+00:09.007 --> 00:14.663
+tirar los datos. El de hoy hace justo lo contrario: no resume nada, guarda todos los
+
+00:14.663 --> 00:18.837
+ejemplos, y cuando le preguntan, busca los que más se parecen.
+
+00:18.837 --> 00:24.425
+Es tan intuitivo que se explica en un minuto, pero tiene varias trampas que merecen
+
+00:24.425 --> 00:25.502
+la clase entera.
+
+00:26.820 --> 00:31.796
+La primera idea es de sentido común: dime con quién andas y te diré quién eres.
+
+00:31.796 --> 00:36.520
+Para clasificar un punto nuevo, miramos los ejemplos más parecidos y votan.
+
+00:37.120 --> 00:40.114
+Con k igual a uno, miramos solo el más cercano.
+
+00:40.114 --> 00:42.025
+Es rojo, así que decimos rojo.
+
+00:42.625 --> 00:47.258
+Con k igual a cuatro, el círculo crece hasta incluir cuatro vecinos.
+
+00:47.258 --> 00:50.869
+Ahora hay que contar votos: rojos, tres; azules, uno.
+
+00:50.869 --> 00:53.527
+Sale rojo otra vez, pero con más apoyo.
+
+00:54.127 --> 00:57.190
+Fijaos en lo curioso: aquí no hay entrenamiento.
+
+00:57.190 --> 01:02.039
+El modelo son los propios datos. Por eso predecir es lento: hay que medir la
+
+01:02.039 --> 01:03.188
+distancia a todos.
+
+01:03.788 --> 01:09.474
+¿Cómo se elige k? Con k muy pequeño, el modelo se fija en cada detalle, también en
+
+01:09.474 --> 01:14.953
+el ruido: sobreajusta. Con k muy grande, todo el mundo opina, y gana siempre la
+
+01:14.953 --> 01:17.311
+clase mayoritaria: se queda corto.
+
+01:17.911 --> 01:21.640
+El valor bueno está en medio, y se busca con validación.
+
+01:21.640 --> 01:25.703
+En problemas de dos clases, mejor impar, para evitar empates.
+
+01:27.020 --> 01:32.527
+Hagamos un ejercicio completo. Cinco ejemplos, con dos características, y un punto
+
+01:32.527 --> 01:33.937
+nuevo, el tres, tres.
+
+01:34.537 --> 01:39.619
+Primero, las distancias. Para el A: diferencia de dos en cada eje.
+
+01:39.619 --> 01:44.008
+Dos al cuadrado más dos al cuadrado, ocho. La raíz, 2,83.
+
+01:44.608 --> 01:51.007
+El B: uno y dos. Uno más cuatro, cinco. 2,24. El C: dos y cero, cuatro.
+
+01:51.007 --> 01:52.269
+Distancia dos.
+
+01:52.869 --> 01:54.995
+El D está a uno. Y el E, a tres.
+
+01:55.595 --> 01:59.919
+Un atajo que ahorra tiempo: para ordenar no hace falta la raíz.
+
+01:59.919 --> 02:03.419
+El orden de las distancias al cuadrado es el mismo.
+
+02:03.419 --> 02:06.782
+Uno, cuatro, cinco, ocho y nueve: D, C, B, A y E.
+
+02:07.382 --> 02:13.017
+Con k igual a uno, decide D: rojo. Con k igual a tres, D, C y B: dos azules contra
+
+02:13.017 --> 02:18.445
+un rojo. Azul. Con k igual a cinco, tres azules contra dos rojos, también azul.
+
+02:19.045 --> 02:24.653
+La respuesta depende de k. Por eso, en un examen, y también en la vida real, hay que
+
+02:24.653 --> 02:28.191
+decir siempre qué k se ha usado, y con qué distancia.
+
+02:29.520 --> 02:34.852
+Miremos otra vez el caso de k igual a tres. Los dos azules ganan, pero el rojo está
+
+02:34.852 --> 02:38.128
+mucho más cerca. ¿No debería contar más su opinión?
+
+02:38.728 --> 02:44.725
+Es el voto ponderado: cada vecino vota con un peso igual al inverso de su distancia.
+
+02:44.725 --> 02:46.652
+Cuanto más cerca, más pesa.
+
+02:47.252 --> 02:56.612
+El rojo aporta uno entre uno: uno. Los azules, uno entre dos, 0,5, y uno entre 2,24,
+
+02:56.612 --> 02:58.952
+0,45. En total, 0,95.
+
+02:59.552 --> 03:04.905
+Gana el rojo, por muy poco. Con los mismos datos y el mismo k, la decisión cambia.
+
+03:04.905 --> 03:08.496
+En scikit-learn se activa con weights igual a distance.
+
+03:09.096 --> 03:11.980
+Tiene otra ventaja: casi elimina los empates.
+
+03:13.287 --> 03:18.080
+Todo depende de cómo midamos la distancia. La euclídea es la línea recta.
+
+03:18.080 --> 03:23.137
+La Manhattan es la suma de los desplazamientos, como ir por las calles de una
+
+03:23.137 --> 03:23.597
+ciudad.
+
+03:24.197 --> 03:29.079
+En este dibujo, tres a la derecha y cuatro arriba: la euclídea es cinco, y la
+
+03:29.079 --> 03:30.157
+Manhattan, siete.
+
+03:30.757 --> 03:36.339
+Y si las variables son categorías, usamos la distancia de Hamming: cuántos atributos
+
+03:36.339 --> 03:37.269
+son distintos.
+
+03:37.869 --> 03:43.169
+Y ahora la trampa. Imaginad dos variables: edad, en años, y salario, en euros.
+
+03:43.169 --> 03:47.586
+Una diferencia de mil euros aplasta cualquier diferencia de edad.
+
+03:47.586 --> 03:49.149
+La edad deja de contar.
+
+03:49.749 --> 03:55.341
+Según la distancia, el más parecido a P sería A, que le saca treinta y cinco años.
+
+03:55.341 --> 03:58.683
+Solo porque el salario está en una escala enorme.
+
+03:59.283 --> 04:04.927
+Por eso, con kNN y con cualquier método basado en distancias, hay que escalar las
+
+04:04.927 --> 04:06.669
+variables antes. Siempre.
+
+04:07.987 --> 04:11.870
+Terminemos el ejemplo del salario haciendo las cosas bien.
+
+04:11.870 --> 04:17.494
+Dividimos cada variable entre su rango habitual: cincuenta años de diferencia máxima
+
+04:17.494 --> 04:20.708
+en la edad, y cincuenta mil euros en el salario.
+
+04:21.308 --> 04:28.170
+Entre P y A hay treinta y cinco años: 0,70. Y cien euros: 0,002.
+
+04:28.170 --> 04:30.422
+La distancia es 0,70.
+
+04:31.022 --> 04:36.356
+Entre P y B hay un año, 0,02, y mil euros, 0,02.
+
+04:36.356 --> 04:38.801
+La distancia es 0,028.
+
+04:39.401 --> 04:42.970
+Ahora sí. B se parece veinticinco veces más a P que A.
+
+04:42.970 --> 04:46.275
+Es justo lo contrario de lo que salía sin escalar.
+
+04:46.875 --> 04:49.849
+Y no hace falta que las unidades sean absurdas.
+
+04:49.849 --> 04:55.101
+Basta con medir una longitud en milímetros en lugar de metros para que un modelo de
+
+04:55.101 --> 04:57.379
+vecinos cambie todas sus respuestas.
+
+04:58.687 --> 05:02.446
+¿Qué frontera dibuja este método? Hagamos un experimento.
+
+05:02.446 --> 05:07.987
+Colocamos cuarenta y cuatro ejemplos, con algo de ruido, y coloreamos cada punto del
+
+05:07.987 --> 05:10.032
+plano según lo que respondería.
+
+05:10.632 --> 05:13.907
+Con k igual a uno, la frontera es un archipiélago.
+
+05:13.907 --> 05:19.343
+Cada punto ruidoso crea su propia isla. Acierta el cien por cien del entrenamiento,
+
+05:19.343 --> 05:23.077
+porque el vecino más cercano de cada ejemplo es él mismo.
+
+05:23.077 --> 05:25.369
+Pero esas islas no significan nada.
+
+05:25.969 --> 05:31.519
+Con k igual a siete, las islas desaparecen, y queda una frontera suave y curva, que
+
+05:31.519 --> 05:33.926
+se parece mucho a la tendencia real.
+
+05:34.526 --> 05:39.642
+Y con k igual a treinta y nueve, casi todos opinan siempre, y el modelo apenas
+
+05:39.642 --> 05:41.740
+distingue zonas. Se queda corto.
+
+05:42.340 --> 05:46.826
+Fijaos en dos cosas. Una: esta frontera puede tener cualquier forma.
+
+05:46.826 --> 05:51.971
+Ya no estamos limitados a rectas. Y otra: k pequeño es el modelo complejo, y k
+
+05:51.971 --> 05:56.918
+grande, el simple. Es al revés de lo que mucha gente contesta en el examen.
+
+05:58.220 --> 06:03.071
+¿Cómo se busca el mejor k? Probando varios valores con validación cruzada, y
+
+06:03.071 --> 06:06.327
+quedándonos con el que mejor resultado dé de media.
+
+06:06.927 --> 06:11.798
+Como punto de partida, hay una regla sencilla: la raíz cuadrada del número de
+
+06:11.798 --> 06:14.771
+ejemplos. Con cien ejemplos, alrededor de diez.
+
+06:15.371 --> 06:18.716
+Con dos clases, mejor impar, para que no haya empates.
+
+06:18.716 --> 06:23.423
+Con tres clases, un k impar ya no lo garantiza: puede haber uno a uno a uno.
+
+06:24.023 --> 06:28.919
+Y si las clases están muy descompensadas, cuidado: con k grande, la clase
+
+06:28.919 --> 06:33.145
+mayoritaria gana por simple presencia. El voto ponderado ayuda.
+
+06:34.453 --> 06:37.563
+Con el mismo mecanismo se puede predecir un número.
+
+06:37.563 --> 06:40.673
+En lugar de votar, se hace la media de los vecinos.
+
+06:41.273 --> 06:48.913
+¿Cuánto vale este piso? Buscamos los tres pisos más parecidos, que se vendieron por
+
+06:48.913 --> 06:54.067
+200, 220 y 240 mil euros. Predicción: la media, 220 mil.
+
+06:54.667 --> 06:59.867
+Es literalmente lo que hace un tasador. Un detalle: nunca predecirá más que el
+
+06:59.867 --> 07:05.133
+máximo de los datos, ni menos que el mínimo, porque una media no puede salirse.
+
+07:05.133 --> 07:06.400
+No sabe extrapolar.
+
+07:07.720 --> 07:13.401
+Hagamos balance. A favor: es fácil de entender, no hay que entrenar, sirve para
+
+07:13.401 --> 07:17.573
+muchas clases, y se adapta a fronteras de cualquier forma.
+
+07:18.173 --> 07:22.346
+En contra: predecir es lento, y hay que guardar todos los datos.
+
+07:22.346 --> 07:26.975
+Con un millón de ejemplos, cada pregunta exige un millón de distancias.
+
+07:27.575 --> 07:33.220
+Las variables irrelevantes también hacen daño, porque suman ruido a la distancia, y
+
+07:33.220 --> 07:35.192
+el método no sabe ignorarlas.
+
+07:35.792 --> 07:41.333
+Y el más profundo: con muchas dimensiones, todos los puntos acaban estando casi
+
+07:41.333 --> 07:46.383
+igual de lejos unos de otros, y la palabra vecino deja de tener sentido.
+
+07:46.383 --> 07:52.064
+Se llama la maldición de la dimensión, y la veremos en el tema tres, junto con su
+
+07:52.064 --> 07:52.625
+remedio.
+
+07:53.953 --> 07:59.032
+Una pregunta. Entrenamos con k igual a uno, y evaluamos con los propios datos de
+
+07:59.032 --> 08:03.095
+entrenamiento. ¿Qué porcentaje de aciertos sale, y qué nos dice?
+
+08:07.695 --> 08:12.867
+Sale el cien por cien, salvo que haya ejemplos repetidos con clases distintas,
+
+08:12.867 --> 08:16.514
+porque el vecino más cercano de cada punto es él mismo.
+
+08:17.114 --> 08:21.128
+Y no nos dice absolutamente nada sobre cómo irá con datos nuevos.
+
+08:21.128 --> 08:25.452
+Es el ejemplo perfecto de por qué hay que separar un conjunto de test.
+
+08:26.753 --> 08:31.750
+Resumamos. Se miden distancias, se ordenan, y votan los k más cercanos.
+
+08:32.350 --> 08:37.206
+Euclídea en línea recta, Manhattan por calles, y Hamming para categorías.
+
+08:37.806 --> 08:39.129
+Escalar es obligatorio.
+
+08:39.729 --> 08:42.250
+K pequeño sobreajusta, k grande subajusta.
+
+08:42.850 --> 08:46.244
+Y el coste está en la predicción, no en el entrenamiento.
+
+08:46.844 --> 08:52.140
+En la próxima clase, árboles de decisión, y qué pasa cuando muchos votan juntos.

@@ -1,0 +1,412 @@
+WEBVTT
+
+00:00.120 --> 00:05.935
+Hola a todos. Hoy terminamos el tema dos con un clasificador que se basa en contar.
+
+00:05.935 --> 00:11.470
+Empezaremos entendiendo de verdad el teorema de Bayes, con un ejemplo que suele
+
+00:11.470 --> 00:14.763
+engañar a todo el mundo, incluidos los médicos.
+
+00:14.763 --> 00:20.368
+Después construiremos el clasificador Naive Bayes, y resolveremos a mano los dos
+
+00:20.368 --> 00:21.979
+ejercicios del boletín.
+
+00:23.287 --> 00:27.668
+Cambiamos de estrategia: probabilidades. Imaginad cien correos.
+
+00:27.668 --> 00:30.589
+Cuarenta son spam, y sesenta son normales.
+
+00:31.189 --> 00:35.917
+La palabra oferta aparece en treinta de los spam, y en seis de los normales.
+
+00:35.917 --> 00:40.707
+Ahora llega un correo con esa palabra. ¿Qué probabilidad hay de que sea spam?
+
+00:41.307 --> 00:44.567
+Nos olvidamos de los correos que no la tienen.
+
+00:44.567 --> 00:50.308
+Quedan treinta y seis, y treinta son spam. Treinta entre treinta y seis, un 83 %.
+
+00:50.908 --> 00:55.926
+Eso es el teorema de Bayes. Lo que hemos hecho, escrito con fórmulas, es
+
+00:55.926 --> 01:00.805
+probabilidad a priori, por verosimilitud, y dividir para que sume uno.
+
+01:01.405 --> 01:06.303
+Para decidir la clase, el denominador es el mismo en todas, así que podemos
+
+01:06.303 --> 01:09.242
+ignorarlo y quedarnos con el numerador mayor.
+
+01:10.553 --> 01:14.104
+Una enfermedad afecta a una de cada cien personas.
+
+01:14.104 --> 01:20.068
+Hay una prueba que detecta el 90 % de los enfermos, y que da un falso positivo en el
+
+01:20.068 --> 01:23.903
+9 % de los sanos. Te haces la prueba, y sale positiva.
+
+01:23.903 --> 01:26.885
+¿Qué probabilidad tienes de estar enfermo?
+
+01:30.485 --> 01:36.753
+Casi todo el mundo contesta que un 90 %. Hagamos la cuenta como antes, con personas.
+
+01:36.753 --> 01:37.723
+Imaginad mil.
+
+01:38.323 --> 01:42.429
+De esas mil, diez están enfermas, y 990 sanas.
+
+01:43.029 --> 01:51.168
+De las diez enfermas, nueve dan positivo. De las 990 sanas, el 9 %, unas 89, también
+
+01:51.168 --> 01:52.427
+dan positivo.
+
+01:53.027 --> 01:58.256
+En total hay noventa y ocho positivos, y solo nueve son enfermos de verdad.
+
+01:58.256 --> 02:00.695
+Nueve entre noventa y ocho: un 9 %.
+
+02:01.295 --> 02:06.648
+¿Por qué tan poco? Porque hay tantísimas personas sanas, que un pequeño porcentaje
+
+02:06.648 --> 02:10.043
+de ellas son muchas más que casi todos los enfermos.
+
+02:10.043 --> 02:15.395
+Es la probabilidad a priori, y olvidarla es el error más común con probabilidades.
+
+02:16.720 --> 02:21.185
+Traduzcamos el ejemplo a nuestro lenguaje. La clase es enfermo o sano.
+
+02:21.185 --> 02:26.480
+La prueba positiva es el dato que observamos. Y Bayes nos deja darle la vuelta a la
+
+02:26.480 --> 02:27.054
+pregunta.
+
+02:27.654 --> 02:31.772
+Lo que queremos es la probabilidad de la clase, sabiendo el dato.
+
+02:31.772 --> 02:37.093
+Eso no sabemos medirlo directamente. En cambio, lo de la derecha sí se puede estimar
+
+02:37.093 --> 02:42.097
+contando: cuántos hay de cada clase, y cómo son los datos dentro de cada clase.
+
+02:42.697 --> 02:47.961
+Y para clasificar ni siquiera necesitamos el denominador, porque es el mismo para
+
+02:47.961 --> 02:52.706
+todas las clases. Calculamos el numerador para cada una, y gana la mayor.
+
+02:53.306 --> 03:01.240
+En el ejemplo: enfermo, 0,01 por 0,9, 0,009. Sano, 0,99 por 0,09, 0,089.
+
+03:01.240 --> 03:10.276
+Gana sano, claramente. Si quisiéramos las probabilidades de verdad, dividimos cada
+
+03:10.276 --> 03:13.471
+uno entre la suma de los dos.
+
+03:14.071 --> 03:17.351
+Es un enfoque distinto al de la regresión logística.
+
+03:17.351 --> 03:22.208
+Aquella aprende directamente la frontera. Este aprende cómo es cada clase por
+
+03:22.208 --> 03:26.181
+dentro, y después pregunta cuál de ellas explica mejor el dato.
+
+03:27.487 --> 03:31.323
+El problema es calcular la probabilidad de un texto entero.
+
+03:31.323 --> 03:34.965
+Hay infinitos textos posibles, y casi ninguno se repite.
+
+03:35.565 --> 03:40.719
+La solución es una suposición descarada: que, dentro de una clase, cada palabra
+
+03:40.719 --> 03:44.961
+aparece con independencia de las demás. Por eso se llama ingenuo.
+
+03:45.561 --> 03:49.976
+Es mentira, claro: después de Nueva es muy probable que venga York.
+
+03:49.976 --> 03:55.314
+Pero funciona estupendamente, porque solo necesitamos saber qué clase gana, no la
+
+03:55.314 --> 03:56.632
+probabilidad exacta.
+
+03:57.232 --> 04:02.718
+Gracias a ella, la probabilidad del texto es el producto de las probabilidades de
+
+04:02.718 --> 04:03.599
+sus palabras.
+
+04:04.199 --> 04:09.539
+Y cada una se estima contando: cuántas veces sale la palabra en esa clase, entre el
+
+04:09.539 --> 04:11.469
+total de palabras de la clase.
+
+04:12.069 --> 04:18.081
+Pero hay una trampa. Si una palabra no ha salido nunca en una clase, su probabilidad
+
+04:18.081 --> 04:23.736
+es cero, y como todo se multiplica, un solo cero anula todas las demás pruebas.
+
+04:24.336 --> 04:30.061
+El arreglo es el suavizado de Laplace: sumamos uno a cada conteo, como si hubiéramos
+
+04:30.061 --> 04:35.650
+visto cada palabra una vez más. Y para compensar, sumamos al denominador el tamaño
+
+04:35.650 --> 04:36.740
+del vocabulario.
+
+04:37.340 --> 04:42.737
+Por qué el tamaño del vocabulario: hemos añadido un uno por cada palabra posible,
+
+04:42.737 --> 04:46.201
+así que el total también ha crecido en esa cantidad.
+
+04:46.201 --> 04:49.000
+Si no, las probabilidades no sumarían uno.
+
+04:50.320 --> 04:54.193
+Hagámoslo entero. Tres documentos de deporte y dos de música.
+
+04:54.193 --> 04:59.527
+Hay que clasificar uno nuevo: estrella, equipo, estrella, estrella, equipo, canción,
+
+04:59.527 --> 05:00.034
+ganador.
+
+05:00.634 --> 05:05.791
+Paso uno, las probabilidades a priori. De cinco documentos, tres son de deporte:
+
+05:05.791 --> 05:07.983
+tres quintos. Música, dos quintos.
+
+05:08.583 --> 05:12.968
+Paso dos, los denominadores. El vocabulario tiene seis palabras.
+
+05:12.968 --> 05:16.394
+Deporte suma trece palabras; más seis, diecinueve.
+
+05:16.394 --> 05:18.860
+Música suma ocho; más seis, catorce.
+
+05:19.460 --> 05:24.151
+Paso tres, los conteos de las palabras que nos hacen falta, sumando uno.
+
+05:24.151 --> 05:27.148
+Estrella: dos en deporte, tres diecinueveavos.
+
+05:27.148 --> 05:29.364
+Y dos en música, tres catorceavos.
+
+05:29.964 --> 05:33.448
+Equipo: cinco veces en deporte, seis diecinueveavos.
+
+05:33.448 --> 05:35.526
+Una en música, dos catorceavos.
+
+05:36.126 --> 05:41.702
+Canción no sale en deporte: uno entre diecinueve, y aquí nos ha salvado Laplace.
+
+05:41.702 --> 05:44.909
+En música sale tres veces, cuatro catorceavos.
+
+05:44.909 --> 05:48.185
+Y ganador, dos diecinueveavos, y un catorceavo.
+
+05:48.785 --> 05:53.831
+Paso cuatro, multiplicar, elevando cada probabilidad a las veces que sale la
+
+05:53.831 --> 05:54.362
+palabra.
+
+05:54.962 --> 06:01.755
+Deporte, 1,30 por diez a la menos seis. Música, 1,64 por diez a la menos seis.
+
+06:01.755 --> 06:03.671
+Gana música, por poco.
+
+06:04.271 --> 06:07.776
+Es curioso, porque estrella y equipo suenan a deporte.
+
+06:07.776 --> 06:13.100
+Pero la palabra canción pesa mucho, y la clase música es más pequeña, así que cada
+
+06:13.100 --> 06:14.333
+palabra cuenta más.
+
+06:15.653 --> 06:21.196
+Si el enunciado pide la probabilidad de cada clase, y no solo la ganadora, falta un
+
+06:21.196 --> 06:24.735
+paso. Dividir cada producto entre la suma de los dos.
+
+06:25.335 --> 06:33.332
+Los diez a la menos seis se cancelan. Sale 0,56 para música, y 0,44 para deporte.
+
+06:33.332 --> 06:35.109
+Está muy igualado.
+
+06:35.709 --> 06:41.641
+Aprovecho para un aviso: no os fiéis demasiado de las probabilidades de Naive Bayes.
+
+06:41.641 --> 06:47.433
+Como trata las palabras como independientes, cuenta varias veces la misma pista, y
+
+06:47.433 --> 06:51.458
+suele dar valores exagerados, muy cerca de cero o de uno.
+
+06:51.458 --> 06:55.625
+La clase ganadora suele ser buena. El porcentaje, no tanto.
+
+06:56.953 --> 07:02.392
+Ahora el de los animales, el que dejamos a medias en la clase anterior con los
+
+07:02.392 --> 07:07.412
+vecinos. Hay que clasificar D5: los lobos son carnívoros y comen cabras.
+
+07:08.012 --> 07:12.636
+Primero, juntamos los documentos de cada clase, y sumamos los conteos.
+
+07:12.636 --> 07:17.128
+En la positiva, dos palabras del vocabulario. En la negativa, siete.
+
+07:17.728 --> 07:23.006
+Las probabilidades a priori: un documento de cuatro es positivo, y tres de cuatro,
+
+07:23.006 --> 07:28.026
+negativos. Y los denominadores, con Laplace: dos más cuatro, seis; y siete más
+
+07:28.026 --> 07:28.863
+cuatro, once.
+
+07:29.463 --> 07:34.024
+En D5, de nuestro vocabulario, aparecen lobos, comen y cabras.
+
+07:34.024 --> 07:38.290
+Para la clase positiva: dos sextos, dos sextos y un sexto.
+
+07:38.890 --> 07:41.624
+Para la negativa: uno, cuatro y dos onceavos.
+
+07:42.224 --> 07:49.439
+0,00463 contra 0,00451. Gana la clase positiva, por los pelos.
+
+07:49.439 --> 07:56.073
+Los vecinos decían negativo, y Naive Bayes dice positivo.
+
+07:56.673 --> 08:00.661
+Con cuatro documentos, cualquier detalle inclina la balanza.
+
+08:00.661 --> 08:05.911
+No busquéis cuál tiene razón. Lo importante, en el examen, es aplicar bien cada
+
+08:05.911 --> 08:08.370
+procedimiento y justificar cada paso.
+
+08:09.687 --> 08:15.316
+Una pregunta rápida. Si no usáramos el suavizado de Laplace en este ejercicio, ¿qué
+
+08:15.316 --> 08:15.859
+saldría?
+
+08:20.459 --> 08:26.237
+Cero en las dos clases. Cabras no aparece en la positiva, y lobos no aparece en la
+
+08:26.237 --> 08:26.871
+negativa.
+
+08:27.471 --> 08:30.650
+Empate a cero, y el clasificador no puede decidir.
+
+08:30.650 --> 08:33.893
+Por eso Laplace no es un adorno: es imprescindible.
+
+08:35.220 --> 08:39.631
+Fijaos en lo pequeños que son esos números, con solo siete palabras.
+
+08:39.631 --> 08:43.329
+Con un texto de mil, el ordenador los redondearía a cero.
+
+08:43.929 --> 08:49.012
+La solución es usar logaritmos. El logaritmo de un producto es una suma de
+
+08:49.012 --> 08:53.477
+logaritmos, y como es una función creciente, gana la misma clase.
+
+08:54.077 --> 08:59.505
+En scikit-learn todo esto son dos piezas: un vectorizador, que cuenta palabras, y
+
+08:59.505 --> 09:03.861
+MultinomialNB, donde alpha es el suavizado. Alpha uno es Laplace.
+
+09:05.187 --> 09:10.812
+Para terminar, el balance. A favor: se entrena contando, en una sola pasada.
+
+09:10.812 --> 09:11.849
+Es rapidísimo.
+
+09:12.449 --> 09:17.571
+Funciona bien con pocos datos y con miles de variables, que es justo lo que pasa con
+
+09:17.571 --> 09:18.242
+los textos.
+
+09:18.842 --> 09:21.223
+Y admite varias clases sin cambiar nada.
+
+09:21.823 --> 09:27.107
+En contra: la independencia es falsa, y las probabilidades salen exageradas.
+
+09:27.107 --> 09:31.556
+Si hay variables muy relacionadas, otros modelos lo harán mejor.
+
+09:32.156 --> 09:37.390
+En la práctica, para clasificar textos, es el primer modelo que hay que probar.
+
+09:37.390 --> 09:41.034
+Si algo más complicado no lo supera, no merece la pena.
+
+09:42.353 --> 09:46.708
+Resumen. Bayes combina lo que esperábamos antes con lo que hemos visto.
+
+09:47.308 --> 09:51.576
+Naive Bayes supone que las palabras son independientes, dada la clase.
+
+09:52.176 --> 09:56.255
+Laplace suma uno arriba, y el tamaño del vocabulario abajo.
+
+09:56.855 --> 10:01.617
+Y las palabras que se repiten en el documento se multiplican tantas veces como
+
+10:01.617 --> 10:02.227
+aparezcan.
+
+10:02.827 --> 10:05.051
+En el ordenador, sumamos logaritmos.
+
+10:05.651 --> 10:10.967
+Con esto cerramos el tema dos. En el siguiente aprenderemos a preparar los datos, y
+
+10:10.967 --> 10:13.529
+a saber si un modelo es bueno de verdad.

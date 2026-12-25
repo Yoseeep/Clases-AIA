@@ -1,0 +1,442 @@
+WEBVTT
+
+00:00.120 --> 00:03.498
+Bienvenidos. Hoy hablaremos de trabajo en equipo.
+
+00:03.498 --> 00:08.875
+Empezaremos con un modelo muy fácil de entender, pero poco fiable: el árbol de
+
+00:08.875 --> 00:14.528
+decisión. Y veremos dos maneras de combinar muchos árboles para obtener algunos de
+
+00:14.528 --> 00:20.181
+los modelos que mejor funcionan en la práctica con datos en forma de tabla: Random
+
+00:20.181 --> 00:21.422
+Forest y boosting.
+
+00:22.753 --> 00:27.739
+Un árbol de decisión hace preguntas, una detrás de otra, hasta llegar a una
+
+00:27.739 --> 00:31.063
+respuesta. Como el juego de adivinar un personaje.
+
+00:31.663 --> 00:35.244
+Por ejemplo, para conceder un préstamo. ¿Ingresos altos?
+
+00:35.244 --> 00:38.825
+¿Tiene deudas? Al final de cada camino hay una decisión.
+
+00:39.425 --> 00:44.354
+Tiene una gran virtud: se entiende. Puedes explicarle a un cliente por qué se le ha
+
+00:44.354 --> 00:44.889
+denegado.
+
+00:45.489 --> 00:49.531
+Y un gran defecto: si lo dejas crecer, memoriza los datos.
+
+00:49.531 --> 00:55.246
+Es muy inestable: cambias cuatro ejemplos, y sale un árbol completamente distinto.
+
+00:55.246 --> 00:57.546
+Decimos que tiene mucha varianza.
+
+00:58.853 --> 01:04.270
+¿Y quién decide qué preguntar primero? El algoritmo prueba todas las preguntas
+
+01:04.270 --> 01:07.673
+posibles, y elige la que mejor separa las clases.
+
+01:07.673 --> 01:13.160
+Veámoslo con diez clientes: cinco pagaron su préstamo, en verde, y cinco no, en
+
+01:13.160 --> 01:13.507
+rojo.
+
+01:14.107 --> 01:17.495
+Una pregunta candidata: ¿tiene más de cuarenta años?
+
+01:17.495 --> 01:21.534
+A un lado quedan tres verdes y tres rojos. Al otro, dos y dos.
+
+01:21.534 --> 01:26.291
+No ha servido de nada: los dos grupos están igual de mezclados que antes.
+
+01:26.891 --> 01:31.605
+Otra: ¿ingresos de más de veinte mil? A un lado, cuatro verdes y un rojo.
+
+01:31.605 --> 01:36.965
+Al otro, un verde y cuatro rojos. Mucho mejor: cada grupo tiene ya una clase clara.
+
+01:37.565 --> 01:40.608
+Para medirlo con un número se usa la impureza.
+
+01:40.608 --> 01:46.099
+La más habitual, y la que usa scikit-learn, es la de Gini: uno menos la suma de las
+
+01:46.099 --> 01:51.591
+proporciones al cuadrado. Vale cero si el grupo es de una sola clase, y un medio si
+
+01:51.591 --> 01:53.708
+hay dos clases a partes iguales.
+
+01:54.308 --> 02:00.759
+Al principio, cinco y cinco: uno menos 0,25 menos 0,25, 0,5.
+
+02:00.759 --> 02:09.467
+Con la edad sigue en 0,5 en los dos lados. Con los ingresos, uno menos 0,64 menos
+
+02:09.467 --> 02:15.273
+0,04, 0,32. Elegimos la que más la baja: los ingresos.
+
+02:16.587 --> 02:21.608
+Cada grupo se vuelve a dividir con el mismo criterio, y así sucesivamente.
+
+02:21.608 --> 02:27.309
+¿Cuándo se para? Si no ponemos ningún límite, cuando cada hoja tenga una sola clase.
+
+02:27.309 --> 02:29.684
+Es decir, a veces, un solo ejemplo.
+
+02:30.284 --> 02:34.266
+En el plano, cada pregunta es un corte horizontal o vertical.
+
+02:34.266 --> 02:39.359
+Con una sola, dividimos en dos mitades: ya acierta en casi todos, menos en dos
+
+02:39.359 --> 02:39.816
+puntos.
+
+02:40.416 --> 02:45.124
+Si lo dejamos seguir, hará cajitas para atrapar esos dos puntos rebeldes.
+
+02:45.124 --> 02:50.349
+Acierto del cien por cien en entrenamiento. Pero esas cajitas casi seguro que son
+
+02:50.349 --> 02:50.736
+ruido.
+
+02:51.336 --> 02:57.067
+Por eso se ponen frenos: una profundidad máxima, o un número mínimo de ejemplos por
+
+02:57.067 --> 02:59.828
+hoja. Son los hiperparámetros del árbol.
+
+03:00.428 --> 03:04.217
+Una ventaja más: a los árboles les da igual la escala.
+
+03:04.217 --> 03:10.041
+Preguntar si el salario supera veinte mil, o si supera veinte en miles, es la misma
+
+03:10.041 --> 03:12.286
+pregunta. No hace falta escalar.
+
+03:12.886 --> 03:18.478
+Y su gran inconveniente, recordad, la varianza: si cambiamos unos pocos ejemplos, la
+
+03:18.478 --> 03:22.870
+primera pregunta puede ser otra, y a partir de ahí, todo el árbol.
+
+03:22.870 --> 03:26.065
+¿Y si convirtiéramos ese defecto en una ventaja?
+
+03:26.065 --> 03:28.195
+Esa es la idea de los ensembles.
+
+03:29.520 --> 03:35.703
+Imaginad mil clasificadores malísimos. Cada uno acierta solo un 51 % de las veces,
+
+03:35.703 --> 03:40.379
+poco más que tirar una moneda. ¿Qué pasa si los hacemos votar?
+
+03:40.979 --> 03:46.763
+Si sus errores son independientes, la mayoría acierta en torno al 73 %.
+
+03:46.763 --> 03:50.103
+De mil modelos inútiles sale uno decente.
+
+03:50.703 --> 03:55.951
+La condición es la independencia. Si todos se equivocan en lo mismo, votar no sirve
+
+03:55.951 --> 04:01.198
+de nada. Así que toda la técnica consiste en conseguir modelos que se equivoquen de
+
+04:01.198 --> 04:02.273
+formas distintas.
+
+04:03.587 --> 04:09.921
+¿Os creéis lo del 73 %? Hagamos la cuenta con un caso pequeño, para ver de dónde
+
+04:09.921 --> 04:16.414
+sale. Tres clasificadores independientes, y cada uno acierta el 70 % de las veces.
+
+04:16.414 --> 04:16.890
+Votan.
+
+04:17.490 --> 04:24.600
+La mayoría acierta si aciertan los tres, o si aciertan exactamente dos.
+
+04:24.600 --> 04:27.504
+Los tres: 0,7 al cubo, 0,343.
+
+04:28.104 --> 04:37.470
+Dos sí y uno no: 0,7 por 0,7 por 0,3, 0,147. Pero el que falla puede ser cualquiera
+
+04:37.470 --> 04:43.564
+de los tres, así que lo multiplicamos por tres: 0,441.
+
+04:44.164 --> 04:51.375
+Sumamos: 0,784. De tres modelos del 70 % sale uno del 78 %.
+
+04:51.375 --> 04:53.942
+Y cuantos más, mejor.
+
+04:54.542 --> 05:00.539
+Dos condiciones, y son fundamentales. Que cada uno acierte más del 50 %: si son
+
+05:00.539 --> 05:06.840
+peores que una moneda, votar lo empeora. Y que sean independientes: tres copias del
+
+05:06.840 --> 05:09.801
+mismo modelo dan, claro, el mismo 70 %.
+
+05:11.120 --> 05:14.216
+¿Cómo sacar modelos distintos de unos mismos datos?
+
+05:14.216 --> 05:18.040
+Bagging lo hace con muestras con reemplazo, llamadas bootstrap.
+
+05:18.640 --> 05:23.394
+De seis ejemplos sacamos seis al azar, devolviendo cada uno a la bolsa.
+
+05:23.394 --> 05:25.938
+Así unos se repiten, y otros no salen.
+
+05:26.538 --> 05:31.755
+Con cada muestra entrenamos un árbol, y al final votan, o hacen la media si es
+
+05:31.755 --> 05:32.424
+regresión.
+
+05:33.024 --> 05:38.758
+Los que se quedan fuera, más o menos un 37 %, sirven para evaluar gratis.
+
+05:38.758 --> 05:40.957
+Es la estimación out-of-bag.
+
+05:41.557 --> 05:47.145
+Random Forest añade otra vuelta de tuerca: en cada pregunta, el árbol solo puede
+
+05:47.145 --> 05:51.265
+elegir entre unas pocas características, escogidas al azar.
+
+05:51.265 --> 05:54.129
+Así los árboles se parecen todavía menos.
+
+05:54.729 --> 05:59.915
+Lo que conseguimos es reducir la varianza. Muchos árboles inestables, promediados,
+
+05:59.915 --> 06:01.307
+dan un modelo estable.
+
+06:02.620 --> 06:07.574
+Resolvamos el ejercicio siete del boletín. Un random forest con tres árboles ha
+
+06:07.574 --> 06:11.525
+clasificado tres ejemplos. ¿Cuál es la clase final de cada uno?
+
+06:12.125 --> 06:17.439
+Votación mayoritaria. A: dos votos para X y uno para Y.
+
+06:17.439 --> 06:21.980
+Gana X. B: dos para Y. Gana Y. Y C: dos para X.
+
+06:21.980 --> 06:22.656
+Gana X.
+
+06:23.256 --> 06:29.909
+Segunda pregunta: ¿y si ponderamos el voto según la precisión de cada árbol, que es
+
+06:29.909 --> 06:34.637
+del 80, del 70 y del 60 %? Entonces cada voto suma su peso.
+
+06:35.237 --> 06:40.857
+Para el A: X suma 0,8 más 0,6, 1,4. Y suma 0,7.
+
+06:40.857 --> 06:50.304
+Gana X. Para el B: Y suma 1,5, contra 0,6. Y para el C: X suma 1,5, contra 0,6.
+
+06:50.304 --> 06:53.652
+Aquí el resultado no cambia.
+
+06:54.252 --> 07:00.434
+Con tres árboles parecidos no cambia nunca, porque dos siempre suman más que uno.
+
+07:00.434 --> 07:06.312
+Cambiaría si uno fuera mucho mejor: con pesos 0,9, 0,3 y 0,3, el primero solo
+
+07:06.312 --> 07:08.678
+ganaría a los otros dos juntos.
+
+07:09.278 --> 07:12.975
+Y la tercera: ¿qué ventaja tiene frente a un solo árbol?
+
+07:12.975 --> 07:18.520
+Respuesta de examen: reduce la varianza, y con ella el sobreajuste, y es más robusto
+
+07:18.520 --> 07:23.999
+al ruido. El precio es que perdemos la interpretabilidad: ya no hay un único camino
+
+07:23.999 --> 07:24.857
+que explicar.
+
+07:26.187 --> 07:31.591
+En la práctica hay tres mandos importantes. El número de árboles: cuantos más,
+
+07:31.591 --> 07:35.332
+mejor, sin riesgo de sobreajustar. Solo cuesta tiempo.
+
+07:35.332 --> 07:37.410
+Con unos cientos suele bastar.
+
+07:38.010 --> 07:43.472
+Las características por corte. Cuantas menos, más distintos son los árboles, pero
+
+07:43.472 --> 07:48.596
+cada uno es peor. En clasificación se suele usar la raíz cuadrada del total.
+
+07:49.196 --> 07:54.767
+Y la profundidad. En un bosque se suele dejar crecer mucho a los árboles, porque del
+
+07:54.767 --> 07:58.084
+sobreajuste de cada uno ya se encarga el promedio.
+
+07:58.684 --> 08:04.000
+Además, el bosque nos dice qué variables son importantes: las que más reducen la
+
+08:04.000 --> 08:06.393
+impureza, sumando todos los árboles.
+
+08:07.720 --> 08:12.855
+Boosting va por otro camino. En lugar de entrenar los modelos en paralelo, los
+
+08:12.855 --> 08:17.398
+entrena en fila, y cada uno se concentra en lo que falló el anterior.
+
+08:17.998 --> 08:23.621
+El primer modelo, muy simple, solo una recta vertical, deja un punto azul en el lado
+
+08:23.621 --> 08:24.358
+equivocado.
+
+08:24.958 --> 08:30.034
+Aumentamos el peso de ese punto, y el segundo modelo se ve obligado a tenerlo en
+
+08:30.034 --> 08:32.826
+cuenta. Se equivoca en otros, y esos crecen.
+
+08:33.426 --> 08:38.982
+Al final, la predicción es una suma ponderada de todos, donde los mejores pesan más.
+
+08:38.982 --> 08:43.216
+Entre todos dibujan una frontera que ninguno podía dibujar solo.
+
+08:43.816 --> 08:48.876
+Así se reduce sobre todo el sesgo: modelos demasiado simples suman uno potente.
+
+08:48.876 --> 08:53.489
+El riesgo es que, si insistimos demasiado, acaba persiguiendo el ruido y
+
+08:53.489 --> 08:54.257
+sobreajusta.
+
+08:55.587 --> 08:59.522
+Un ejemplo pequeño, de regresión, para ver la mecánica.
+
+08:59.522 --> 09:01.954
+Tres casas, que valen 10, 20 y 30.
+
+09:02.554 --> 09:06.829
+El primer modelo es el más tonto posible: dice siempre la media, 20.
+
+09:06.829 --> 09:10.224
+Se queda diez corto en una, y se pasa diez en la otra.
+
+09:10.824 --> 09:15.956
+El segundo modelo no aprende los precios. Aprende los errores del primero.
+
+09:15.956 --> 09:20.949
+Supongamos que los acierta, pero nosotros solo le hacemos caso a medias,
+
+09:20.949 --> 09:24.348
+multiplicando por 0,5. Es la tasa de aprendizaje.
+
+09:24.948 --> 09:28.740
+Ahora los errores que quedan son menos cinco, cero y cinco.
+
+09:28.740 --> 09:32.789
+La mitad. El tercer modelo aprenderá esos, y así sucesivamente.
+
+09:32.789 --> 09:35.424
+Cada uno corrige un poco de lo que falta.
+
+09:36.024 --> 09:40.553
+¿Por qué no corregir todo de golpe? Porque ir despacio generaliza mejor.
+
+09:40.553 --> 09:44.641
+Muchos pasos pequeños, casi siempre, ganan a pocos pasos grandes.
+
+09:44.641 --> 09:48.478
+¿Os suena? Es otra vez la idea del descenso por el gradiente.
+
+09:48.478 --> 09:50.868
+De ahí el nombre de gradient boosting.
+
+09:52.187 --> 09:57.386
+Una pregunta para distinguir los dos métodos. Tengo un Random Forest de cien árboles
+
+09:57.386 --> 10:01.409
+y lo amplío a mil. Y tengo un boosting de cien y lo amplío a mil.
+
+10:01.409 --> 10:03.822
+¿Cuál corre más riesgo de sobreajustar?
+
+10:08.422 --> 10:13.552
+El boosting. Cada modelo nuevo insiste en los errores que quedan, y llega un momento
+
+10:13.552 --> 10:15.690
+en que lo único que queda es ruido.
+
+10:16.290 --> 10:21.560
+En el bosque, los árboles son independientes, y añadir más solo estabiliza el
+
+10:21.560 --> 10:22.176
+promedio.
+
+10:23.487 --> 10:28.804
+En resumen. Un árbol es interpretable, no necesita escalado, pero tiene mucha
+
+10:28.804 --> 10:29.426
+varianza.
+
+10:30.026 --> 10:35.093
+Combinar funciona si los modelos son mejores que el azar, y se equivocan en cosas
+
+10:35.093 --> 10:35.719
+distintas.
+
+10:36.319 --> 10:40.756
+Bagging y Random Forest entrenan en paralelo, y reducen la varianza.
+
+10:41.356 --> 10:44.098
+Boosting entrena en secuencia, y reduce el sesgo.
+
+10:44.698 --> 10:50.684
+Y la estimación out-of-bag evalúa gratis, con el 37 % que se queda fuera.
+
+10:51.284 --> 10:56.114
+En la próxima clase, las máquinas de vectores soporte: la frontera más prudente
+
+10:56.114 --> 10:56.603
+posible.

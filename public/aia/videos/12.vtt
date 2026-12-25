@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00.120 --> 00:05.749
+Hola de nuevo. ¿Recordáis que el perceptrón se conformaba con la primera recta que
+
+00:05.749 --> 00:11.446
+separase los datos? Hoy buscaremos la mejor de todas, la que deja más espacio a los
+
+00:11.446 --> 00:14.947
+lados. Son las máquinas de vectores soporte, o SVM.
+
+00:14.947 --> 00:20.713
+Y además veremos una de las ideas más bonitas de la asignatura: el truco del kernel,
+
+00:20.713 --> 00:25.038
+que consigue fronteras curvas sin dejar de trabajar con rectas.
+
+00:26.353 --> 00:30.709
+Volvamos a dos clases separables. Hay infinitas rectas que las separan.
+
+00:30.709 --> 00:31.813
+¿Cuál es la mejor?
+
+00:32.413 --> 00:37.314
+La máquina de vectores soporte responde: la que deja la calle más ancha posible
+
+00:37.314 --> 00:40.292
+entre las dos clases. Esa calle se llama margen.
+
+00:40.892 --> 00:46.168
+¿Por qué? Porque una frontera con margen aguanta mejor un dato nuevo un poco movido.
+
+00:46.168 --> 00:47.173
+Es más prudente.
+
+00:47.773 --> 00:51.236
+Los puntos que tocan los bordes son los vectores soporte.
+
+00:51.236 --> 00:55.551
+Son los únicos que importan: si quitamos los demás, la recta no cambia.
+
+00:56.151 --> 01:01.594
+Matemáticamente, el ancho de la calle es dos dividido entre la norma de los pesos.
+
+01:01.594 --> 01:05.245
+Maximizar el margen es, por tanto, minimizar esa norma.
+
+01:05.845 --> 01:11.515
+En el dibujo, los puntos dos, tres y tres, dos están a distancia raíz de dos: ese es
+
+01:11.515 --> 01:12.932
+el ancho de la calle.
+
+01:13.532 --> 01:19.128
+¿Y si hay puntos mezclados? Permitimos que algunos se metan en la calle, pagando una
+
+01:19.128 --> 01:24.457
+multa que controla la constante C. Con C grande, multas altas: calle estrecha, y
+
+01:24.457 --> 01:28.921
+riesgo de sobreajuste. Con C pequeña, calle ancha y más tolerancia.
+
+01:30.253 --> 01:35.655
+Vamos a comprobar ese ancho con cuentas, porque en los exámenes se pide.
+
+01:35.655 --> 01:41.057
+En SVM las clases se llaman más uno y menos uno, y w₀ se escribe como b.
+
+01:41.657 --> 01:46.788
+La frontera es donde f vale cero. Y los pesos se escalan para que, en los bordes de
+
+01:46.788 --> 01:51.611
+la calle, f valga justo más uno y menos uno. Es un convenio que simplifica las
+
+01:51.611 --> 01:52.168
+fórmulas.
+
+01:52.768 --> 01:56.278
+En nuestro dibujo, w es menos uno, uno, y b, cero.
+
+01:56.278 --> 02:00.280
+Probemos con el punto dos, tres: menos dos más tres, uno.
+
+02:00.280 --> 02:02.527
+Está justo en el borde positivo.
+
+02:03.127 --> 02:06.542
+El punto tres, dos: menos tres más dos, menos uno.
+
+02:06.542 --> 02:10.435
+Justo en el borde negativo. Los dos son vectores soporte.
+
+02:11.035 --> 02:15.853
+El ancho es dos entre la norma: la raíz de uno más uno, raíz de dos.
+
+02:15.853 --> 02:21.238
+Dos entre raíz de dos, 1,41. Coincide con la distancia entre los dos puntos.
+
+02:21.838 --> 02:26.289
+Y otro punto cualquiera, el uno, cuatro: menos uno más cuatro, tres.
+
+02:26.289 --> 02:29.497
+Es mayor que uno, así que está lejos de la calle.
+
+02:29.497 --> 02:33.753
+No es vector soporte, y podríamos borrarlo sin que nada cambiara.
+
+02:35.053 --> 02:38.511
+En la vida real casi nunca hay una separación limpia.
+
+02:38.511 --> 02:43.535
+Un solo punto atípico puede hacer imposible la calle, o dejarla estrechísima.
+
+02:43.535 --> 02:46.667
+Así que permitimos infracciones, pero con multa.
+
+02:47.267 --> 02:51.314
+La multa se calcula con esta función, la pérdida bisagra.
+
+02:51.314 --> 02:54.509
+Es el máximo entre cero, y uno menos y por f.
+
+02:55.109 --> 03:00.965
+Tres casos, con puntos positivos. Si f vale 2,3, uno menos 2,3 es negativo, y la
+
+03:00.965 --> 03:05.211
+multa es cero. Está bien clasificado, y fuera de la calle.
+
+03:05.811 --> 03:12.165
+Si f vale 0,4, la multa es 0,6. Está en el lado correcto, pero dentro de la calle.
+
+03:12.165 --> 03:14.645
+Acierta, y aun así paga un poco.
+
+03:15.245 --> 03:20.692
+Si f vale menos 0,5, la multa es 1,5. Está en el lado equivocado.
+
+03:20.692 --> 03:23.290
+Paga más cuanto más se adentra.
+
+03:23.890 --> 03:28.899
+Y el objetivo completo suma las dos cosas: queremos una calle ancha, y pocas multas.
+
+03:28.899 --> 03:30.629
+C es el precio de las multas.
+
+03:31.953 --> 03:37.307
+Veámoslo. Los mismos datos, con un punto azul que se ha colado cerca de los rojos.
+
+03:37.907 --> 03:40.965
+Con una C muy grande, las multas son carísimas.
+
+03:40.965 --> 03:45.975
+El modelo se retuerce para no cometer ni una infracción, y la calle queda muy
+
+03:45.975 --> 03:49.879
+estrecha. Un punto rebelde ha decidido la frontera de todos.
+
+03:50.479 --> 03:55.862
+Con una C pequeña, acepta pagar por ese punto, y a cambio consigue una calle ancha,
+
+03:55.862 --> 03:58.392
+que refleja mejor la tendencia general.
+
+03:58.992 --> 04:03.644
+C es lo contrario de la regularización. C grande, poca regularización.
+
+04:03.644 --> 04:08.296
+C pequeña, mucha. Igual que en la regresión logística de scikit-learn.
+
+04:08.296 --> 04:10.689
+Y se elige, cómo no, con validación.
+
+04:12.020 --> 04:17.232
+¿Y si ninguna recta sirve? Mirad estos puntos en una línea: rojos en el centro,
+
+04:17.232 --> 04:21.520
+azules a los lados. No hay forma de separarlos con un solo corte.
+
+04:22.120 --> 04:27.737
+Pero si añadimos una dimensión nueva, x², los puntos suben por una parábola.
+
+04:27.737 --> 04:31.728
+Y ahora una recta horizontal los separa perfectamente.
+
+04:32.328 --> 04:37.009
+Eso es la idea: lo que no se separa abajo, a lo mejor se separa arriba.
+
+04:37.009 --> 04:42.283
+El problema es que subir puede ser carísimo, porque el nuevo espacio puede tener
+
+04:42.283 --> 04:43.667
+miles de dimensiones.
+
+04:44.267 --> 04:49.621
+Pensad en subir desde cien variables a todos los productos de dos en dos: son unos
+
+04:49.621 --> 04:53.147
+cinco mil. De tres en tres, más de ciento setenta mil.
+
+04:53.147 --> 04:55.955
+Y habría que calcularlos para cada ejemplo.
+
+04:56.555 --> 05:02.706
+El truco del kernel evita el viaje. La SVM solo necesita productos escalares, y un
+
+05:02.706 --> 05:07.506
+kernel calcula el producto escalar de arriba sin salir de abajo.
+
+05:08.106 --> 05:12.475
+Comprobémoslo con números. Dos vectores: uno, dos, y tres, uno.
+
+05:12.475 --> 05:18.162
+El kernel es el producto escalar al cuadrado. Uno por tres más dos por uno, cinco.
+
+05:18.162 --> 05:19.896
+Al cuadrado, veinticinco.
+
+05:20.496 --> 05:27.452
+Ahora por el camino largo. La transformación es primera al cuadrado, raíz de dos por
+
+05:27.452 --> 05:32.255
+el producto, y segunda al cuadrado. Da uno, 2,83 y cuatro.
+
+05:32.255 --> 05:35.070
+Y para el otro, nueve, 4,24 y uno.
+
+05:35.670 --> 05:39.014
+Producto escalar: nueve, más doce, más cuatro.
+
+05:39.014 --> 05:43.158
+Veinticinco. Exactamente lo mismo, con mucho más trabajo.
+
+05:43.758 --> 05:49.666
+Los más usados son el lineal, el polinómico y el gaussiano, o RBF, que mide cercanía
+
+05:49.666 --> 05:55.362
+y equivale a subir a infinitas dimensiones. Con él, el parámetro gamma dice hasta
+
+05:55.362 --> 05:58.175
+dónde llega la influencia de cada punto.
+
+05:59.487 --> 06:04.131
+Detengámonos en el kernel gaussiano, porque es el que se usa por defecto.
+
+06:04.131 --> 06:09.474
+Mide el parecido entre dos puntos: vale uno si son el mismo, y baja hacia cero según
+
+06:09.474 --> 06:10.111
+se alejan.
+
+06:10.711 --> 06:17.688
+Calculemos uno. Los puntos uno, dos y tres, uno: la distancia al cuadrado es cuatro
+
+06:17.688 --> 06:23.237
+más uno, cinco. Con gamma 0,1, e elevado a menos 0,5, que es 0,61.
+
+06:23.237 --> 06:24.918
+Se parecen bastante.
+
+06:25.518 --> 06:29.239
+Con gamma uno, e elevado a menos cinco: 0,007.
+
+06:29.239 --> 06:34.173
+Los mismos dos puntos, ahora, son prácticamente desconocidos.
+
+06:34.773 --> 06:40.199
+Eso es gamma: el alcance de cada punto. Gamma grande, influencia muy corta: cada
+
+06:40.199 --> 06:44.200
+punto solo manda en su entorno inmediato, y aparecen islas.
+
+06:44.200 --> 06:45.014
+Sobreajuste.
+
+06:45.614 --> 06:49.667
+Gamma pequeña, influencia larga: fronteras suaves, casi rectas.
+
+06:49.667 --> 06:51.918
+Si es demasiado pequeña, subajuste.
+
+06:52.518 --> 06:56.125
+¿Os recuerda a algo? Es parecido a elegir k en los vecinos.
+
+06:56.125 --> 07:00.465
+Todos los modelos tienen algún mando que va de lo simple a lo complejo.
+
+07:00.465 --> 07:03.644
+Aquí son dos, C y gamma, y hay que buscarlos juntos.
+
+07:04.953 --> 07:10.812
+Una guía rápida. El lineal, cuando hay muchísimas variables, por ejemplo con textos.
+
+07:10.812 --> 07:16.601
+Con miles de dimensiones, los datos ya suelen ser separables, y no hace falta subir
+
+07:16.601 --> 07:16.880
+más.
+
+07:17.480 --> 07:22.651
+El gaussiano, cuando hay pocas variables y sospechamos que la frontera es curva.
+
+07:22.651 --> 07:24.009
+Es la primera opción.
+
+07:24.609 --> 07:29.188
+El polinómico, cuando creemos que importan los productos entre variables.
+
+07:29.188 --> 07:31.572
+Su grado es otro mando de complejidad.
+
+07:32.172 --> 07:37.028
+Y tres advertencias. Hay que escalar siempre, porque todo se basa en distancias.
+
+07:37.628 --> 07:40.895
+Con cientos de miles de ejemplos, se vuelve muy lenta.
+
+07:41.495 --> 07:44.559
+Y de por sí es binaria y no da probabilidades.
+
+07:44.559 --> 07:49.755
+Para varias clases, se combinan varias, una contra otra o una contra el resto.
+
+07:51.087 --> 07:56.537
+Comprobemos. Entreno una SVM con mil ejemplos, y salen treinta vectores soporte.
+
+07:56.537 --> 08:01.442
+Borro cien ejemplos que no son vectores soporte, y la vuelvo a entrenar.
+
+08:01.442 --> 08:02.123
+¿Qué pasa?
+
+08:06.723 --> 08:11.972
+Nada. Sale exactamente la misma frontera, porque solo dependía de esos treinta.
+
+08:12.572 --> 08:18.048
+Es una diferencia importante con la regresión logística, donde todos los ejemplos
+
+08:18.048 --> 08:20.008
+influyen, aunque sea un poco.
+
+08:21.320 --> 08:27.377
+Resumen. La SVM busca la frontera con el margen más ancho, que mide dos entre la
+
+08:27.377 --> 08:28.210
+norma de w.
+
+08:28.810 --> 08:33.652
+Solo cuentan los vectores soporte, los que están en el borde o dentro de la calle.
+
+08:34.252 --> 08:38.573
+C es el precio de las infracciones: grande sobreajusta, pequeña tolera.
+
+08:39.173 --> 08:44.196
+El kernel separa en un espacio de más dimensiones, sin llegar a construirlo.
+
+08:44.796 --> 08:47.054
+Y gamma controla el alcance de cada punto.
+
+08:47.654 --> 08:52.727
+En la próxima clase cambiamos los puntos por palabras: cómo convertir textos en
+
+08:52.727 --> 08:53.305
+vectores.

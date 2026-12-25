@@ -1,0 +1,382 @@
+WEBVTT
+
+00:00.120 --> 00:04.670
+Bienvenidos. Todos los modelos que hemos visto trabajan con números.
+
+00:04.670 --> 00:09.822
+Pero ¿qué hacemos con un texto? Un correo, una noticia o una reseña no tienen
+
+00:09.822 --> 00:15.308
+características medidas en centímetros. Hoy aprenderemos a convertir documentos en
+
+00:15.308 --> 00:18.855
+vectores, y a decidir cuánto se parecen dos de ellos.
+
+00:18.855 --> 00:22.401
+Es la idea que hay detrás de los buscadores clásicos.
+
+00:23.720 --> 00:29.054
+El primer paso es sorprendentemente bruto: olvidamos el orden de las palabras, y
+
+00:29.054 --> 00:32.054
+solo contamos cuántas veces aparece cada una.
+
+00:32.654 --> 00:37.459
+Metemos todo en una bolsa y contamos: equipo, dos; estrella, dos; éxito, uno.
+
+00:38.059 --> 00:43.608
+Para eso fijamos un vocabulario, la lista de términos que nos interesan, siempre en
+
+00:43.608 --> 00:48.955
+el mismo orden. Y así cada documento es un vector, con una posición por término.
+
+00:49.555 --> 00:55.349
+Normalmente se limpia antes: minúsculas, quitar acentos, eliminar palabras vacías
+
+00:55.349 --> 00:58.925
+como el, de o y, y reducir las palabras a su raíz.
+
+00:59.525 --> 01:04.943
+¿No se pierde mucho al olvidar el orden? Sí. El perro muerde al hombre, y el hombre
+
+01:04.943 --> 01:08.142
+muerde al perro, dan exactamente el mismo vector.
+
+01:08.142 --> 01:13.495
+Pero para saber si un texto habla de deportes o de política, importa mucho más qué
+
+01:13.495 --> 01:15.780
+palabras aparecen que en qué orden.
+
+01:17.087 --> 01:20.984
+Hagámoslo con los documentos del ejercicio ocho del boletín.
+
+01:20.984 --> 01:22.673
+Son frases sobre animales.
+
+01:23.273 --> 01:27.900
+El enunciado nos da el vocabulario: lobos, herbívoros, comen y cabras.
+
+01:27.900 --> 01:33.121
+Todo lo que no esté en esa lista se ignora, aunque nos parezca importante, como
+
+01:33.121 --> 01:34.178
+ovejas o hierba.
+
+01:34.778 --> 01:40.447
+Montamos una tabla, con una fila por documento y una columna por término, siempre en
+
+01:40.447 --> 01:44.159
+el mismo orden. En cada casilla, cuántas veces aparece.
+
+01:44.759 --> 01:49.297
+D1: lobos una vez, herbívoros ninguna, comen una, cabras ninguna.
+
+01:49.297 --> 01:50.762
+Uno, cero, uno, cero.
+
+01:51.362 --> 01:58.493
+D2: cero, uno, uno, cero. D3, exactamente igual, porque lo que los distingue, vacas
+
+01:58.493 --> 02:03.905
+y ovejas, no está en el vocabulario. Y D4: cero, uno, uno, uno.
+
+02:04.505 --> 02:09.264
+Fijaos en que elegir el vocabulario ya es una decisión importante.
+
+02:09.264 --> 02:13.229
+Para nosotros, D2 y D3 son desde ahora indistinguibles.
+
+02:13.829 --> 02:19.013
+En un problema real el vocabulario tiene decenas de miles de palabras, y cada
+
+02:19.013 --> 02:22.985
+documento usa unas pocas. Los vectores son casi todo ceros.
+
+02:22.985 --> 02:28.303
+Se llaman vectores dispersos, y se guardan solo las posiciones que no son cero.
+
+02:29.620 --> 02:35.288
+Contar tiene un problema. Si una palabra aparece en todos los documentos, no sirve
+
+02:35.288 --> 02:39.021
+para distinguirlos. Queremos dar más peso a las raras.
+
+02:39.621 --> 02:44.950
+Eso hace tf-idf, multiplicando dos números. El primero, tf, es la frecuencia:
+
+02:44.950 --> 02:48.272
+cuántas veces sale el término en este documento.
+
+02:48.872 --> 02:54.411
+El segundo, idf, es la frecuencia inversa de documentos: el logaritmo del total de
+
+02:54.411 --> 02:58.330
+documentos entre el número de documentos que lo contienen.
+
+02:58.930 --> 03:06.778
+Mirad qué pasa con tres documentos. Si el término está en los tres, el logaritmo de
+
+03:06.778 --> 03:11.223
+uno es cero: desaparece. Si está en dos, 0,176.
+
+03:11.223 --> 03:13.776
+Si está solo en uno, 0,477.
+
+03:14.376 --> 03:18.094
+¿Y por qué un logaritmo, y no la división directamente?
+
+03:18.094 --> 03:23.705
+Para suavizar. En una colección de un millón de documentos, una palabra que sale en
+
+03:23.705 --> 03:28.235
+uno solo tendría un peso de un millón, y taparía a todas las demás.
+
+03:28.235 --> 03:31.007
+Con el logaritmo en base diez, pesa seis.
+
+03:32.320 --> 03:37.948
+Sigamos con el ejercicio. Contamos en cuántos documentos sale cada término, no
+
+03:37.948 --> 03:42.205
+cuántas veces. Es un error muy habitual. Lobos sale en uno.
+
+03:42.205 --> 03:46.389
+Herbívoros, en tres. Comen, en los cuatro. Cabras, en uno.
+
+03:46.989 --> 03:52.402
+Ahora el logaritmo en base diez de cuatro entre cada uno.
+
+03:52.402 --> 04:00.189
+Lobos: logaritmo de cuatro, 0,602. Herbívoros: logaritmo de cuatro tercios, 0,125.
+
+04:00.189 --> 04:04.463
+Comen: logaritmo de uno, cero. Cabras, 0,602.
+
+04:05.063 --> 04:08.832
+Mirad comen: está en todos, así que su peso es cero.
+
+04:08.832 --> 04:14.268
+Tf-idf la ha eliminado sola, sin necesidad de una lista de palabras vacías.
+
+04:14.868 --> 04:23.786
+Multiplicamos cada conteo por su idf. D1 queda 0,602, cero, cero, cero.
+
+04:23.786 --> 04:31.951
+D2 y D3: cero, 0,125, cero, cero. Y D4: cero, 0,125, cero, 0,602.
+
+04:32.551 --> 04:36.674
+Lo que distingue a D1 es lobos. Lo que distingue a D4, cabras.
+
+04:36.674 --> 04:40.731
+Herbívoros aporta un poco. Es justo lo que diría una persona.
+
+04:42.053 --> 04:46.823
+Llega un documento nuevo, D5: los lobos son carnívoros y comen cabras.
+
+04:46.823 --> 04:50.980
+D1 es de la clase positiva, y los otros tres, de la negativa.
+
+04:50.980 --> 04:54.660
+Clasifiquémoslo con tres vecinos y distancia euclídea.
+
+04:55.260 --> 05:03.698
+Su vector: lobos uno, comen uno, cabras uno. Multiplicando por los idf: 0,602, cero,
+
+05:03.698 --> 05:04.903
+cero, 0,602.
+
+05:05.503 --> 05:10.225
+Distancia a D1. Solo difieren en cabras: 0,602.
+
+05:10.825 --> 05:18.471
+Distancia a D4. Difieren en lobos, 0,602, y en herbívoros, 0,125.
+
+05:18.471 --> 05:23.763
+La raíz de la suma de los cuadrados es 0,615.
+
+05:24.363 --> 05:30.699
+Y a D2 y D3, que son iguales: difieren en lobos, herbívoros y cabras.
+
+05:30.699 --> 05:31.250
+0,861.
+
+05:31.850 --> 05:36.819
+Los tres más cercanos son D1, D4, y uno cualquiera de los otros dos.
+
+05:36.819 --> 05:40.473
+Un voto positivo, y dos negativos. Clase negativa.
+
+05:41.073 --> 05:45.127
+Pero, un momento. Con un solo vecino habría salido positivo.
+
+05:45.127 --> 05:48.303
+Y para nosotros, este documento habla de lobos.
+
+05:48.303 --> 05:53.844
+En la próxima clase lo resolveremos con otro método, Naive Bayes, y dirá positivo.
+
+05:53.844 --> 05:57.087
+Dos métodos correctos, con respuestas distintas.
+
+05:57.087 --> 05:59.925
+Es normal cuando hay solo cuatro ejemplos.
+
+06:01.253 --> 06:06.271
+Trabajemos el ejemplo de los apuntes. Tres documentos sobre cargamentos, y una
+
+06:06.271 --> 06:09.874
+consulta: oro, plata, camión. ¿Cuál es el más relevante?
+
+06:10.474 --> 06:15.140
+Montamos la tabla con los términos. Me quedo con los que salen en la consulta,
+
+06:15.140 --> 06:17.952
+porque los demás se van a multiplicar por cero.
+
+06:18.552 --> 06:27.521
+Oro está en dos documentos, su idf es 0,176. Plata solo en uno, 0,477.
+
+06:27.521 --> 06:31.365
+Camión en dos, otra vez 0,176.
+
+06:31.965 --> 06:41.833
+Multiplicamos. En D1 solo queda oro. En D2, plata aparece dos veces: el doble de
+
+06:41.833 --> 06:48.123
+0,477, 0,954. Y camión, 0,176. En D3, oro y camión.
+
+06:48.723 --> 06:58.515
+Y la consulta se trata como un documento más: 0,176, 0,477 y 0,176.
+
+06:59.820 --> 07:05.094
+¿Cómo comparamos dos vectores? No con la distancia, porque un documento el doble de
+
+07:05.094 --> 07:08.017
+largo quedaría lejos aunque hable de lo mismo.
+
+07:08.017 --> 07:10.178
+Comparamos direcciones: el ángulo.
+
+07:10.778 --> 07:14.517
+Usamos el coseno. Si apuntan al mismo sitio, vale uno.
+
+07:14.517 --> 07:19.086
+Si no comparten ninguna palabra, son perpendiculares, y vale cero.
+
+07:19.686 --> 07:28.968
+Hagamos el cálculo con D3. Arriba, el producto escalar: 0,176 al cuadrado por oro,
+
+07:28.968 --> 07:34.288
+cero por plata, y 0,176 al cuadrado por camión.
+
+07:34.288 --> 07:34.967
+0,062.
+
+07:35.567 --> 07:43.759
+Abajo, las normas. Y cuidado, aquí entran todos los términos del documento, también
+
+07:43.759 --> 07:52.048
+los que no están en la consulta. D3 tiene cuatro términos de 0,176, así que su norma
+
+07:52.048 --> 07:55.700
+es 0,352. La de la consulta es 0,538.
+
+07:56.300 --> 08:07.984
+Resultado: 0,062 entre 0,352 por 0,538, que es 0,327.
+
+08:08.584 --> 08:14.626
+Repitiendo con los otros dos, D1 obtiene 0,080, y D2, 0,756.
+
+08:14.626 --> 08:22.883
+Gana D2 de largo, porque contiene plata, el término más raro de la consulta, y dos
+
+08:22.883 --> 08:23.487
+veces.
+
+08:24.820 --> 08:30.135
+Quiero insistir en por qué se usa el coseno con textos, porque es una pregunta de
+
+08:30.135 --> 08:35.384
+examen clásica. Tenemos una noticia corta, con dos veces la palabra gol y una la
+
+08:35.384 --> 08:39.715
+palabra liga. Y otra más larga, sobre lo mismo, con ocho y cuatro.
+
+08:40.315 --> 08:46.524
+La distancia euclídea entre ellas es la raíz de seis al cuadrado más tres al
+
+08:46.524 --> 08:49.546
+cuadrado: 6,7. Parecen muy distintas.
+
+08:50.146 --> 08:56.071
+Una tercera noticia, C, con cero veces gol y una vez liga, está a distancia dos de
+
+08:56.071 --> 09:00.261
+la primera. Según la distancia, C se parece más a A que B.
+
+09:00.261 --> 09:00.839
+Absurdo.
+
+09:01.439 --> 09:08.094
+Con el coseno: A y B apuntan exactamente en la misma dirección, así que vale uno.
+
+09:08.094 --> 09:12.120
+Y con C, uno entre raíz de cinco, 0,45. Ahora sí.
+
+09:12.720 --> 09:17.568
+El coseno mira de qué habla un documento. La distancia mira, además, cuánto habla.
+
+09:18.887 --> 09:24.322
+Un par de mejoras habituales. En lugar de palabras sueltas, usar parejas de palabras
+
+09:24.322 --> 09:29.628
+seguidas, los bigramas. Así, no bueno deja de ser no por un lado y bueno por otro.
+
+09:30.228 --> 09:35.365
+Descartar las palabras que salen en muy pocos documentos, que suelen ser erratas, y
+
+09:35.365 --> 09:37.098
+las que salen en casi todos.
+
+09:37.698 --> 09:40.895
+En scikit-learn, todo esto se hace con una sola pieza.
+
+09:41.495 --> 09:44.994
+Aviso: la fórmula de scikit-learn es algo distinta.
+
+09:44.994 --> 09:49.452
+Suma unos para evitar divisiones por cero, y normaliza cada fila.
+
+09:49.452 --> 09:52.745
+No esperéis que coincida con las cuentas a mano.
+
+09:53.345 --> 09:58.983
+Y el gran límite. Para este modelo, coche y automóvil son tan distintos como coche y
+
+09:58.983 --> 10:02.944
+plátano: dos columnas diferentes. No entiende significados.
+
+10:02.944 --> 10:06.367
+Eso lo resolverán los embeddings, en el tema cinco.
+
+10:07.687 --> 10:12.578
+Repasemos. Un documento es un vector de conteos sobre un vocabulario fijo.
+
+10:13.178 --> 10:18.444
+El idf se calcula con el número de documentos que contienen el término, no con las
+
+10:18.444 --> 10:19.601
+veces que aparece.
+
+10:20.201 --> 10:23.221
+Un término que está en todos los documentos vale cero.
+
+10:23.821 --> 10:28.460
+El coseno compara direcciones, y en las normas entran todos los términos.
+
+10:29.060 --> 10:34.778
+En la próxima clase clasificaremos textos con probabilidades: el teorema de Bayes, y
+
+10:34.778 --> 10:36.343
+su versión más ingenua.
