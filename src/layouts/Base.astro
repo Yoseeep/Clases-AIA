@@ -9,7 +9,7 @@ const { titulo, descripcion = 'Vídeos, teoría y ejercicios resueltos, ordenado
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titulo ? `${titulo} | Apuntes de tercero` : 'Apuntes de tercero'}</title>
+    <title>{titulo ? `${titulo} | Apuntes AIA` : 'Apuntes AIA'}</title>
     <meta name="description" content={descripcion} />
     <link rel="icon" type="image/svg+xml" href={url('icono.svg')} />
     <script is:inline>
@@ -21,8 +21,8 @@ const { titulo, descripcion = 'Vídeos, teoría y ejercicios resueltos, ordenado
     <a class="salto" href="#contenido">Ir al contenido</a>
     <header class="cabecera">
       <nav aria-label="Principal">
-        <a class="marca" href={url('')}>Apuntes de tercero</a>
-        {asignaturas.map((a) => <a href={url(`${a.id}/`)} title={a.nombre} aria-current={asignatura === a.id ? 'true' : undefined}>{a.siglas}</a>)}
+        <a class="marca" href={url('')}>Apuntes AIA</a>
+        {asignaturas.map((a) => <a href={url(`${a.id}/`)} title={a.nombre} aria-current={asignatura === a.id ? 'true' : undefined}>{asignaturas.length === 1 ? "Temas" : a.siglas}</a>)}
         <a class="fin" href={url('buscar/')}>Buscar</a>
         <button type="button" id="cambiar-tema" aria-label="Cambiar entre modo claro y oscuro">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg>

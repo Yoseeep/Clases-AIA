@@ -1,6 +1,6 @@
-# Apuntes de tercero
+# Apuntes AIA
 
-Web estática hecha con [Astro](https://astro.build) que reúne, por asignaturas y temas, clases en vídeo, teoría y ejercicios resueltos. Se publica sola en GitHub Pages con cada cambio en `main`.
+Web estática hecha con [Astro](https://astro.build) con las clases en vídeo, la teoría y los ejercicios resueltos de Ampliación de Inteligencia Artificial, ordenados por temas. Se publica sola en GitHub Pages con cada cambio en `main`.
 
 ## Publicarla por primera vez
 
